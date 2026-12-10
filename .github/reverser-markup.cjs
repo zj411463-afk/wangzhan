@@ -7,7 +7,7 @@ module.exports = function renderReverser({ locale, page, locales, languageNames,
   const shareImage = require("node:fs").readFileSync("assets/audio-reverser.png");
   const splitterNav = { zh: "MP3 分段", en: "MP3 Splitter", ja: "MP3分割", ko: "MP3 분할", fr: "Diviser MP3", de: "MP3 Splitter", es: "Dividir MP3" }[locale];
   const schema = { "@context": "https://schema.org", "@graph": [
-    { "@type": "WebPage", "@id": url, url, name: l.title, description: l.description, inLanguage: lang, mainEntity: { "@id": url + "#app" }, dateModified: "2026-11-11" },
+    { "@type": "WebPage", "@id": url, url, name: l.title, description: l.description, inLanguage: lang, mainEntity: { "@id": url + "#app" }, dateModified: "2026-12-10" },
     { "@type": "WebApplication", "@id": url + "#app", name: l.title, description: l.description, url, inLanguage: lang, operatingSystem: "Web browser", applicationCategory: "MultimediaApplication", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
     { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Sonic Cutter", item: origin + sitePath(locale) }, { "@type": "ListItem", position: 2, name: l.nav, item: url }] },
     { "@type": "FAQPage", inLanguage: lang, mainEntity: page.faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }
@@ -52,6 +52,7 @@ ${locales.map(other => `<link rel="alternate" hreflang="${other === "zh" ? "zh-C
 </div></section>
 <section class="steps" id="how"><h2>${t("how")}</h2><ol><li>${t("step1")}</li><li>${t("step2")}</li><li>${t("step3")}</li></ol></section>
 <div class="lower-content">${page.sections.map(([heading, body], i) => `<section id="section-${i + 1}"><h2>${esc(heading)}</h2><p>${esc(body)}</p>${i === 0 ? `<p class="context-link"><a href="${sitePath(locale, "mp3")}">${esc(content[locale].pages.mp3.title)}</a></p>` : ""}</section>`).join("")}</div>
+<section class="supported-formats"><h2>${esc(page.formats[0])}</h2><div class="format-table-wrap"><table><thead><tr>${page.formats.slice(1, 4).map(text => `<th scope="col">${esc(text)}</th>`).join("")}</tr></thead><tbody><tr><th scope="row">MP3 / PCM WAV</th><td>${esc(page.formats[4])}</td><td>16-bit PCM WAV</td></tr><tr><th scope="row">M4A / AAC / OGG / FLAC</th><td>${esc(page.formats[5])}</td><td>16-bit PCM WAV</td></tr><tr><th scope="row">DRM / NCM / KGM / QMC</th><td>${esc(page.formats[6])}</td><td>-</td></tr></tbody></table></div></section>
 <section class="rev-faq"><h2>${esc(page.faqTitle)}</h2>${page.faqs.map(([question, answer]) => `<details><summary>${esc(question)}</summary><p>${esc(answer)}</p></details>`).join("")}</section>
 <section class="related"><h2>${t("related")}</h2><a href="${sitePath(locale)}#workbenchMain">${esc(content[locale].ui[0])}</a><a href="${sitePath(locale, "splitter")}">${esc(content[locale].pages.splitter.title)}</a></section>
 </main><footer><a href="${sitePath(locale)}">Sonic Cutter</a><nav aria-label="${t("language")}">${locales.map(other => `<a href="${sitePath(other, "reverser")}" lang="${other === "zh" ? "zh-CN" : other}" hreflang="${other === "zh" ? "zh-CN" : other}"${other === locale ? ' aria-current="page"' : ""}>${languageNames[other]}</a>`).join("")}</nav></footer>

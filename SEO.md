@@ -145,3 +145,51 @@ The English page targets `audio reverser` with natural `reverse audio` and
 three visible translated questions about selection, phones and WAV output, mirrored
 in FAQ schema. This is not a promise of FAQ rich results, AI citations or rankings.
 Primary references: Google Search Central title-link and localized-versions docs.
+
+## Expansion plan: verified scope and gates (2026-12-10)
+
+Phase 0 technical work: all seven editor homepages use `/en/` for x-default,
+while the Chinese homepage remains at `/` with its own canonical. This is a
+language fallback, not a transfer of ranking weight or a forced redirect. Locale
+generation and release checks must preserve it. Do not create a new `/zh/` route.
+The seven reversal pages now include original-voice and sample-transition use
+cases plus a format table. MP3/PCM WAV are recommended inputs, other formats
+depend on browser decoding, protected formats are not decrypted, and the only
+output remains 16-bit PCM WAV. No new conversion or analysis feature is implied.
+
+Pending Phase 0 items, not completed by adding metadata:
+- `/privacy/`, `/terms/`, `/about/` and a real contact channel need confirmed
+  public operator/contact information before publishing final policy text.
+- Describe local audio processing separately from network access: language
+  recommendation can call ipapi.co, anonymous events go to `/__events`, and
+  language/theme preferences use localStorage. Do not claim zero network traffic,
+  zero infrastructure logs or zero collection of all information.
+- No ads are currently enabled in this implementation. Future ad cookies are
+  a future policy/consent change, not current processing or advance consent.
+- GSC security/manual-action, index coverage, query/page performance and actual
+  backlinks require authorized evidence. Browser access failed during audit;
+  no clean GSC status or penalty diagnosis has been verified.
+- The claimed 2023 Wayback history and keyword SQLite measurements were supplied
+  in a separate plan, not independently verified here. Domain age/history alone
+  does not establish infringement or a penalty. No automatic migration rule.
+
+Expansion backlog (not live links or advertised features):
+1. Sound test: validate the current US result intent; build low-volume, user-started
+   left/right checks first. Stop on tab hiding; avoid sudden loud/high-frequency
+   output. Do not market a 165Hz tone as water-damage repair. A browser AV test
+   cannot certify end-to-end device latency or replace a hearing assessment.
+2. Key/BPM analysis: compare the actual ranking URLs before choosing one or two
+   pages. Verify engine license, download size and mobile memory; show estimates,
+   ambiguity/confidence and half/double BPM correction, not a guaranteed 1-3s result.
+3. Conversion/extraction: choose and benchmark encoders/demuxers before reopening
+   the disabled tools. Do not universally load FFmpeg WASM on cutter/analysis pages
+   or promise 300MB mobile support without tests. MP3 transcoding is lossy.
+4. Mixing/looping/pitch/visualization: follow real usage and validated engine
+   capability. Never publish empty route placeholders or links to absent tools.
+
+Search volume/KD/CPC/TP in the supplied roadmap remain unverified estimates.
+Overlapping parent topics and TP values must not be summed as unique obtainable
+traffic. Indexing, ranking, ad approval and legal compliance are not build outputs.
+FAQ schema is not a promise of rich results or AI citations. GSC manual actions
+require investigation and remediation; an empty report does not rule out other
+quality issues, and a low-indexing count alone is not a reason to change domains.

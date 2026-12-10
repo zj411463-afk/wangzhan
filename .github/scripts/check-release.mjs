@@ -78,6 +78,7 @@ test("deployment contains only public site files", () => {
     assert.equal(touch.readUInt32BE(16), 180);
     assert.equal(touch.readUInt32BE(20), 180);
     for (const [file, html] of pages) {
+      if (file === "index.html" || locales.some(locale => file === `${locale}/index.html`)) assert.ok(html.includes('hreflang="x-default" href="https://www.tomp3.xyz/en/"'), `English fallback must survive locale regeneration: ${file}`);
       const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
       const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
       assert.ok(title && description, `Missing metadata: ${file}`);

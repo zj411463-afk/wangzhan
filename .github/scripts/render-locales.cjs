@@ -30,6 +30,7 @@ const imageAlts = {
       const pageUrl = `https://www.tomp3.xyz/${locale === "zh" ? "" : `${locale}/`}`;
       document.querySelector('link[rel="canonical"]').href = pageUrl;
       document.querySelector('meta[property="og:url"]').content = pageUrl;
+      document.querySelector('link[hreflang="x-default"]').href = "https://www.tomp3.xyz/en/";
       document.querySelector('meta[property="og:title"]').content = document.title;
       document.querySelector('meta[name="twitter:title"]').content = document.title;
       document.querySelector('meta[name="keywords"]')?.remove();

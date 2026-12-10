@@ -47,6 +47,10 @@ test("seven reversal pages keep real localized FAQ content and keyword-specific 
     assert.equal(faq.mainEntity.length, 3);
     assert.equal((html.match(/<details>/g) || []).length, 3);
     assert.equal(faq.inLanguage, locale === "zh" ? "zh-CN" : locale);
+    assert.equal(copy.sections.length, 4);
+    assert(html.includes('<section class="supported-formats">'));
+    assert.equal((html.match(/<th scope="row">/g) || []).length, 3);
+    for (const [heading] of copy.sections) assert(html.includes(`<h2>${heading}</h2>`));
     for (const [question, answer] of copy.faqs) {
       const escape = text => text.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
       assert(html.includes(`<summary>${escape(question)}</summary><p>${escape(answer)}</p>`));
