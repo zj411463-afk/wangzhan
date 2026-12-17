@@ -8,12 +8,12 @@ const sentEvents = new Set();
 function sendEvent(name) {
   if (sentEvents.has(name) || location.protocol === "file:") return;
   sentEvents.add(name);
-  fetch("/__events", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ event: name }),
-    keepalive: true
-  }).catch(() => {});
+  const body = JSON.stringify({ event: name });
+  if (navigator.sendBeacon) {
+    navigator.sendBeacon("/__events", new Blob([body], { type: "application/json" }));
+    return;
+  }
+  fetch("/__events", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {});
 }
 
 // Theme & language controls

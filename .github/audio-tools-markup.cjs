@@ -304,7 +304,7 @@ ${locales.map((other) => `  <link rel="alternate" hreflang="${other === "zh" ? "
   <meta name="twitter:description" content="${esc(data.description)}">
   <meta name="twitter:image" content="${origin}/assets/audio-selection.png">
   <meta name="twitter:image:alt" content="${esc(data.title)}">
-  <link rel="stylesheet" href="/assets/audio-tools.css">
+  <link rel="stylesheet" href="/assets/audio-tools.css?v=2">
   <script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>
 </head>
 <body>
@@ -362,7 +362,7 @@ ${locales.map((other) => `  <link rel="alternate" hreflang="${other === "zh" ? "
     <nav aria-label="${esc(ui.language)}">${locales.map((other) => `<a href="${sitePath(other, key)}" lang="${other === "zh" ? "zh-CN" : other}" hreflang="${other === "zh" ? "zh-CN" : other}"${other === locale ? ' aria-current="page"' : ""}>${languageNames[other]}</a>`).join("\n      ")}</nav>
   </footer>
   <script id="toolCopy" type="application/json">${JSON.stringify(ui).replaceAll("<", "\\u003c")}</script>
-  <script type="module" src="${cfg.script}"></script>
+  <script type="module" src="${cfg.script}?v=2"></script>
 </body>
 </html>
 `;

@@ -8,12 +8,12 @@ const sentEvents = new Set();
 function sendEvent(name) {
   if (sentEvents.has(name) || location.protocol === "file:") return;
   sentEvents.add(name);
-  fetch("/__events", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ event: name }),
-    keepalive: true
-  }).catch(() => {});
+  const body = JSON.stringify({ event: name });
+  if (navigator.sendBeacon) {
+    navigator.sendBeacon("/__events", new Blob([body], { type: "application/json" }));
+    return;
+  }
+  fetch("/__events", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {});
 }
 
 // Theme & language controls (Default: Pro Dark Neon Studio; toggle switches light/dark)
@@ -127,7 +127,7 @@ function renderBatchList() {
     <button type="button" class="batch-item${idx === selectedIdx ? " selected" : ""}" data-idx="${idx}">
       <div style="min-width:0">
         <div class="batch-name">${t.name.replace(/[&<>"]/g, "")}</div>
-        <div class="batch-sub tabular">${t.confidencePercent}% · ${t.relativeKey}</div>
+        <div class="batch-sub tabular">${t.key} · ${t.confidencePercent}%</div>
       </div>
       <div class="batch-badges">
         <span class="pill-key mono">${t.camelot}</span>

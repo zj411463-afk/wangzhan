@@ -6,12 +6,12 @@ const sentEvents = new Set();
 function sendEvent(name) {
   if (sentEvents.has(name) || location.protocol === "file:") return;
   sentEvents.add(name);
-  fetch("/__events", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ event: name }),
-    keepalive: true
-  }).catch(() => {});
+  const body = JSON.stringify({ event: name });
+  if (navigator.sendBeacon) {
+    navigator.sendBeacon("/__events", new Blob([body], { type: "application/json" }));
+    return;
+  }
+  fetch("/__events", { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {});
 }
 
 // Theme & language controls
@@ -62,6 +62,7 @@ const syncBtn = document.getElementById("testSync");
 const syncCanvas = document.getElementById("syncCanvas");
 const syncOffsetInput = document.getElementById("syncOffsetSlider");
 const syncOffsetOut = document.getElementById("syncOffsetOut");
+const heroCanvas = document.getElementById("heroWaveCanvas");
 
 function ensureAudio() {
   if (!audioCtx) {
@@ -199,14 +200,20 @@ autoCheckBtn?.addEventListener("click", () => {
       if (currentMode !== "auto") return;
       leftBtn?.classList.toggle("active", s.side === "left" || s.side === "both");
       rightBtn?.classList.toggle("active", s.side === "right" || s.side === "both");
-      if (freqInput) freqInput.value = String(s.freq);
-      if (freqOut) freqOut.textContent = `${s.freq} Hz`;
+      if (s.side === "both") {
+        if (freqInput) freqInput.value = String(s.freq);
+        if (freqOut) freqOut.textContent = `${s.freq} Hz`;
+      }
       playPannedBurst(s.pan, s.freq, s.dur);
       setStatus(s.label, "ok");
     }, s.delay));
   }
   activeTimers.push(setTimeout(() => {
-    if (currentMode === "auto") stopAll(copy.autoDone || "Quick check finished.");
+    if (currentMode === "auto") {
+      if (freqInput) freqInput.value = "440";
+      if (freqOut) freqOut.textContent = "440 Hz";
+      stopAll(copy.autoDone || "Quick check finished.");
+    }
   }, 5700));
 });
 
@@ -330,6 +337,28 @@ function renderVisualizers() {
   if (document.hidden) return;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduced) animPhase += 0.045;
+
+  if (heroCanvas) {
+    const w = heroCanvas.width = Math.max(300, heroCanvas.clientWidth * 2);
+    const h = heroCanvas.height = Math.max(80, heroCanvas.clientHeight * 2);
+    const ctx = heroCanvas.getContext("2d");
+    ctx.clearRect(0, 0, w, h);
+    const boost = currentMode ? 1.35 : 0.85;
+    const layers = [
+      { amp: h * 0.26 * boost, freq: 0.011, speed: 1, color: "rgba(139, 92, 246, 0.8)", lw: 3.5 },
+      { amp: h * 0.19 * boost, freq: 0.016, speed: -1.3, color: "rgba(20, 184, 166, 0.7)", lw: 2.5 }
+    ];
+    for (const l of layers) {
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 5) {
+        const y = h * 0.5 + Math.sin(x * l.freq + animPhase * l.speed) * l.amp * Math.sin((x / w) * Math.PI);
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = l.color;
+      ctx.lineWidth = l.lw;
+      ctx.stroke();
+    }
+  }
 
   if (oscCanvas) {
     const w = oscCanvas.width = Math.max(260, oscCanvas.clientWidth * 2);
