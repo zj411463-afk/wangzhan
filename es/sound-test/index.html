@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es" data-page-language="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prueba de sonido online — Izquierda/Derecha, frecuencias y sincronía | Sonic Cutter</title>
+  <meta name="description" content="Comprueba auriculares y altavoces en el navegador: canales izquierdo/derecho, balance estéreo, frecuencias y referencia de sincronía a volumen bajo.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#7643e8">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="canonical" href="https://www.tomp3.xyz/es/sound-test/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.tomp3.xyz/sound-test/">
+  <link rel="alternate" hreflang="en" href="https://www.tomp3.xyz/en/sound-test/">
+  <link rel="alternate" hreflang="ja" href="https://www.tomp3.xyz/ja/sound-test/">
+  <link rel="alternate" hreflang="ko" href="https://www.tomp3.xyz/ko/sound-test/">
+  <link rel="alternate" hreflang="fr" href="https://www.tomp3.xyz/fr/sound-test/">
+  <link rel="alternate" hreflang="de" href="https://www.tomp3.xyz/de/sound-test/">
+  <link rel="alternate" hreflang="es" href="https://www.tomp3.xyz/es/sound-test/">
+  <link rel="alternate" hreflang="x-default" href="https://www.tomp3.xyz/en/sound-test/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Prueba de sonido online">
+  <meta property="og:description" content="Comprueba auriculares y altavoces en el navegador: canales izquierdo/derecho, balance estéreo, frecuencias y referencia de sincronía a volumen bajo.">
+  <meta property="og:url" content="https://www.tomp3.xyz/es/sound-test/">
+  <meta property="og:image" content="https://www.tomp3.xyz/assets/audio-selection.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="637">
+  <meta property="og:image:alt" content="Prueba de sonido online">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Prueba de sonido online">
+  <meta name="twitter:description" content="Comprueba auriculares y altavoces en el navegador: canales izquierdo/derecho, balance estéreo, frecuencias y referencia de sincronía a volumen bajo.">
+  <meta name="twitter:image" content="https://www.tomp3.xyz/assets/audio-selection.png">
+  <meta name="twitter:image:alt" content="Prueba de sonido online">
+  <link rel="stylesheet" href="/assets/audio-tools.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.tomp3.xyz/es/sound-test/","url":"https://www.tomp3.xyz/es/sound-test/","name":"Prueba de sonido online","description":"Comprueba auriculares y altavoces en el navegador: canales izquierdo/derecho, balance estéreo, frecuencias y referencia de sincronía a volumen bajo.","inLanguage":"es","mainEntity":{"@id":"https://www.tomp3.xyz/es/sound-test/#app"},"dateModified":"2026-12-17"},{"@type":"WebApplication","@id":"https://www.tomp3.xyz/es/sound-test/#app","name":"Prueba de sonido online","description":"Comprueba auriculares y altavoces en el navegador: canales izquierdo/derecho, balance estéreo, frecuencias y referencia de sincronía a volumen bajo.","url":"https://www.tomp3.xyz/es/sound-test/","inLanguage":"es","operatingSystem":"Web browser","applicationCategory":"MultimediaApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sonic Cutter","item":"https://www.tomp3.xyz/es/"},{"@type":"ListItem","position":2,"name":"Prueba de sonido","item":"https://www.tomp3.xyz/es/sound-test/"}]},{"@type":"FAQPage","inLanguage":"es","mainEntity":[{"@type":"Question","name":"¿Se reproduce sonido fuerte al abrir la página?","acceptedAnswer":{"@type":"Answer","text":"No. Solo suena al pulsar un botón, empieza al 25 % y se detiene al ocultar la pestaña."}},{"@type":"Question","name":"¿Por qué escucho el canal izquierdo en ambos oídos?","acceptedAnswer":{"@type":"Answer","text":"Revisa si el audio mono está activado en los ajustes de accesibilidad de tu dispositivo."}},{"@type":"Question","name":"¿Mide la latencia exacta en milisegundos?","acceptedAnswer":{"@type":"Answer","text":"No; sirve como referencia visual rápida para detectar desfase apreciable."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#content">Ir al contenido</a>
+  <header class="tool-header">
+    <a class="brand" href="/es/"><img src="/favicon.svg" width="28" height="28" alt="">Sonic Cutter</a>
+    <nav aria-label="Usos y tutoriales para cortar audio">
+      <a href="/es/#workbenchMain">Cortar audio</a>
+      <a href="/es/mp3-splitter/">Dividir MP3</a>
+      <a href="/es/audio-reverser/">Invertir audio</a>
+      <a href="/es/sound-test/" aria-current="page">Prueba de sonido</a>
+      <a href="/es/song-key-finder/">Tonalidad</a>
+      <a href="/es/song-bpm-finder/">BPM</a>
+    </nav>
+    <div class="header-options">
+      <label><span class="sr-only">Idioma</span><select id="toolLanguage"><option value="/sound-test/">中文</option><option value="/en/sound-test/">English</option><option value="/ja/sound-test/">日本語</option><option value="/ko/sound-test/">한국어</option><option value="/fr/sound-test/">Français</option><option value="/de/sound-test/">Deutsch</option><option value="/es/sound-test/" selected>Español</option></select></label>
+      <button id="toolTheme" type="button" title="Cambiar tema" aria-label="Cambiar tema" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg></button>
+    </div>
+  </header>
+  <main id="content">
+    <section class="tool-intro">
+      <div>
+        <h1>Prueba de sonido online</h1>
+        <p class="lead">Comprueba los canales izquierdo y derecho, graves y agudos, y retrasos evidentes de Bluetooth directamente en tu navegador. Empieza al 25 % de volumen y se detiene al cambiar de pestaña.</p>
+        <ul class="trust">
+          <li>Procesamiento local</li>
+          <li>Gratis sin registro</li>
+          <li>Volumen bajo inicial · Pausa automática</li>
+        </ul>
+      </div>
+      <img src="/assets/sonic-lavender.jpg" width="600" height="360" alt="" class="tool-art" fetchpriority="low">
+    </section>
+    <section class="workbench" id="soundWorkbench" aria-label="Prueba de sonido online">
+  <div class="volume-bar">
+    <div class="volume-control">
+      <label for="masterVolume"><strong>Volumen seguro</strong></label>
+      <input id="masterVolume" type="range" min="5" max="100" step="1" value="25">
+      <output id="masterVolumeOut" for="masterVolume">25%</output>
+    </div>
+    <button id="stopAllSound" class="btn danger" type="button">Detener todo el audio</button>
+  </div>
+  <p id="soundStatus" class="status-bar" role="status" aria-live="polite">Listo. Empieza cualquier prueba a volumen bajo.</p>
+  <div class="sound-grid">
+    <div class="sound-panel">
+      <h2>1. Prueba estéreo Izquierda / Derecha</h2>
+      <p>Envía un tono suave a cada lado por separado para verificar orientación y balance.</p>
+      <div class="btn-row">
+        <button id="testLeft" class="btn primary" type="button" aria-pressed="false">Probar Izquierda (L)</button>
+        <button id="testRight" class="btn primary" type="button" aria-pressed="false">Probar Derecha (R)</button>
+        <button id="testStereo" class="btn" type="button" aria-pressed="false">Alternar I / D</button>
+      </div>
+      <div class="control-group">
+        <label for="balanceSlider"><span>Balance estéreo</span><output id="balanceOut">Centro</output></label>
+        <input id="balanceSlider" type="range" min="-1" max="1" step="0.05" value="0">
+      </div>
+    </div>
+    <div class="sound-panel">
+      <h2>2. Frecuencias y tonos</h2>
+      <p>Comprueba graves, medios y agudos para detectar distorsión. Los agudos se atenúan automáticamente.</p>
+      <div class="control-group">
+        <label for="freqSlider"><span>Frecuencia</span><output id="freqOut">440 Hz</output></label>
+        <input id="freqSlider" type="range" min="40" max="14000" step="10" value="440">
+      </div>
+      <div class="btn-row">
+        <button id="testTone" class="btn primary" type="button" aria-pressed="false">Reproducir / Detener tono</button>
+        <button class="btn" type="button" data-freq="60">60 Hz</button>
+        <button class="btn" type="button" data-freq="250">250 Hz</button>
+        <button class="btn" type="button" data-freq="1000">1 kHz</button>
+        <button class="btn" type="button" data-freq="8000">8 kHz</button>
+      </div>
+    </div>
+    <div class="sound-panel">
+      <h2>3. Referencia de sincronía audio-vídeo</h2>
+      <p>Emite un pulso corto cada segundo junto a un destello visual para detectar retraso notable en Bluetooth.</p>
+      <div id="syncIndicator" class="sync-indicator" aria-live="off">Observa el destello y escucha el clic</div>
+      <div class="btn-row">
+        <button id="testSync" class="btn teal" type="button" aria-pressed="false">Iniciar / Detener pulso</button>
+      </div>
+    </div>
+  </div>
+  <div class="next-actions">
+    <span>Siguiente paso:</span>
+    <a href="/es/#workbenchMain">Cortar audio</a>
+    <a href="/es/song-key-finder/">Tonalidad</a>
+    <a href="/es/song-bpm-finder/">BPM</a>
+  </div>
+</section>
+    <section class="steps" id="how">
+      <h2>Cómo usarlo</h2>
+      <ol><li>Mantén el volumen del dispositivo moderado; la página inicia al 25 %.</li><li>Pulsa Izquierda (L) y Derecha (R) para confirmar los canales.</li><li>Usa las frecuencias o el pulso de sincronía; al ocultar la pestaña el audio se detiene solo.</li></ol>
+    </section>
+    <div class="lower-content">
+      <section id="section-1"><h2>Cuándo usar una prueba de sonido</h2><p>Útil al estrenar auriculares, revisar un cable de audio o comprobar si el Bluetooth tiene retraso antes de editar o jugar.</p><p class="context-link"><a href="/es/song-key-finder/">Detector de tonalidad (Song Key Finder)</a></p></section>
+      <section id="section-2"><h2>Límites honestos y cuidado auditivo</h2><p>Los tonos se generan en local con Web Audio API sin acceso al micrófono. Es una comprobación rápida de equipo, no una prueba auditiva médica ni una medición exacta de latencia en milisegundos.</p></section>
+    </div>
+    <section class="tool-faq">
+      <h2>FAQ</h2>
+      <details><summary>¿Se reproduce sonido fuerte al abrir la página?</summary><p>No. Solo suena al pulsar un botón, empieza al 25 % y se detiene al ocultar la pestaña.</p></details>
+      <details><summary>¿Por qué escucho el canal izquierdo en ambos oídos?</summary><p>Revisa si el audio mono está activado en los ajustes de accesibilidad de tu dispositivo.</p></details>
+      <details><summary>¿Mide la latencia exacta en milisegundos?</summary><p>No; sirve como referencia visual rápida para detectar desfase apreciable.</p></details>
+    </section>
+    <section class="related">
+      <h2>Otras herramientas de audio</h2>
+      <div class="related-links">
+        <a href="/es/#workbenchMain">Cortar audio</a>
+        <a href="/es/song-key-finder/">Detector de tonalidad (Song Key Finder)</a>
+        <a href="/es/song-bpm-finder/">Detector de BPM y Tap Tempo</a>
+        <a href="/es/audio-reverser/">Invertir audio online</a>
+        <a href="/es/mp3-splitter/">Divisor MP3 online: dividir por duración o marcas de tiempo</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="/es/">Sonic Cutter</a>
+    <nav aria-label="Idioma"><a href="/sound-test/" lang="zh-CN" hreflang="zh-CN">中文</a>
+      <a href="/en/sound-test/" lang="en" hreflang="en">English</a>
+      <a href="/ja/sound-test/" lang="ja" hreflang="ja">日本語</a>
+      <a href="/ko/sound-test/" lang="ko" hreflang="ko">한국어</a>
+      <a href="/fr/sound-test/" lang="fr" hreflang="fr">Français</a>
+      <a href="/de/sound-test/" lang="de" hreflang="de">Deutsch</a>
+      <a href="/es/sound-test/" lang="es" hreflang="es" aria-current="page">Español</a></nav>
+  </footer>
+  <script id="toolCopy" type="application/json">{"privacy":"Procesamiento local","noSignup":"Gratis sin registro","language":"Idioma","theme":"Cambiar tema","how":"Cómo usarlo","related":"Otras herramientas de audio","nextStep":"Siguiente paso:","choose":"Elegir archivo de audio","drop":"Arrastra un MP3, WAV, M4A, OGG o FLAC aquí (máx. 60 MB)","analyzing":"Decodificando y analizando en local...","decodeError":"No se pudo decodificar el archivo. Prueba un MP3 o WAV sin protección.","tooLarge":"El archivo supera los 60 MB.","conf_high":"Confianza alta","conf_medium":"Confianza media","conf_low":"Confianza baja — revisa alternativas","camelotLabel":"Camelot","tapsLabel":"toques","tapKeepGoing":"Sigue marcando el ritmo...","tapHint":"Haz clic en el botón o pulsa Espacio al ritmo de la música.","metroStart":"Reproducir pulso","metroStop":"Detener pulso","ready":"Listo. Empieza cualquier prueba a volumen bajo.","stopped":"Audio detenido.","stoppedHidden":"Audio detenido automáticamente al ocultar la pestaña.","playingLeft":"Reproduciendo canal IZQUIERDO.","playingRight":"Reproduciendo canal DERECHO.","playingTone":"Reproduciendo tono puro","playingSync":"Pulso audiovisual de referencia activo.","center":"Centro"}</script>
+  <script type="module" src="/assets/sound-test.mjs"></script>
+</body>
+</html>

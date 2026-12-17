@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-page-language="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Song Key Finder Online — Local Audio Key &amp; Camelot Wheel Detector | Sonic Cutter</title>
+  <meta name="description" content="Estimate the musical key, Camelot wheel code, relative major/minor key, and 12-pitch chromagram of local MP3 or WAV files privately in your browser.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#7643e8">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="canonical" href="https://www.tomp3.xyz/en/song-key-finder/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.tomp3.xyz/song-key-finder/">
+  <link rel="alternate" hreflang="en" href="https://www.tomp3.xyz/en/song-key-finder/">
+  <link rel="alternate" hreflang="ja" href="https://www.tomp3.xyz/ja/song-key-finder/">
+  <link rel="alternate" hreflang="ko" href="https://www.tomp3.xyz/ko/song-key-finder/">
+  <link rel="alternate" hreflang="fr" href="https://www.tomp3.xyz/fr/song-key-finder/">
+  <link rel="alternate" hreflang="de" href="https://www.tomp3.xyz/de/song-key-finder/">
+  <link rel="alternate" hreflang="es" href="https://www.tomp3.xyz/es/song-key-finder/">
+  <link rel="alternate" hreflang="x-default" href="https://www.tomp3.xyz/en/song-key-finder/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Song Key Finder Online">
+  <meta property="og:description" content="Estimate the musical key, Camelot wheel code, relative major/minor key, and 12-pitch chromagram of local MP3 or WAV files privately in your browser.">
+  <meta property="og:url" content="https://www.tomp3.xyz/en/song-key-finder/">
+  <meta property="og:image" content="https://www.tomp3.xyz/assets/audio-selection.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="637">
+  <meta property="og:image:alt" content="Song Key Finder Online">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Song Key Finder Online">
+  <meta name="twitter:description" content="Estimate the musical key, Camelot wheel code, relative major/minor key, and 12-pitch chromagram of local MP3 or WAV files privately in your browser.">
+  <meta name="twitter:image" content="https://www.tomp3.xyz/assets/audio-selection.png">
+  <meta name="twitter:image:alt" content="Song Key Finder Online">
+  <link rel="stylesheet" href="/assets/audio-tools.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.tomp3.xyz/en/song-key-finder/","url":"https://www.tomp3.xyz/en/song-key-finder/","name":"Song Key Finder Online","description":"Estimate the musical key, Camelot wheel code, relative major/minor key, and 12-pitch chromagram of local MP3 or WAV files privately in your browser.","inLanguage":"en","mainEntity":{"@id":"https://www.tomp3.xyz/en/song-key-finder/#app"},"dateModified":"2026-12-17"},{"@type":"WebApplication","@id":"https://www.tomp3.xyz/en/song-key-finder/#app","name":"Song Key Finder Online","description":"Estimate the musical key, Camelot wheel code, relative major/minor key, and 12-pitch chromagram of local MP3 or WAV files privately in your browser.","url":"https://www.tomp3.xyz/en/song-key-finder/","inLanguage":"en","operatingSystem":"Web browser","applicationCategory":"MultimediaApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sonic Cutter","item":"https://www.tomp3.xyz/en/"},{"@type":"ListItem","position":2,"name":"Key Finder","item":"https://www.tomp3.xyz/en/song-key-finder/"}]},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Are my unreleased tracks uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Decoding and pitch-class analysis run locally inside your browser tab; your audio file stays on your device."}},{"@type":"Question","name":"What is the Camelot code next to the key?","acceptedAnswer":{"@type":"Answer","text":"Camelot notation (such as 8A or 8B) is a shorthand DJs use for harmonic mixing. Adjacent numbers or matching numbers with A/B usually blend smoothly."}},{"@type":"Question","name":"Why might a song show its relative minor instead of major?","acceptedAnswer":{"@type":"Answer","text":"Relative major and minor scales contain the same seven pitch classes. When a track's tonal center is ambiguous, check the Relative Major/Minor card and candidate list."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="tool-header">
+    <a class="brand" href="/en/"><img src="/favicon.svg" width="28" height="28" alt="">Sonic Cutter</a>
+    <nav aria-label="Audio cutting use cases and guides">
+      <a href="/en/#workbenchMain">Audio Cutter</a>
+      <a href="/en/mp3-splitter/">MP3 Splitter</a>
+      <a href="/en/audio-reverser/">Audio Reverser</a>
+      <a href="/en/sound-test/">Sound Test</a>
+      <a href="/en/song-key-finder/" aria-current="page">Key Finder</a>
+      <a href="/en/song-bpm-finder/">BPM Finder</a>
+    </nav>
+    <div class="header-options">
+      <label><span class="sr-only">Language</span><select id="toolLanguage"><option value="/song-key-finder/">中文</option><option value="/en/song-key-finder/" selected>English</option><option value="/ja/song-key-finder/">日本語</option><option value="/ko/song-key-finder/">한국어</option><option value="/fr/song-key-finder/">Français</option><option value="/de/song-key-finder/">Deutsch</option><option value="/es/song-key-finder/">Español</option></select></label>
+      <button id="toolTheme" type="button" title="Toggle light or dark theme" aria-label="Toggle light or dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg></button>
+    </div>
+  </header>
+  <main id="content">
+    <section class="tool-intro">
+      <div>
+        <h1>Song Key Finder Online</h1>
+        <p class="lead">Drop a local audio file to estimate its musical key, Camelot mixing notation, confidence score, and reference BPM directly in your browser. Files stay on your device.</p>
+        <ul class="trust">
+          <li>Runs in your browser</li>
+          <li>No sign-up</li>
+          <li>Camelot code · 12-note chromagram</li>
+        </ul>
+      </div>
+      <img src="/assets/sonic-lavender.jpg" width="600" height="360" alt="" class="tool-art" fetchpriority="low">
+    </section>
+    <section class="workbench" id="keyWorkbench" aria-label="Song Key Finder Online">
+  <p id="keyStatus" class="status-bar" role="status" aria-live="polite">Drop an MP3, WAV, M4A, OGG, or FLAC file here, or click to select (up to 60 MB)</p>
+  <div id="keyDropzone" class="dropzone" tabindex="0">
+    <img src="/favicon.svg" width="44" height="44" alt="">
+    <h2 id="keyFileName">Choose local audio file</h2>
+    <p>Drop an MP3, WAV, M4A, OGG, or FLAC file here, or click to select (up to 60 MB)</p>
+    <button id="keyChoose" class="btn primary" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg>Choose local audio file</button>
+    <input id="keyFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" hidden>
+  </div>
+  <div id="keyResults" hidden>
+    <div class="result-grid">
+      <div class="metric-card highlight">
+        <div class="metric-label">Estimated Key</div>
+        <div id="keyMainValue" class="metric-value">—</div>
+        <div id="keyCamelotValue" class="metric-sub">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Relative Major / Minor</div>
+        <div id="keyRelativeValue" class="metric-value">—</div>
+        <div class="metric-sub">Other close candidates: <span id="keyAlts">—</span></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Estimate Confidence</div>
+        <div id="keyConfValue" class="metric-value">—</div>
+        <div id="keyConfSub" class="metric-sub">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Reference BPM</div>
+        <div id="keyBpmValue" class="metric-value">—</div>
+        <div class="metric-sub"><a href="/en/song-bpm-finder/">BPM Finder</a></div>
+      </div>
+    </div>
+    <div class="chroma-wrap">
+      <h3>12-Pitch Class Energy (Chromagram)</h3>
+      <div id="keyChromaBars" class="chroma-bars" aria-hidden="true"></div>
+    </div>
+    <div style="margin-top:16px">
+      <audio id="keyAudio" controls style="width:100%" aria-label="Local audio preview"></audio>
+    </div>
+  </div>
+  <div class="next-actions">
+    <span>Next step:</span>
+    <a href="/en/song-bpm-finder/">BPM Finder</a>
+    <a href="/en/#workbenchMain">Audio Cutter</a>
+    <a href="/en/audio-reverser/">Audio Reverser</a>
+  </div>
+</section>
+    <section class="steps" id="how">
+      <h2>How to use</h2>
+      <ol><li>Drop or choose a local MP3, WAV, M4A, OGG, or FLAC track (files never upload).</li><li>The browser computes a 12-pitch chromagram and matches it against major and minor profiles.</li><li>Review the estimated key, Camelot code, confidence, and relative key—and preview the track to confirm by ear.</li></ol>
+    </section>
+    <div class="lower-content">
+      <section id="section-1"><h2>Using Camelot codes and relative keys for DJing and production</h2><p>Relative keys such as C Major (8B) and A Minor (8A) share the exact same notes. Showing both the primary estimate, Camelot notation, and relative key helps DJs, vocalists, and producers spot harmonic matches quickly.</p><p class="context-link"><a href="/en/song-bpm-finder/">Song BPM Finder &amp; Tap Tempo</a></p></section>
+      <section id="section-2"><h2>Honest accuracy limits</h2><p>Automated key detection produces an estimate based on harmonic energy. Tracks with clear chords or melody usually score higher confidence; drum-only loops, heavy distortion, spoken word, or songs with key changes can lower accuracy. Always verify critical arrangements by ear.</p></section>
+    </div>
+    <section class="tool-faq">
+      <h2>FAQ</h2>
+      <details><summary>Are my unreleased tracks uploaded to a server?</summary><p>No. Decoding and pitch-class analysis run locally inside your browser tab; your audio file stays on your device.</p></details>
+      <details><summary>What is the Camelot code next to the key?</summary><p>Camelot notation (such as 8A or 8B) is a shorthand DJs use for harmonic mixing. Adjacent numbers or matching numbers with A/B usually blend smoothly.</p></details>
+      <details><summary>Why might a song show its relative minor instead of major?</summary><p>Relative major and minor scales contain the same seven pitch classes. When a track&#39;s tonal center is ambiguous, check the Relative Major/Minor card and candidate list.</p></details>
+    </section>
+    <section class="related">
+      <h2>Related audio tools</h2>
+      <div class="related-links">
+        <a href="/en/#workbenchMain">Audio Cutter</a>
+        <a href="/en/song-bpm-finder/">Song BPM Finder &amp; Tap Tempo</a>
+        <a href="/en/sound-test/">Online Sound Test</a>
+        <a href="/en/audio-reverser/">Audio Reverser Online</a>
+        <a href="/en/mp3-splitter/">MP3 Splitter Online: Split MP3 by Time Without Re-encoding</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="/en/">Sonic Cutter</a>
+    <nav aria-label="Language"><a href="/song-key-finder/" lang="zh-CN" hreflang="zh-CN">中文</a>
+      <a href="/en/song-key-finder/" lang="en" hreflang="en" aria-current="page">English</a>
+      <a href="/ja/song-key-finder/" lang="ja" hreflang="ja">日本語</a>
+      <a href="/ko/song-key-finder/" lang="ko" hreflang="ko">한국어</a>
+      <a href="/fr/song-key-finder/" lang="fr" hreflang="fr">Français</a>
+      <a href="/de/song-key-finder/" lang="de" hreflang="de">Deutsch</a>
+      <a href="/es/song-key-finder/" lang="es" hreflang="es">Español</a></nav>
+  </footer>
+  <script id="toolCopy" type="application/json">{"privacy":"Runs in your browser","noSignup":"No sign-up","language":"Language","theme":"Toggle light or dark theme","how":"How to use","related":"Related audio tools","nextStep":"Next step:","choose":"Choose local audio file","drop":"Drop an MP3, WAV, M4A, OGG, or FLAC file here, or click to select (up to 60 MB)","analyzing":"Decoding and analyzing locally in your browser...","decodeError":"Could not decode this file. Try a standard unencrypted MP3 or WAV.","tooLarge":"File is over 60 MB. Please choose a smaller audio file.","conf_high":"High confidence","conf_medium":"Moderate confidence","conf_low":"Low confidence — check alternatives","camelotLabel":"Camelot","tapsLabel":"taps","tapKeepGoing":"Keep tapping steadily on the beat...","tapHint":"Click the pad or press Spacebar in time with the music.","metroStart":"Play beat click","metroStop":"Stop beat click","ready":"Ready. Choose a test below to start at low volume.","stopped":"Audio stopped.","stoppedHidden":"Audio stopped automatically because the tab was hidden.","playingLeft":"Playing test tone on the LEFT channel.","playingRight":"Playing test tone on the RIGHT channel.","playingTone":"Playing sine tone","playingSync":"Audio-visual pulse running. Watch the bar and listen for alignment.","center":"Center"}</script>
+  <script type="module" src="/assets/song-key-finder.mjs"></script>
+</body>
+</html>

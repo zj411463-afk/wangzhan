@@ -14,6 +14,7 @@ const files = [
   "assets/mp3-frames.mjs", "assets/mp3-splitter.mjs", "assets/mp3-splitter-worker.mjs", "assets/mp3-splitter.css",
   "assets/mp3-splitter.png",
   "assets/audio-reverser.mjs", "assets/audio-reverser-core.mjs", "assets/audio-reverser-worker.mjs", "assets/audio-reverser.css", "assets/audio-reverser.png",
+  "assets/audio-tools.css", "assets/audio-analysis-core.mjs", "assets/song-key-finder.mjs", "assets/song-bpm-finder.mjs", "assets/sound-test.mjs",
   "assets/vendor/jszip-3.10.1.min.js", "assets/vendor/jszip-LICENSE.txt", "assets/vendor/lucide-LICENSE.txt",
   ...contentFiles,
   ...["en", "ja", "ko", "fr", "de", "es"].map((locale) => `${locale}/index.html`)

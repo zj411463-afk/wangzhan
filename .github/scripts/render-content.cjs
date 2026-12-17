@@ -4,6 +4,7 @@ const { locales, languageNames, routes, sitePath, content, mobileTips } = requir
 const { data: splitterCopy } = require("../splitter-pages.cjs");
 const splitterMarkup = require("../splitter-markup.cjs");
 const reverserMarkup = require("../reverser-markup.cjs");
+const audioToolsMarkup = require("../audio-tools-markup.cjs");
 const origin = "https://www.tomp3.xyz";
 const published = "2026-11-04";
 const updated = "2026-11-05";
@@ -30,6 +31,12 @@ for (const locale of locales) {
       const filename = path.join(sitePath(locale, key).slice(1), "index.html");
       fs.mkdirSync(path.dirname(filename), { recursive: true });
       fs.writeFileSync(filename, reverserMarkup({ locale, page, locales, languageNames, sitePath, content }));
+      continue;
+    }
+    if (["soundtest", "keyfinder", "bpmfinder"].includes(key)) {
+      const filename = path.join(sitePath(locale, key).slice(1), "index.html");
+      fs.mkdirSync(path.dirname(filename), { recursive: true });
+      fs.writeFileSync(filename, audioToolsMarkup({ key, locale, locales, languageNames, sitePath, content }));
       continue;
     }
     const isGuide = Boolean(page.steps);
@@ -147,17 +154,24 @@ const resourceCopy = Object.fromEntries(locales.map((locale) => [locale, {
   speech: content[locale].pages.speech.title,
   splitter: content[locale].pages.splitter.title,
   edit: content[locale].pages.edit.title,
-  reverser: content[locale].pages.reverser.title
+  reverser: content[locale].pages.reverser.title,
+  soundtest: content[locale].pages.soundtest.title,
+  keyfinder: content[locale].pages.keyfinder.title,
+  bpmfinder: content[locale].pages.bpmfinder.title
 }]));
-const resourceMarkup = `<section class="resource-section" aria-labelledby="resourceHeading">
-      <h2 id="resourceHeading" data-resource="heading">${escape(resourceCopy.zh.heading)}</h2>
-      <div class="resource-grid">${Object.keys(routes).map((key) => `<a data-resource="${key}" href="${sitePath("zh", key)}">${escape(resourceCopy.zh[key])}</a>`).join("\n      ")}</div>
+const buildResourceMarkup = (locale) => `<section class="resource-section" aria-labelledby="resourceHeading">
+      <h2 id="resourceHeading" data-resource="heading">${escape(resourceCopy[locale].heading)}</h2>
+      <div class="resource-grid">${Object.keys(routes).map((key) => `<a data-resource="${key}" href="${sitePath(locale, key)}">${escape(resourceCopy[locale][key])}</a>`).join("\n      ")}</div>
     </section>`;
-const index = fs.readFileSync("index.html", "utf8");
-if (!index.includes("<!-- resources:start -->") || !index.includes("// resource-copy:start")) throw new Error("Editor resource markers missing");
-fs.writeFileSync("index.html", index
-  .replace(/<!-- resources:start -->[\s\S]*?<!-- resources:end -->/, `<!-- resources:start -->\n    ${resourceMarkup}\n    <!-- resources:end -->`)
-  .replace(/\/\/ resource-copy:start[\s\S]*?\/\/ resource-copy:end/, `// resource-copy:start\n    const resourceTranslations = ${JSON.stringify(resourceCopy)};\n    // resource-copy:end`));
+for (const locale of locales) {
+  const file = locale === "zh" ? "index.html" : `${locale}/index.html`;
+  if (!fs.existsSync(file)) continue;
+  const html = fs.readFileSync(file, "utf8");
+  if (!html.includes("<!-- resources:start -->") || !html.includes("// resource-copy:start")) throw new Error(`Editor resource markers missing in ${file}`);
+  fs.writeFileSync(file, html
+    .replace(/<!-- resources:start -->[\s\S]*?<!-- resources:end -->/, `<!-- resources:start -->\n    ${buildResourceMarkup(locale)}\n    <!-- resources:end -->`)
+    .replace(/\/\/ resource-copy:start[\s\S]*?\/\/ resource-copy:end/, `// resource-copy:start\n    const resourceTranslations = ${JSON.stringify(resourceCopy)};\n    // resource-copy:end`));
+}
 const urls = locales.flatMap((locale) => [sitePath(locale), ...Object.keys(routes).map((key) => sitePath(locale, key))]);
 fs.writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `  <url><loc>${origin}${url}</loc></url>`).join("\n")}\n</urlset>\n`);
 console.log(`Generated ${locales.length * Object.keys(routes).length} localized content pages and ${urls.length} sitemap URLs.`);

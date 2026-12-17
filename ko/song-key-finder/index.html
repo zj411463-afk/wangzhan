@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko" data-page-language="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>노래 키 찾기 (Song Key Finder)｜브라우저 로컬 음정·Camelot 분석 | Sonic Cutter</title>
+  <meta name="description" content="MP3, WAV 오디오의 음악 키(장조/단조), Camelot 코드, 나란한조, 12음 크로마그램을 업로드 없이 브라우저에서 로컬로 추정합니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#7643e8">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="canonical" href="https://www.tomp3.xyz/ko/song-key-finder/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.tomp3.xyz/song-key-finder/">
+  <link rel="alternate" hreflang="en" href="https://www.tomp3.xyz/en/song-key-finder/">
+  <link rel="alternate" hreflang="ja" href="https://www.tomp3.xyz/ja/song-key-finder/">
+  <link rel="alternate" hreflang="ko" href="https://www.tomp3.xyz/ko/song-key-finder/">
+  <link rel="alternate" hreflang="fr" href="https://www.tomp3.xyz/fr/song-key-finder/">
+  <link rel="alternate" hreflang="de" href="https://www.tomp3.xyz/de/song-key-finder/">
+  <link rel="alternate" hreflang="es" href="https://www.tomp3.xyz/es/song-key-finder/">
+  <link rel="alternate" hreflang="x-default" href="https://www.tomp3.xyz/en/song-key-finder/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="노래 키 찾기 (Song Key Finder)">
+  <meta property="og:description" content="MP3, WAV 오디오의 음악 키(장조/단조), Camelot 코드, 나란한조, 12음 크로마그램을 업로드 없이 브라우저에서 로컬로 추정합니다.">
+  <meta property="og:url" content="https://www.tomp3.xyz/ko/song-key-finder/">
+  <meta property="og:image" content="https://www.tomp3.xyz/assets/audio-selection.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="637">
+  <meta property="og:image:alt" content="노래 키 찾기 (Song Key Finder)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="노래 키 찾기 (Song Key Finder)">
+  <meta name="twitter:description" content="MP3, WAV 오디오의 음악 키(장조/단조), Camelot 코드, 나란한조, 12음 크로마그램을 업로드 없이 브라우저에서 로컬로 추정합니다.">
+  <meta name="twitter:image" content="https://www.tomp3.xyz/assets/audio-selection.png">
+  <meta name="twitter:image:alt" content="노래 키 찾기 (Song Key Finder)">
+  <link rel="stylesheet" href="/assets/audio-tools.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.tomp3.xyz/ko/song-key-finder/","url":"https://www.tomp3.xyz/ko/song-key-finder/","name":"노래 키 찾기 (Song Key Finder)","description":"MP3, WAV 오디오의 음악 키(장조/단조), Camelot 코드, 나란한조, 12음 크로마그램을 업로드 없이 브라우저에서 로컬로 추정합니다.","inLanguage":"ko","mainEntity":{"@id":"https://www.tomp3.xyz/ko/song-key-finder/#app"},"dateModified":"2026-12-17"},{"@type":"WebApplication","@id":"https://www.tomp3.xyz/ko/song-key-finder/#app","name":"노래 키 찾기 (Song Key Finder)","description":"MP3, WAV 오디오의 음악 키(장조/단조), Camelot 코드, 나란한조, 12음 크로마그램을 업로드 없이 브라우저에서 로컬로 추정합니다.","url":"https://www.tomp3.xyz/ko/song-key-finder/","inLanguage":"ko","operatingSystem":"Web browser","applicationCategory":"MultimediaApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sonic Cutter","item":"https://www.tomp3.xyz/ko/"},{"@type":"ListItem","position":2,"name":"키 찾기","item":"https://www.tomp3.xyz/ko/song-key-finder/"}]},{"@type":"FAQPage","inLanguage":"ko","mainEntity":[{"@type":"Question","name":"파일이 서버에 업로드되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 디코딩과 키 분석은 브라우저 내부에서만 실행됩니다."}},{"@type":"Question","name":"Camelot 코드란 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"DJ 하모닉 믹싱에서 키 호환성을 숫자와 A/B로 표시하는 표기법입니다."}},{"@type":"Question","name":"왜 가끔 나란한조로 표시되나요?","acceptedAnswer":{"@type":"Answer","text":"장조와 나란한 단조는 같은 7개 음을 쓰기 때문입니다. 나란한조 카드를 함께 참고하세요."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#content">본문으로 이동</a>
+  <header class="tool-header">
+    <a class="brand" href="/ko/"><img src="/favicon.svg" width="28" height="28" alt="">Sonic Cutter</a>
+    <nav aria-label="오디오 자르기 활용 사례와 안내">
+      <a href="/ko/#workbenchMain">오디오 자르기</a>
+      <a href="/ko/mp3-splitter/">MP3 분할</a>
+      <a href="/ko/audio-reverser/">역재생</a>
+      <a href="/ko/sound-test/">사운드 테스트</a>
+      <a href="/ko/song-key-finder/" aria-current="page">키 찾기</a>
+      <a href="/ko/song-bpm-finder/">BPM 측정</a>
+    </nav>
+    <div class="header-options">
+      <label><span class="sr-only">언어</span><select id="toolLanguage"><option value="/song-key-finder/">中文</option><option value="/en/song-key-finder/">English</option><option value="/ja/song-key-finder/">日本語</option><option value="/ko/song-key-finder/" selected>한국어</option><option value="/fr/song-key-finder/">Français</option><option value="/de/song-key-finder/">Deutsch</option><option value="/es/song-key-finder/">Español</option></select></label>
+      <button id="toolTheme" type="button" title="라이트/다크 전환" aria-label="라이트/다크 전환" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg></button>
+    </div>
+  </header>
+  <main id="content">
+    <section class="tool-intro">
+      <div>
+        <h1>노래 키 찾기 (Song Key Finder)</h1>
+        <p class="lead">로컬 오디오 파일을 끌어다 놓으면 브라우저에서 바로 곡의 키(Key), Camelot 코드, 신뢰도, 참고 BPM을 추정합니다. 파일은 서버로 전송되지 않습니다.</p>
+        <ul class="trust">
+          <li>브라우저 로컬 처리</li>
+          <li>가입 없이 무료</li>
+          <li>Camelot 코드 · 12음 분포</li>
+        </ul>
+      </div>
+      <img src="/assets/sonic-lavender.jpg" width="600" height="360" alt="" class="tool-art" fetchpriority="low">
+    </section>
+    <section class="workbench" id="keyWorkbench" aria-label="노래 키 찾기 (Song Key Finder)">
+  <p id="keyStatus" class="status-bar" role="status" aria-live="polite">MP3 / WAV / M4A / OGG / FLAC 파일을 끌어다 놓거나 클릭하세요 (최대 60 MB)</p>
+  <div id="keyDropzone" class="dropzone" tabindex="0">
+    <img src="/favicon.svg" width="44" height="44" alt="">
+    <h2 id="keyFileName">로컬 오디오 파일 선택</h2>
+    <p>MP3 / WAV / M4A / OGG / FLAC 파일을 끌어다 놓거나 클릭하세요 (최대 60 MB)</p>
+    <button id="keyChoose" class="btn primary" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg>로컬 오디오 파일 선택</button>
+    <input id="keyFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" hidden>
+  </div>
+  <div id="keyResults" hidden>
+    <div class="result-grid">
+      <div class="metric-card highlight">
+        <div class="metric-label">추정 키 (Key)</div>
+        <div id="keyMainValue" class="metric-value">—</div>
+        <div id="keyCamelotValue" class="metric-sub">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">나란한조 참고</div>
+        <div id="keyRelativeValue" class="metric-value">—</div>
+        <div class="metric-sub">기타 근접 후보: <span id="keyAlts">—</span></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">추정 신뢰도</div>
+        <div id="keyConfValue" class="metric-value">—</div>
+        <div id="keyConfSub" class="metric-sub">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">참고 BPM</div>
+        <div id="keyBpmValue" class="metric-value">—</div>
+        <div class="metric-sub"><a href="/ko/song-bpm-finder/">BPM 측정</a></div>
+      </div>
+    </div>
+    <div class="chroma-wrap">
+      <h3>12음 에너지 분포 (Chromagram)</h3>
+      <div id="keyChromaBars" class="chroma-bars" aria-hidden="true"></div>
+    </div>
+    <div style="margin-top:16px">
+      <audio id="keyAudio" controls style="width:100%" aria-label="로컬 미리듣기"></audio>
+    </div>
+  </div>
+  <div class="next-actions">
+    <span>다음 작업:</span>
+    <a href="/ko/song-bpm-finder/">BPM 측정</a>
+    <a href="/ko/#workbenchMain">오디오 자르기</a>
+    <a href="/ko/audio-reverser/">역재생</a>
+  </div>
+</section>
+    <section class="steps" id="how">
+      <h2>사용 방법</h2>
+      <ol><li>MP3, WAV, M4A, OGG 또는 FLAC 파일을 선택하거나 드롭합니다.</li><li>브라우저가 12음 크로마 특징을 분석해 추정 키와 Camelot 코드를 표시합니다.</li><li>신뢰도와 나란한조 후보를 함께 확인하고 오디오를 재생해 귀로 최종 점검하세요.</li></ol>
+    </section>
+    <div class="lower-content">
+      <section id="section-1"><h2>Camelot 코드와 나란한조를 함께 보는 이유</h2><p>C Major(8B)와 A Minor(8A)는 같은 구성음을 공유합니다. 나란한조와 신뢰도를 함께 보면 DJ 믹싱과 편곡 시 훨씬 빠르게 판단할 수 있습니다.</p><p class="context-link"><a href="/ko/song-bpm-finder/">노래 BPM 측정기 &amp; 탭 템포</a></p></section>
+      <section id="section-2"><h2>추정 정확도의 한계</h2><p>화음과 멜로디가 뚜렷한 트랙에서 정확도가 높습니다. 드럼 루프, 과도한 왜곡, 전조가 잦은 곡은 추정치의 신뢰도가 낮아질 수 있습니다.</p></section>
+    </div>
+    <section class="tool-faq">
+      <h2>FAQ</h2>
+      <details><summary>파일이 서버에 업로드되나요?</summary><p>아니요. 모든 디코딩과 키 분석은 브라우저 내부에서만 실행됩니다.</p></details>
+      <details><summary>Camelot 코드란 무엇인가요?</summary><p>DJ 하모닉 믹싱에서 키 호환성을 숫자와 A/B로 표시하는 표기법입니다.</p></details>
+      <details><summary>왜 가끔 나란한조로 표시되나요?</summary><p>장조와 나란한 단조는 같은 7개 음을 쓰기 때문입니다. 나란한조 카드를 함께 참고하세요.</p></details>
+    </section>
+    <section class="related">
+      <h2>관련 오디오 도구</h2>
+      <div class="related-links">
+        <a href="/ko/#workbenchMain">오디오 자르기</a>
+        <a href="/ko/song-bpm-finder/">노래 BPM 측정기 &amp; 탭 템포</a>
+        <a href="/ko/sound-test/">온라인 사운드 테스트</a>
+        <a href="/ko/audio-reverser/">온라인 오디오 역재생</a>
+        <a href="/ko/mp3-splitter/">온라인 MP3 분할: 길이와 시간점으로 나누기</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="/ko/">Sonic Cutter</a>
+    <nav aria-label="언어"><a href="/song-key-finder/" lang="zh-CN" hreflang="zh-CN">中文</a>
+      <a href="/en/song-key-finder/" lang="en" hreflang="en">English</a>
+      <a href="/ja/song-key-finder/" lang="ja" hreflang="ja">日本語</a>
+      <a href="/ko/song-key-finder/" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+      <a href="/fr/song-key-finder/" lang="fr" hreflang="fr">Français</a>
+      <a href="/de/song-key-finder/" lang="de" hreflang="de">Deutsch</a>
+      <a href="/es/song-key-finder/" lang="es" hreflang="es">Español</a></nav>
+  </footer>
+  <script id="toolCopy" type="application/json">{"privacy":"브라우저 로컬 처리","noSignup":"가입 없이 무료","language":"언어","theme":"라이트/다크 전환","how":"사용 방법","related":"관련 오디오 도구","nextStep":"다음 작업:","choose":"로컬 오디오 파일 선택","drop":"MP3 / WAV / M4A / OGG / FLAC 파일을 끌어다 놓거나 클릭하세요 (최대 60 MB)","analyzing":"브라우저에서 로컬 디코딩 및 분석 중...","decodeError":"파일을 디코딩할 수 없습니다. 암호화되지 않은 MP3 또는 WAV를 시도하세요.","tooLarge":"파일 크기가 60 MB를 초과합니다.","conf_high":"신뢰도 높음","conf_medium":"신뢰도 보통","conf_low":"신뢰도 낮음 — 대안 확인 권장","camelotLabel":"Camelot","tapsLabel":"회 탭","tapKeepGoing":"박자에 맞춰 계속 탭하세요...","tapHint":"버튼을 클릭하거나 스페이스바를 리듬에 맞춰 누르세요.","metroStart":"박자 클릭 재생","metroStop":"박자 클릭 정지","ready":"준비됨. 낮은 볼륨에서 테스트를 시작하세요.","stopped":"재생이 중지되었습니다.","stoppedHidden":"탭이 백그라운드로 이동해 자동으로 중지되었습니다.","playingLeft":"왼쪽(L) 채널 테스트음 재생 중...","playingRight":"오른쪽(R) 채널 테스트음 재생 중...","playingTone":"사인파 재생 중","playingSync":"오디오-비주얼 동기화 펄스 실행 중입니다.","center":"중앙"}</script>
+  <script type="module" src="/assets/song-key-finder.mjs"></script>
+</body>
+</html>

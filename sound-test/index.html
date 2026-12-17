@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN" data-page-language="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>在线声音测试｜左右声道、耳机扬声器与音画同步检测 | Sonic Cutter</title>
+  <meta name="description" content="免费在线测试耳机和扬声器的左右声道、立体声平衡、20Hz–16kHz 频率响应与音画同步参考。默认低音量起步，切后台自动静音。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#7643e8">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="canonical" href="https://www.tomp3.xyz/sound-test/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.tomp3.xyz/sound-test/">
+  <link rel="alternate" hreflang="en" href="https://www.tomp3.xyz/en/sound-test/">
+  <link rel="alternate" hreflang="ja" href="https://www.tomp3.xyz/ja/sound-test/">
+  <link rel="alternate" hreflang="ko" href="https://www.tomp3.xyz/ko/sound-test/">
+  <link rel="alternate" hreflang="fr" href="https://www.tomp3.xyz/fr/sound-test/">
+  <link rel="alternate" hreflang="de" href="https://www.tomp3.xyz/de/sound-test/">
+  <link rel="alternate" hreflang="es" href="https://www.tomp3.xyz/es/sound-test/">
+  <link rel="alternate" hreflang="x-default" href="https://www.tomp3.xyz/en/sound-test/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="在线声音测试（Sound Test）">
+  <meta property="og:description" content="免费在线测试耳机和扬声器的左右声道、立体声平衡、20Hz–16kHz 频率响应与音画同步参考。默认低音量起步，切后台自动静音。">
+  <meta property="og:url" content="https://www.tomp3.xyz/sound-test/">
+  <meta property="og:image" content="https://www.tomp3.xyz/assets/audio-selection.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="637">
+  <meta property="og:image:alt" content="在线声音测试（Sound Test）">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="在线声音测试（Sound Test）">
+  <meta name="twitter:description" content="免费在线测试耳机和扬声器的左右声道、立体声平衡、20Hz–16kHz 频率响应与音画同步参考。默认低音量起步，切后台自动静音。">
+  <meta name="twitter:image" content="https://www.tomp3.xyz/assets/audio-selection.png">
+  <meta name="twitter:image:alt" content="在线声音测试（Sound Test）">
+  <link rel="stylesheet" href="/assets/audio-tools.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.tomp3.xyz/sound-test/","url":"https://www.tomp3.xyz/sound-test/","name":"在线声音测试（Sound Test）","description":"免费在线测试耳机和扬声器的左右声道、立体声平衡、20Hz–16kHz 频率响应与音画同步参考。默认低音量起步，切后台自动静音。","inLanguage":"zh-CN","mainEntity":{"@id":"https://www.tomp3.xyz/sound-test/#app"},"dateModified":"2026-12-17"},{"@type":"WebApplication","@id":"https://www.tomp3.xyz/sound-test/#app","name":"在线声音测试（Sound Test）","description":"免费在线测试耳机和扬声器的左右声道、立体声平衡、20Hz–16kHz 频率响应与音画同步参考。默认低音量起步，切后台自动静音。","url":"https://www.tomp3.xyz/sound-test/","inLanguage":"zh-CN","operatingSystem":"Web browser","applicationCategory":"MultimediaApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sonic Cutter","item":"https://www.tomp3.xyz/"},{"@type":"ListItem","position":2,"name":"声音测试","item":"https://www.tomp3.xyz/sound-test/"}]},{"@type":"FAQPage","inLanguage":"zh-CN","mainEntity":[{"@type":"Question","name":"点开页面会自动放出很大声音吗？","acceptedAnswer":{"@type":"Answer","text":"不会。所有声音都必须由你主动点击按钮才会播放，且默认初始音量为 25%，切换浏览器标签页时会自动停止。"}},{"@type":"Question","name":"为什么右声道响的时候两边都能听到？","acceptedAnswer":{"@type":"Answer","text":"请检查手机或电脑系统是否开启了“单声道音频（Mono Audio）”辅助功能，或耳机插头是否未完全插紧。"}},{"@type":"Question","name":"这个频率测试能用来给进水手机排水吗？","acceptedAnswer":{"@type":"Answer","text":"不能保证。声波振动无法替代专业干燥处理，本工具仅用于检查扬声器与耳机发声是否正常，请勿将其当作进水维修方案。"}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="tool-header">
+    <a class="brand" href="/"><img src="/favicon.svg" width="28" height="28" alt="">Sonic Cutter</a>
+    <nav aria-label="音频剪切场景与教程">
+      <a href="/#workbenchMain">音频剪切</a>
+      <a href="/mp3-splitter/">MP3 分段</a>
+      <a href="/audio-reverser/">音频倒放</a>
+      <a href="/sound-test/" aria-current="page">声音测试</a>
+      <a href="/song-key-finder/">歌曲测调</a>
+      <a href="/song-bpm-finder/">BPM 测速</a>
+    </nav>
+    <div class="header-options">
+      <label><span class="sr-only">语言</span><select id="toolLanguage"><option value="/sound-test/" selected>中文</option><option value="/en/sound-test/">English</option><option value="/ja/sound-test/">日本語</option><option value="/ko/sound-test/">한국어</option><option value="/fr/sound-test/">Français</option><option value="/de/sound-test/">Deutsch</option><option value="/es/sound-test/">Español</option></select></label>
+      <button id="toolTheme" type="button" title="切换明暗主题" aria-label="切换明暗主题" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg></button>
+    </div>
+  </header>
+  <main id="content">
+    <section class="tool-intro">
+      <div>
+        <h1>在线声音测试（Sound Test）</h1>
+        <p class="lead">快速检查耳机、音箱或蓝牙设备的左右声道是否正确、有无偏音，以及不同频段与音画同步表现。默认以 25% 低音量安全起步，点击后才会发声。</p>
+        <ul class="trust">
+          <li>浏览器本地运行</li>
+          <li>免登录免费</li>
+          <li>默认低音量 · 切页自动停止</li>
+        </ul>
+      </div>
+      <img src="/assets/sonic-lavender.jpg" width="600" height="360" alt="" class="tool-art" fetchpriority="low">
+    </section>
+    <section class="workbench" id="soundWorkbench" aria-label="在线声音测试（Sound Test）">
+  <div class="volume-bar">
+    <div class="volume-control">
+      <label for="masterVolume"><strong>安全主音量</strong></label>
+      <input id="masterVolume" type="range" min="5" max="100" step="1" value="25">
+      <output id="masterVolumeOut" for="masterVolume">25%</output>
+    </div>
+    <button id="stopAllSound" class="btn danger" type="button">立即停止所有声音</button>
+  </div>
+  <p id="soundStatus" class="status-bar" role="status" aria-live="polite">已就绪，点击任意测试项开始。</p>
+  <div class="sound-grid">
+    <div class="sound-panel">
+      <h2>1. 左右声道与立体声测试</h2>
+      <p>分别向左侧和右侧发送柔和纯音，确认耳机没有戴反或单边无声。</p>
+      <div class="btn-row">
+        <button id="testLeft" class="btn primary" type="button" aria-pressed="false">测试左声道 (L)</button>
+        <button id="testRight" class="btn primary" type="button" aria-pressed="false">测试右声道 (R)</button>
+        <button id="testStereo" class="btn" type="button" aria-pressed="false">左右交替循环</button>
+      </div>
+      <div class="control-group">
+        <label for="balanceSlider"><span>立体声平衡</span><output id="balanceOut">居中</output></label>
+        <input id="balanceSlider" type="range" min="-1" max="1" step="0.05" value="0">
+      </div>
+    </div>
+    <div class="sound-panel">
+      <h2>2. 频率与低音/高频响应</h2>
+      <p>测试扬声器在低频、人声中频和高频下的清晰度与杂音。高频已自动限幅保护听力。</p>
+      <div class="control-group">
+        <label for="freqSlider"><span>目标频率</span><output id="freqOut">440 Hz</output></label>
+        <input id="freqSlider" type="range" min="40" max="14000" step="10" value="440">
+      </div>
+      <div class="btn-row">
+        <button id="testTone" class="btn primary" type="button" aria-pressed="false">播放 / 停止纯音</button>
+        <button class="btn" type="button" data-freq="60">60 Hz</button>
+        <button class="btn" type="button" data-freq="250">250 Hz</button>
+        <button class="btn" type="button" data-freq="1000">1 kHz</button>
+        <button class="btn" type="button" data-freq="8000">8 kHz</button>
+      </div>
+    </div>
+    <div class="sound-panel">
+      <h2>3. 音画同步延迟参考</h2>
+      <p>每秒发出一次短促滴声并同步闪烁色块，用于直观观察蓝牙耳机或外接音箱是否存在明显延迟。</p>
+      <div id="syncIndicator" class="sync-indicator" aria-live="off">观察此处闪烁与滴声是否同步</div>
+      <div class="btn-row">
+        <button id="testSync" class="btn teal" type="button" aria-pressed="false">开始 / 停止同步脉冲</button>
+      </div>
+    </div>
+  </div>
+  <div class="next-actions">
+    <span>下一步常用工具：</span>
+    <a href="/#workbenchMain">音频剪切</a>
+    <a href="/song-key-finder/">歌曲测调</a>
+    <a href="/song-bpm-finder/">BPM 测速</a>
+  </div>
+</section>
+    <section class="steps" id="how">
+      <h2>使用方法</h2>
+      <ol><li>先把系统音量调到舒适水平，页面默认从 25% 安全音量开始。</li><li>点击“测试左声道 (L)”和“测试右声道 (R)”，确认耳机或音箱方向和响度一致。</li><li>按需滑动频率条或开启音画同步脉冲，排查杂音、低音缺失或蓝牙延迟；随时点击停止或切换标签页会自动静音。</li></ol>
+    </section>
+    <div class="lower-content">
+      <section id="section-1"><h2>什么时候需要做在线声音测试</h2><p>刚买新耳机、更换音频线、切换蓝牙设备，或剪辑/游戏感觉声场偏移时，直接用浏览器测试左右声道与频率响应，无需安装任何软件。</p><p class="context-link"><a href="/song-key-finder/">在线歌曲调性检测（Song Key Finder）</a></p></section>
+      <section id="section-2"><h2>安全与使用边界说明</h2><p>本工具使用浏览器 Web Audio API 本地合成声音，不会采集麦克风。高频段已做柔和衰减，但仍建议保持适中音量。浏览器内的频率与音画脉冲仅供设备排查参考，不能替代医疗听力检测，也无法精确测量硬件级端到端毫秒延迟。</p></section>
+    </div>
+    <section class="tool-faq">
+      <h2>FAQ</h2>
+      <details><summary>点开页面会自动放出很大声音吗？</summary><p>不会。所有声音都必须由你主动点击按钮才会播放，且默认初始音量为 25%，切换浏览器标签页时会自动停止。</p></details>
+      <details><summary>为什么右声道响的时候两边都能听到？</summary><p>请检查手机或电脑系统是否开启了“单声道音频（Mono Audio）”辅助功能，或耳机插头是否未完全插紧。</p></details>
+      <details><summary>这个频率测试能用来给进水手机排水吗？</summary><p>不能保证。声波振动无法替代专业干燥处理，本工具仅用于检查扬声器与耳机发声是否正常，请勿将其当作进水维修方案。</p></details>
+    </section>
+    <section class="related">
+      <h2>相关音频工具</h2>
+      <div class="related-links">
+        <a href="/#workbenchMain">音频剪切</a>
+        <a href="/song-key-finder/">在线歌曲调性检测（Song Key Finder）</a>
+        <a href="/song-bpm-finder/">在线歌曲 BPM 测速（Song BPM Finder）</a>
+        <a href="/audio-reverser/">在线音频倒放</a>
+        <a href="/mp3-splitter/">在线 MP3 分割工具：按时长或时间点拆分音乐</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="/">Sonic Cutter</a>
+    <nav aria-label="语言"><a href="/sound-test/" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a>
+      <a href="/en/sound-test/" lang="en" hreflang="en">English</a>
+      <a href="/ja/sound-test/" lang="ja" hreflang="ja">日本語</a>
+      <a href="/ko/sound-test/" lang="ko" hreflang="ko">한국어</a>
+      <a href="/fr/sound-test/" lang="fr" hreflang="fr">Français</a>
+      <a href="/de/sound-test/" lang="de" hreflang="de">Deutsch</a>
+      <a href="/es/sound-test/" lang="es" hreflang="es">Español</a></nav>
+  </footer>
+  <script id="toolCopy" type="application/json">{"privacy":"浏览器本地运行","noSignup":"免登录免费","language":"语言","theme":"切换明暗主题","how":"使用方法","related":"相关音频工具","nextStep":"下一步常用工具：","choose":"选择本地音频文件","drop":"拖放 MP3 / WAV / M4A / OGG / FLAC 到此处，或点击选择（建议 60 MB 以内）","analyzing":"正在浏览器本地解码并分析...","decodeError":"无法解码该音频文件，请尝试标准未加密的 MP3 或 WAV。","tooLarge":"文件超过 60 MB，请选择较小的音频文件。","conf_high":"置信度较高","conf_medium":"置信度中等","conf_low":"置信度较低（建议对照备选结果）","camelotLabel":"Camelot 混音码","tapsLabel":"次敲击","tapKeepGoing":"请按节奏继续敲击...","tapHint":"点击按钮或按键盘空格键跟着节奏敲击","metroStart":"播放节拍参考音","metroStop":"停止节拍音","ready":"已就绪，点击任意测试项开始。","stopped":"已停止播放。","stoppedHidden":"页面切到后台，已自动停止声音输出。","playingLeft":"正在播放左声道测试音...","playingRight":"正在播放右声道测试音...","playingTone":"正在播放纯音","playingSync":"音画同步参考脉冲运行中，观察色块闪烁与滴声是否对齐。","center":"居中"}</script>
+  <script type="module" src="/assets/sound-test.mjs"></script>
+</body>
+</html>

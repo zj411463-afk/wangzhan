@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN" data-page-language="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>在线歌曲 BPM 测速工具（Song BPM Finder）｜自动检测与手动 Tap 测速 | Sonic Cutter</title>
+  <meta name="description" content="免费在线检测 MP3/WAV 歌曲 BPM 速度，支持一键半速/倍速切换、节拍器点击核对与键盘空格键 Tap Tempo 手动测速，纯本地不上传。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#7643e8">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="canonical" href="https://www.tomp3.xyz/song-bpm-finder/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.tomp3.xyz/song-bpm-finder/">
+  <link rel="alternate" hreflang="en" href="https://www.tomp3.xyz/en/song-bpm-finder/">
+  <link rel="alternate" hreflang="ja" href="https://www.tomp3.xyz/ja/song-bpm-finder/">
+  <link rel="alternate" hreflang="ko" href="https://www.tomp3.xyz/ko/song-bpm-finder/">
+  <link rel="alternate" hreflang="fr" href="https://www.tomp3.xyz/fr/song-bpm-finder/">
+  <link rel="alternate" hreflang="de" href="https://www.tomp3.xyz/de/song-bpm-finder/">
+  <link rel="alternate" hreflang="es" href="https://www.tomp3.xyz/es/song-bpm-finder/">
+  <link rel="alternate" hreflang="x-default" href="https://www.tomp3.xyz/en/song-bpm-finder/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="在线歌曲 BPM 测速（Song BPM Finder）">
+  <meta property="og:description" content="免费在线检测 MP3/WAV 歌曲 BPM 速度，支持一键半速/倍速切换、节拍器点击核对与键盘空格键 Tap Tempo 手动测速，纯本地不上传。">
+  <meta property="og:url" content="https://www.tomp3.xyz/song-bpm-finder/">
+  <meta property="og:image" content="https://www.tomp3.xyz/assets/audio-selection.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="637">
+  <meta property="og:image:alt" content="在线歌曲 BPM 测速（Song BPM Finder）">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="在线歌曲 BPM 测速（Song BPM Finder）">
+  <meta name="twitter:description" content="免费在线检测 MP3/WAV 歌曲 BPM 速度，支持一键半速/倍速切换、节拍器点击核对与键盘空格键 Tap Tempo 手动测速，纯本地不上传。">
+  <meta name="twitter:image" content="https://www.tomp3.xyz/assets/audio-selection.png">
+  <meta name="twitter:image:alt" content="在线歌曲 BPM 测速（Song BPM Finder）">
+  <link rel="stylesheet" href="/assets/audio-tools.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.tomp3.xyz/song-bpm-finder/","url":"https://www.tomp3.xyz/song-bpm-finder/","name":"在线歌曲 BPM 测速（Song BPM Finder）","description":"免费在线检测 MP3/WAV 歌曲 BPM 速度，支持一键半速/倍速切换、节拍器点击核对与键盘空格键 Tap Tempo 手动测速，纯本地不上传。","inLanguage":"zh-CN","mainEntity":{"@id":"https://www.tomp3.xyz/song-bpm-finder/#app"},"dateModified":"2026-12-17"},{"@type":"WebApplication","@id":"https://www.tomp3.xyz/song-bpm-finder/#app","name":"在线歌曲 BPM 测速（Song BPM Finder）","description":"免费在线检测 MP3/WAV 歌曲 BPM 速度，支持一键半速/倍速切换、节拍器点击核对与键盘空格键 Tap Tempo 手动测速，纯本地不上传。","url":"https://www.tomp3.xyz/song-bpm-finder/","inLanguage":"zh-CN","operatingSystem":"Web browser","applicationCategory":"MultimediaApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sonic Cutter","item":"https://www.tomp3.xyz/"},{"@type":"ListItem","position":2,"name":"BPM 测速","item":"https://www.tomp3.xyz/song-bpm-finder/"}]},{"@type":"FAQPage","inLanguage":"zh-CN","mainEntity":[{"@type":"Question","name":"自动测出的 BPM 刚好是实际速度的一半或两倍怎么办？","acceptedAnswer":{"@type":"Answer","text":"这是节拍检测算法最常见的倍频歧义。直接点击结果区的“切换半速 (½×)”或“切换倍速 (2×)”即可校正。"}},{"@type":"Question","name":"没有音频文件，只想边听歌边测 BPM 可以吗？","acceptedAnswer":{"@type":"Answer","text":"可以。无需上传任何文件，直接点击页面的 Tap Tempo 按钮或按键盘空格键跟着节奏敲击即可。"}},{"@type":"Question","name":"文件会被上传到服务器吗？","acceptedAnswer":{"@type":"Answer","text":"不会。所有音频解码和节拍分析均在你的浏览器本地完成。"}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="tool-header">
+    <a class="brand" href="/"><img src="/favicon.svg" width="28" height="28" alt="">Sonic Cutter</a>
+    <nav aria-label="音频剪切场景与教程">
+      <a href="/#workbenchMain">音频剪切</a>
+      <a href="/mp3-splitter/">MP3 分段</a>
+      <a href="/audio-reverser/">音频倒放</a>
+      <a href="/sound-test/">声音测试</a>
+      <a href="/song-key-finder/">歌曲测调</a>
+      <a href="/song-bpm-finder/" aria-current="page">BPM 测速</a>
+    </nav>
+    <div class="header-options">
+      <label><span class="sr-only">语言</span><select id="toolLanguage"><option value="/song-bpm-finder/" selected>中文</option><option value="/en/song-bpm-finder/">English</option><option value="/ja/song-bpm-finder/">日本語</option><option value="/ko/song-bpm-finder/">한국어</option><option value="/fr/song-bpm-finder/">Français</option><option value="/de/song-bpm-finder/">Deutsch</option><option value="/es/song-bpm-finder/">Español</option></select></label>
+      <button id="toolTheme" type="button" title="切换明暗主题" aria-label="切换明暗主题" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg></button>
+    </div>
+  </header>
+  <main id="content">
+    <section class="tool-intro">
+      <div>
+        <h1>在线歌曲 BPM 测速（Song BPM Finder）</h1>
+        <p class="lead">拖入本地音频自动估算歌曲 BPM 速度，或直接用空格键/点击按钮跟着音乐打拍子（Tap Tempo）。支持半速（½×）与倍速（2×）切换，并附带参考调性估算。</p>
+        <ul class="trust">
+          <li>浏览器本地运行</li>
+          <li>免登录免费</li>
+          <li>自动测速 · 空格键 Tap Tempo</li>
+        </ul>
+      </div>
+      <img src="/assets/sonic-lavender.jpg" width="600" height="360" alt="" class="tool-art" fetchpriority="low">
+    </section>
+    <section class="workbench" id="bpmWorkbench" aria-label="在线歌曲 BPM 测速（Song BPM Finder）">
+  <p id="bpmStatus" class="status-bar" role="status" aria-live="polite">拖放 MP3 / WAV / M4A / OGG / FLAC 到此处，或点击选择（建议 60 MB 以内）</p>
+  <div id="bpmDropzone" class="dropzone" tabindex="0">
+    <img src="/favicon.svg" width="44" height="44" alt="">
+    <h2 id="bpmFileName">选择本地音频文件</h2>
+    <p>拖放 MP3 / WAV / M4A / OGG / FLAC 到此处，或点击选择（建议 60 MB 以内）</p>
+    <button id="bpmChoose" class="btn primary" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg>选择本地音频文件</button>
+    <input id="bpmFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" hidden>
+  </div>
+  <div id="bpmResults" hidden>
+    <div class="result-grid">
+      <div class="metric-card highlight">
+        <div class="metric-label">估算速度（BPM）</div>
+        <div id="bpmMainValue" class="metric-value">—</div>
+        <div id="bpmExactSub" class="metric-sub">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">半速 (½×) / 倍速 (2×)</div>
+        <div class="metric-sub" style="margin-top:8px">½× <strong id="bpmHalfValue">—</strong> · 2× <strong id="bpmDoubleValue">—</strong></div>
+        <div id="bpmConfSub" class="metric-sub" style="margin-top:6px">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">同步估算调性</div>
+        <div id="bpmKeyValue" class="metric-value" style="font-size:24px">—</div>
+        <div class="metric-sub"><a href="/song-key-finder/">歌曲测调</a></div>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-bottom:14px">
+      <button id="bpmUseHalf" class="btn" type="button">切换半速 (½×)</button>
+      <button id="bpmUseNormal" class="btn active" type="button">原始估算 (1×)</button>
+      <button id="bpmUseDouble" class="btn" type="button">切换倍速 (2×)</button>
+      <button id="bpmMetronome" class="btn teal" type="button" aria-pressed="false">播放节拍参考音</button>
+    </div>
+    <audio id="bpmAudio" controls style="width:100%" aria-label="本地试听原曲"></audio>
+  </div>
+  <div class="tap-panel">
+    <div>
+      <h2 style="margin:0 0 6px;font-size:18px">手动打拍测速（Tap Tempo）</h2>
+      <div id="tapValue" class="metric-value" style="margin:4px 0">—</div>
+      <p id="tapMeta" style="margin:0 0 10px;color:var(--muted);font-size:14px">点击按钮或按键盘空格键跟着节奏敲击</p>
+      <button id="tapReset" class="btn" type="button">重置</button>
+    </div>
+    <button id="tapPad" class="tap-pad" type="button">按节奏点击 / 空格键</button>
+  </div>
+  <div class="next-actions">
+    <span>下一步常用工具：</span>
+    <a href="/song-key-finder/">歌曲测调</a>
+    <a href="/#workbenchMain">音频剪切</a>
+    <a href="/sound-test/">声音测试</a>
+  </div>
+</section>
+    <section class="steps" id="how">
+      <h2>使用方法</h2>
+      <ol><li>拖入 MP3 / WAV / M4A 等本地音频自动估算 BPM，或直接使用下方的 Tap Tempo 跟着播放中的音乐打拍。</li><li>若遇到 Trap、DnB 或慢歌容易出现倍速/半速偏差，可一键切换 ½× 或 2×。</li><li>点击“播放节拍参考音”核对速度是否与音乐律动吻合。</li></ol>
+    </section>
+    <div class="lower-content">
+      <section id="section-1"><h2>为什么要提供半速（½×）与倍速（2×）切换</h2><p>例如 70 BPM 与 140 BPM 在数学上共享同样的重拍周期，不同曲风（如 Hip-Hop、Trap、Dubstep）对“主拍”的定义不同。一键切换半速/倍速并开启节拍参考音，可以立刻确认你需要的值。</p><p class="context-link"><a href="/song-key-finder/">在线歌曲调性检测（Song Key Finder）</a></p></section>
+      <section id="section-2"><h2>自动测速与手动 Tap Tempo 怎么选</h2><p>电子音乐、流行歌、节拍稳定的伴奏优先用本地文件自动分析；若音乐是现场演奏（速度有自然波动）或正在流媒体播放无法导出文件，直接按空格键敲击 6–8 下即可快速得到稳定 BPM。</p></section>
+    </div>
+    <section class="tool-faq">
+      <h2>FAQ</h2>
+      <details><summary>自动测出的 BPM 刚好是实际速度的一半或两倍怎么办？</summary><p>这是节拍检测算法最常见的倍频歧义。直接点击结果区的“切换半速 (½×)”或“切换倍速 (2×)”即可校正。</p></details>
+      <details><summary>没有音频文件，只想边听歌边测 BPM 可以吗？</summary><p>可以。无需上传任何文件，直接点击页面的 Tap Tempo 按钮或按键盘空格键跟着节奏敲击即可。</p></details>
+      <details><summary>文件会被上传到服务器吗？</summary><p>不会。所有音频解码和节拍分析均在你的浏览器本地完成。</p></details>
+    </section>
+    <section class="related">
+      <h2>相关音频工具</h2>
+      <div class="related-links">
+        <a href="/#workbenchMain">音频剪切</a>
+        <a href="/song-key-finder/">在线歌曲调性检测（Song Key Finder）</a>
+        <a href="/sound-test/">在线声音测试（Sound Test）</a>
+        <a href="/audio-reverser/">在线音频倒放</a>
+        <a href="/mp3-splitter/">在线 MP3 分割工具：按时长或时间点拆分音乐</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="/">Sonic Cutter</a>
+    <nav aria-label="语言"><a href="/song-bpm-finder/" lang="zh-CN" hreflang="zh-CN" aria-current="page">中文</a>
+      <a href="/en/song-bpm-finder/" lang="en" hreflang="en">English</a>
+      <a href="/ja/song-bpm-finder/" lang="ja" hreflang="ja">日本語</a>
+      <a href="/ko/song-bpm-finder/" lang="ko" hreflang="ko">한국어</a>
+      <a href="/fr/song-bpm-finder/" lang="fr" hreflang="fr">Français</a>
+      <a href="/de/song-bpm-finder/" lang="de" hreflang="de">Deutsch</a>
+      <a href="/es/song-bpm-finder/" lang="es" hreflang="es">Español</a></nav>
+  </footer>
+  <script id="toolCopy" type="application/json">{"privacy":"浏览器本地运行","noSignup":"免登录免费","language":"语言","theme":"切换明暗主题","how":"使用方法","related":"相关音频工具","nextStep":"下一步常用工具：","choose":"选择本地音频文件","drop":"拖放 MP3 / WAV / M4A / OGG / FLAC 到此处，或点击选择（建议 60 MB 以内）","analyzing":"正在浏览器本地解码并分析...","decodeError":"无法解码该音频文件，请尝试标准未加密的 MP3 或 WAV。","tooLarge":"文件超过 60 MB，请选择较小的音频文件。","conf_high":"置信度较高","conf_medium":"置信度中等","conf_low":"置信度较低（建议对照备选结果）","camelotLabel":"Camelot 混音码","tapsLabel":"次敲击","tapKeepGoing":"请按节奏继续敲击...","tapHint":"点击按钮或按键盘空格键跟着节奏敲击","metroStart":"播放节拍参考音","metroStop":"停止节拍音","ready":"已就绪，点击任意测试项开始。","stopped":"已停止播放。","stoppedHidden":"页面切到后台，已自动停止声音输出。","playingLeft":"正在播放左声道测试音...","playingRight":"正在播放右声道测试音...","playingTone":"正在播放纯音","playingSync":"音画同步参考脉冲运行中，观察色块闪烁与滴声是否对齐。","center":"居中"}</script>
+  <script type="module" src="/assets/song-bpm-finder.mjs"></script>
+</body>
+</html>

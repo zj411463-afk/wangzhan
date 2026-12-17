@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr" data-page-language="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Détecteur de tonalité en ligne (Song Key Finder) — Local et Camelot | Sonic Cutter</title>
+  <meta name="description" content="Estimez la tonalité musicale, le code Camelot, la gamme relative et le chromagramme 12 notes de vos fichiers MP3 ou WAV en local dans le navigateur.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#7643e8">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="canonical" href="https://www.tomp3.xyz/fr/song-key-finder/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.tomp3.xyz/song-key-finder/">
+  <link rel="alternate" hreflang="en" href="https://www.tomp3.xyz/en/song-key-finder/">
+  <link rel="alternate" hreflang="ja" href="https://www.tomp3.xyz/ja/song-key-finder/">
+  <link rel="alternate" hreflang="ko" href="https://www.tomp3.xyz/ko/song-key-finder/">
+  <link rel="alternate" hreflang="fr" href="https://www.tomp3.xyz/fr/song-key-finder/">
+  <link rel="alternate" hreflang="de" href="https://www.tomp3.xyz/de/song-key-finder/">
+  <link rel="alternate" hreflang="es" href="https://www.tomp3.xyz/es/song-key-finder/">
+  <link rel="alternate" hreflang="x-default" href="https://www.tomp3.xyz/en/song-key-finder/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Détecteur de tonalité (Song Key Finder)">
+  <meta property="og:description" content="Estimez la tonalité musicale, le code Camelot, la gamme relative et le chromagramme 12 notes de vos fichiers MP3 ou WAV en local dans le navigateur.">
+  <meta property="og:url" content="https://www.tomp3.xyz/fr/song-key-finder/">
+  <meta property="og:image" content="https://www.tomp3.xyz/assets/audio-selection.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="637">
+  <meta property="og:image:alt" content="Détecteur de tonalité (Song Key Finder)">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Détecteur de tonalité (Song Key Finder)">
+  <meta name="twitter:description" content="Estimez la tonalité musicale, le code Camelot, la gamme relative et le chromagramme 12 notes de vos fichiers MP3 ou WAV en local dans le navigateur.">
+  <meta name="twitter:image" content="https://www.tomp3.xyz/assets/audio-selection.png">
+  <meta name="twitter:image:alt" content="Détecteur de tonalité (Song Key Finder)">
+  <link rel="stylesheet" href="/assets/audio-tools.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.tomp3.xyz/fr/song-key-finder/","url":"https://www.tomp3.xyz/fr/song-key-finder/","name":"Détecteur de tonalité (Song Key Finder)","description":"Estimez la tonalité musicale, le code Camelot, la gamme relative et le chromagramme 12 notes de vos fichiers MP3 ou WAV en local dans le navigateur.","inLanguage":"fr","mainEntity":{"@id":"https://www.tomp3.xyz/fr/song-key-finder/#app"},"dateModified":"2026-12-17"},{"@type":"WebApplication","@id":"https://www.tomp3.xyz/fr/song-key-finder/#app","name":"Détecteur de tonalité (Song Key Finder)","description":"Estimez la tonalité musicale, le code Camelot, la gamme relative et le chromagramme 12 notes de vos fichiers MP3 ou WAV en local dans le navigateur.","url":"https://www.tomp3.xyz/fr/song-key-finder/","inLanguage":"fr","operatingSystem":"Web browser","applicationCategory":"MultimediaApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sonic Cutter","item":"https://www.tomp3.xyz/fr/"},{"@type":"ListItem","position":2,"name":"Tonalité","item":"https://www.tomp3.xyz/fr/song-key-finder/"}]},{"@type":"FAQPage","inLanguage":"fr","mainEntity":[{"@type":"Question","name":"Mes fichiers sont-ils envoyés sur un serveur ?","acceptedAnswer":{"@type":"Answer","text":"Non, l'analyse reste entièrement locale dans votre navigateur."}},{"@type":"Question","name":"À quoi sert le code Camelot ?","acceptedAnswer":{"@type":"Answer","text":"Il aide les DJ à enchaîner des titres harmoniquement compatibles."}},{"@type":"Question","name":"Pourquoi la relative mineure apparaît-elle parfois ?","acceptedAnswer":{"@type":"Answer","text":"Parce que les gammes majeures et relatives mineures utilisent les mêmes sept notes."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#content">Aller au contenu</a>
+  <header class="tool-header">
+    <a class="brand" href="/fr/"><img src="/favicon.svg" width="28" height="28" alt="">Sonic Cutter</a>
+    <nav aria-label="Usages et tutoriels de découpe audio">
+      <a href="/fr/#workbenchMain">Découpe audio</a>
+      <a href="/fr/mp3-splitter/">Diviser MP3</a>
+      <a href="/fr/audio-reverser/">Inverser audio</a>
+      <a href="/fr/sound-test/">Test audio</a>
+      <a href="/fr/song-key-finder/" aria-current="page">Tonalité</a>
+      <a href="/fr/song-bpm-finder/">BPM</a>
+    </nav>
+    <div class="header-options">
+      <label><span class="sr-only">Langue</span><select id="toolLanguage"><option value="/song-key-finder/">中文</option><option value="/en/song-key-finder/">English</option><option value="/ja/song-key-finder/">日本語</option><option value="/ko/song-key-finder/">한국어</option><option value="/fr/song-key-finder/" selected>Français</option><option value="/de/song-key-finder/">Deutsch</option><option value="/es/song-key-finder/">Español</option></select></label>
+      <button id="toolTheme" type="button" title="Changer le thème" aria-label="Changer le thème" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg></button>
+    </div>
+  </header>
+  <main id="content">
+    <section class="tool-intro">
+      <div>
+        <h1>Détecteur de tonalité (Song Key Finder)</h1>
+        <p class="lead">Déposez un fichier audio local pour estimer sa tonalité, son code Camelot, son niveau de confiance et un BPM de référence sans envoyer le fichier sur un serveur.</p>
+        <ul class="trust">
+          <li>Traitement local</li>
+          <li>Gratuit sans compte</li>
+          <li>Code Camelot · Chromagramme 12 notes</li>
+        </ul>
+      </div>
+      <img src="/assets/sonic-lavender.jpg" width="600" height="360" alt="" class="tool-art" fetchpriority="low">
+    </section>
+    <section class="workbench" id="keyWorkbench" aria-label="Détecteur de tonalité (Song Key Finder)">
+  <p id="keyStatus" class="status-bar" role="status" aria-live="polite">Déposez un fichier MP3, WAV, M4A, OGG ou FLAC ici (60 Mo max)</p>
+  <div id="keyDropzone" class="dropzone" tabindex="0">
+    <img src="/favicon.svg" width="44" height="44" alt="">
+    <h2 id="keyFileName">Choisir un fichier audio</h2>
+    <p>Déposez un fichier MP3, WAV, M4A, OGG ou FLAC ici (60 Mo max)</p>
+    <button id="keyChoose" class="btn primary" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg>Choisir un fichier audio</button>
+    <input id="keyFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" hidden>
+  </div>
+  <div id="keyResults" hidden>
+    <div class="result-grid">
+      <div class="metric-card highlight">
+        <div class="metric-label">Tonalité estimée</div>
+        <div id="keyMainValue" class="metric-value">—</div>
+        <div id="keyCamelotValue" class="metric-sub">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Gamme relative</div>
+        <div id="keyRelativeValue" class="metric-value">—</div>
+        <div class="metric-sub">Autres candidats proches : <span id="keyAlts">—</span></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Confiance</div>
+        <div id="keyConfValue" class="metric-value">—</div>
+        <div id="keyConfSub" class="metric-sub">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">BPM de référence</div>
+        <div id="keyBpmValue" class="metric-value">—</div>
+        <div class="metric-sub"><a href="/fr/song-bpm-finder/">BPM</a></div>
+      </div>
+    </div>
+    <div class="chroma-wrap">
+      <h3>Énergie des 12 notes (Chromagramme)</h3>
+      <div id="keyChromaBars" class="chroma-bars" aria-hidden="true"></div>
+    </div>
+    <div style="margin-top:16px">
+      <audio id="keyAudio" controls style="width:100%" aria-label="Écoute locale"></audio>
+    </div>
+  </div>
+  <div class="next-actions">
+    <span>Étape suivante :</span>
+    <a href="/fr/song-bpm-finder/">BPM</a>
+    <a href="/fr/#workbenchMain">Découpe audio</a>
+    <a href="/fr/audio-reverser/">Inverser audio</a>
+  </div>
+</section>
+    <section class="steps" id="how">
+      <h2>Comment utiliser</h2>
+      <ol><li>Choisissez ou déposez un fichier MP3, WAV, M4A, OGG ou FLAC.</li><li>Le navigateur calcule le chromagramme localement et estime la tonalité et le code Camelot.</li><li>Vérifiez la confiance et la gamme relative à l&#39;oreille avec le lecteur intégré.</li></ol>
+    </section>
+    <div class="lower-content">
+      <section id="section-1"><h2>Code Camelot et tonalité relative</h2><p>Deux tonalités relatives comme Do majeur (8B) et La mineur (8A) partagent les mêmes notes. Afficher les deux facilite le mixage harmonique.</p><p class="context-link"><a href="/fr/song-bpm-finder/">Détecteur de BPM &amp; Tap Tempo</a></p></section>
+      <section id="section-2"><h2>Limites de l&#39;estimation automatique</h2><p>Les morceaux à accords clairs offrent la meilleure précision. Les boucles percussives seules ou les morceaux modulants peuvent réduire la confiance.</p></section>
+    </div>
+    <section class="tool-faq">
+      <h2>FAQ</h2>
+      <details><summary>Mes fichiers sont-ils envoyés sur un serveur ?</summary><p>Non, l&#39;analyse reste entièrement locale dans votre navigateur.</p></details>
+      <details><summary>À quoi sert le code Camelot ?</summary><p>Il aide les DJ à enchaîner des titres harmoniquement compatibles.</p></details>
+      <details><summary>Pourquoi la relative mineure apparaît-elle parfois ?</summary><p>Parce que les gammes majeures et relatives mineures utilisent les mêmes sept notes.</p></details>
+    </section>
+    <section class="related">
+      <h2>Autres outils audio</h2>
+      <div class="related-links">
+        <a href="/fr/#workbenchMain">Découpe audio</a>
+        <a href="/fr/song-bpm-finder/">Détecteur de BPM &amp; Tap Tempo</a>
+        <a href="/fr/sound-test/">Test de son en ligne</a>
+        <a href="/fr/audio-reverser/">Inverser un audio en ligne</a>
+        <a href="/fr/mp3-splitter/">Diviser un MP3 en ligne par durée ou par repères</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="/fr/">Sonic Cutter</a>
+    <nav aria-label="Langue"><a href="/song-key-finder/" lang="zh-CN" hreflang="zh-CN">中文</a>
+      <a href="/en/song-key-finder/" lang="en" hreflang="en">English</a>
+      <a href="/ja/song-key-finder/" lang="ja" hreflang="ja">日本語</a>
+      <a href="/ko/song-key-finder/" lang="ko" hreflang="ko">한국어</a>
+      <a href="/fr/song-key-finder/" lang="fr" hreflang="fr" aria-current="page">Français</a>
+      <a href="/de/song-key-finder/" lang="de" hreflang="de">Deutsch</a>
+      <a href="/es/song-key-finder/" lang="es" hreflang="es">Español</a></nav>
+  </footer>
+  <script id="toolCopy" type="application/json">{"privacy":"Traitement local","noSignup":"Gratuit sans compte","language":"Langue","theme":"Changer le thème","how":"Comment utiliser","related":"Autres outils audio","nextStep":"Étape suivante :","choose":"Choisir un fichier audio","drop":"Déposez un fichier MP3, WAV, M4A, OGG ou FLAC ici (60 Mo max)","analyzing":"Décodage et analyse en local...","decodeError":"Impossible de décoder ce fichier. Essayez un MP3 ou WAV non protégé.","tooLarge":"Le fichier dépasse 60 Mo.","conf_high":"Confiance élevée","conf_medium":"Confiance moyenne","conf_low":"Confiance faible — vérifiez les alternatives","camelotLabel":"Camelot","tapsLabel":"taps","tapKeepGoing":"Continuez à taper en rythme...","tapHint":"Cliquez sur le bouton ou appuyez sur Espace en rythme.","metroStart":"Écouter le métronome","metroStop":"Arrêter le métronome","ready":"Prêt. Démarrez un test à faible volume.","stopped":"Son arrêté.","stoppedHidden":"Son arrêté automatiquement (onglet masqué).","playingLeft":"Lecture sur le canal GAUCHE.","playingRight":"Lecture sur le canal DROIT.","playingTone":"Lecture de la fréquence","playingSync":"Impulsion audio-visuelle active.","center":"Centre"}</script>
+  <script type="module" src="/assets/song-key-finder.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="de" data-page-language="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Song BPM Finder &amp; Tap Tempo Online — Lokale Tempo-Erkennung | Sonic Cutter</title>
+  <meta name="description" content="Ermittle die BPM lokaler MP3- oder WAV-Dateien im Browser, wechsle zwischen ½×/2× oder nutze Tap Tempo per Leertaste ohne Upload.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#7643e8">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="canonical" href="https://www.tomp3.xyz/de/song-bpm-finder/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.tomp3.xyz/song-bpm-finder/">
+  <link rel="alternate" hreflang="en" href="https://www.tomp3.xyz/en/song-bpm-finder/">
+  <link rel="alternate" hreflang="ja" href="https://www.tomp3.xyz/ja/song-bpm-finder/">
+  <link rel="alternate" hreflang="ko" href="https://www.tomp3.xyz/ko/song-bpm-finder/">
+  <link rel="alternate" hreflang="fr" href="https://www.tomp3.xyz/fr/song-bpm-finder/">
+  <link rel="alternate" hreflang="de" href="https://www.tomp3.xyz/de/song-bpm-finder/">
+  <link rel="alternate" hreflang="es" href="https://www.tomp3.xyz/es/song-bpm-finder/">
+  <link rel="alternate" hreflang="x-default" href="https://www.tomp3.xyz/en/song-bpm-finder/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Song BPM Finder &amp; Tap Tempo">
+  <meta property="og:description" content="Ermittle die BPM lokaler MP3- oder WAV-Dateien im Browser, wechsle zwischen ½×/2× oder nutze Tap Tempo per Leertaste ohne Upload.">
+  <meta property="og:url" content="https://www.tomp3.xyz/de/song-bpm-finder/">
+  <meta property="og:image" content="https://www.tomp3.xyz/assets/audio-selection.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="637">
+  <meta property="og:image:alt" content="Song BPM Finder &amp; Tap Tempo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Song BPM Finder &amp; Tap Tempo">
+  <meta name="twitter:description" content="Ermittle die BPM lokaler MP3- oder WAV-Dateien im Browser, wechsle zwischen ½×/2× oder nutze Tap Tempo per Leertaste ohne Upload.">
+  <meta name="twitter:image" content="https://www.tomp3.xyz/assets/audio-selection.png">
+  <meta name="twitter:image:alt" content="Song BPM Finder &amp; Tap Tempo">
+  <link rel="stylesheet" href="/assets/audio-tools.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.tomp3.xyz/de/song-bpm-finder/","url":"https://www.tomp3.xyz/de/song-bpm-finder/","name":"Song BPM Finder & Tap Tempo","description":"Ermittle die BPM lokaler MP3- oder WAV-Dateien im Browser, wechsle zwischen ½×/2× oder nutze Tap Tempo per Leertaste ohne Upload.","inLanguage":"de","mainEntity":{"@id":"https://www.tomp3.xyz/de/song-bpm-finder/#app"},"dateModified":"2026-12-17"},{"@type":"WebApplication","@id":"https://www.tomp3.xyz/de/song-bpm-finder/#app","name":"Song BPM Finder & Tap Tempo","description":"Ermittle die BPM lokaler MP3- oder WAV-Dateien im Browser, wechsle zwischen ½×/2× oder nutze Tap Tempo per Leertaste ohne Upload.","url":"https://www.tomp3.xyz/de/song-bpm-finder/","inLanguage":"de","operatingSystem":"Web browser","applicationCategory":"MultimediaApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sonic Cutter","item":"https://www.tomp3.xyz/de/"},{"@type":"ListItem","position":2,"name":"BPM","item":"https://www.tomp3.xyz/de/song-bpm-finder/"}]},{"@type":"FAQPage","inLanguage":"de","mainEntity":[{"@type":"Question","name":"Warum zeigt die Analyse manchmal das halbe oder doppelte Tempo?","acceptedAnswer":{"@type":"Answer","text":"Das ist typisch für Beat-Detektoren; nutze einfach ½× oder 2×."}},{"@type":"Question","name":"Kann ich BPM ohne Datei bestimmen?","acceptedAnswer":{"@type":"Answer","text":"Ja, tippe im Tap-Tempo-Bereich einfach mit der Leertaste im Takt mit."}},{"@type":"Question","name":"Bleibt meine Audiodatei privat?","acceptedAnswer":{"@type":"Answer","text":"Ja, die gesamte Analyse erfolgt lokal im Browser."}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#content">Zum Inhalt</a>
+  <header class="tool-header">
+    <a class="brand" href="/de/"><img src="/favicon.svg" width="28" height="28" alt="">Sonic Cutter</a>
+    <nav aria-label="Anwendungen und Anleitungen zum Audioschnitt">
+      <a href="/de/#workbenchMain">Audio schneiden</a>
+      <a href="/de/mp3-splitter/">MP3 Splitter</a>
+      <a href="/de/audio-reverser/">Audio umkehren</a>
+      <a href="/de/sound-test/">Soundtest</a>
+      <a href="/de/song-key-finder/">Tonart</a>
+      <a href="/de/song-bpm-finder/" aria-current="page">BPM</a>
+    </nav>
+    <div class="header-options">
+      <label><span class="sr-only">Sprache</span><select id="toolLanguage"><option value="/song-bpm-finder/">中文</option><option value="/en/song-bpm-finder/">English</option><option value="/ja/song-bpm-finder/">日本語</option><option value="/ko/song-bpm-finder/">한국어</option><option value="/fr/song-bpm-finder/">Français</option><option value="/de/song-bpm-finder/" selected>Deutsch</option><option value="/es/song-bpm-finder/">Español</option></select></label>
+      <button id="toolTheme" type="button" title="Design wechseln" aria-label="Design wechseln" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg></button>
+    </div>
+  </header>
+  <main id="content">
+    <section class="tool-intro">
+      <div>
+        <h1>Song BPM Finder &amp; Tap Tempo</h1>
+        <p class="lead">Lege eine lokale Audiodatei ab, um die BPM automatisch zu schätzen, oder tippe den Takt mit der Leertaste (Tap Tempo). Mit ½×/2×-Umschaltung und Referenz-Tonart.</p>
+        <ul class="trust">
+          <li>Lokal im Browser</li>
+          <li>Kostenlos ohne Konto</li>
+          <li>Auto-BPM · Leertasten-Tap</li>
+        </ul>
+      </div>
+      <img src="/assets/sonic-lavender.jpg" width="600" height="360" alt="" class="tool-art" fetchpriority="low">
+    </section>
+    <section class="workbench" id="bpmWorkbench" aria-label="Song BPM Finder &amp; Tap Tempo">
+  <p id="bpmStatus" class="status-bar" role="status" aria-live="polite">MP3, WAV, M4A, OGG oder FLAC hier ablegen (max. 60 MB)</p>
+  <div id="bpmDropzone" class="dropzone" tabindex="0">
+    <img src="/favicon.svg" width="44" height="44" alt="">
+    <h2 id="bpmFileName">Audiodatei wählen</h2>
+    <p>MP3, WAV, M4A, OGG oder FLAC hier ablegen (max. 60 MB)</p>
+    <button id="bpmChoose" class="btn primary" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg>Audiodatei wählen</button>
+    <input id="bpmFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" hidden>
+  </div>
+  <div id="bpmResults" hidden>
+    <div class="result-grid">
+      <div class="metric-card highlight">
+        <div class="metric-label">Geschätztes Tempo</div>
+        <div id="bpmMainValue" class="metric-value">—</div>
+        <div id="bpmExactSub" class="metric-sub">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Halbtempo (½×) / Doppeltempo (2×)</div>
+        <div class="metric-sub" style="margin-top:8px">½× <strong id="bpmHalfValue">—</strong> · 2× <strong id="bpmDoubleValue">—</strong></div>
+        <div id="bpmConfSub" class="metric-sub" style="margin-top:6px">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Referenz-Tonart</div>
+        <div id="bpmKeyValue" class="metric-value" style="font-size:24px">—</div>
+        <div class="metric-sub"><a href="/de/song-key-finder/">Tonart</a></div>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-bottom:14px">
+      <button id="bpmUseHalf" class="btn" type="button">½× nutzen</button>
+      <button id="bpmUseNormal" class="btn active" type="button">Erkannt (1×)</button>
+      <button id="bpmUseDouble" class="btn" type="button">2× nutzen</button>
+      <button id="bpmMetronome" class="btn teal" type="button" aria-pressed="false">Klick abspielen</button>
+    </div>
+    <audio id="bpmAudio" controls style="width:100%" aria-label="Lokale Vorschau"></audio>
+  </div>
+  <div class="tap-panel">
+    <div>
+      <h2 style="margin:0 0 6px;font-size:18px">Manuelles Tap Tempo</h2>
+      <div id="tapValue" class="metric-value" style="margin:4px 0">—</div>
+      <p id="tapMeta" style="margin:0 0 10px;color:var(--muted);font-size:14px">Schaltfläche klicken oder Leertaste im Takt drücken.</p>
+      <button id="tapReset" class="btn" type="button">Zurücksetzen</button>
+    </div>
+    <button id="tapPad" class="tap-pad" type="button">Tippen / Leertaste</button>
+  </div>
+  <div class="next-actions">
+    <span>Nächster Schritt:</span>
+    <a href="/de/song-key-finder/">Tonart</a>
+    <a href="/de/#workbenchMain">Audio schneiden</a>
+    <a href="/de/sound-test/">Soundtest</a>
+  </div>
+</section>
+    <section class="steps" id="how">
+      <h2>So funktioniert es</h2>
+      <ol><li>Wähle eine lokale Audiodatei oder nutze direkt das Tap Tempo.</li><li>Wechsle bei Bedarf mit ½× oder 2× zwischen Halb- und Doppeltempo.</li><li>Prüfe das Ergebnis optional mit dem Klick-Metronom.</li></ol>
+    </section>
+    <div class="lower-content">
+      <section id="section-1"><h2>Warum ½× und 2× wichtig sind</h2><p>70 BPM und 140 BPM teilen dasselbe Taktraster. Mit ½× und 2× passt du das Ergebnis sofort an dein Genre an.</p><p class="context-link"><a href="/de/song-key-finder/">Song Key Finder Online</a></p></section>
+      <section id="section-2"><h2>Auto-Erkennung vs. Tap Tempo</h2><p>Für konstante Studio-Tracks eignet sich die Dateianalyse; für Live-Musik oder Streaming-Songs das Tap Tempo per Leertaste.</p></section>
+    </div>
+    <section class="tool-faq">
+      <h2>FAQ</h2>
+      <details><summary>Warum zeigt die Analyse manchmal das halbe oder doppelte Tempo?</summary><p>Das ist typisch für Beat-Detektoren; nutze einfach ½× oder 2×.</p></details>
+      <details><summary>Kann ich BPM ohne Datei bestimmen?</summary><p>Ja, tippe im Tap-Tempo-Bereich einfach mit der Leertaste im Takt mit.</p></details>
+      <details><summary>Bleibt meine Audiodatei privat?</summary><p>Ja, die gesamte Analyse erfolgt lokal im Browser.</p></details>
+    </section>
+    <section class="related">
+      <h2>Weitere Audio-Tools</h2>
+      <div class="related-links">
+        <a href="/de/#workbenchMain">Audio schneiden</a>
+        <a href="/de/song-key-finder/">Song Key Finder Online</a>
+        <a href="/de/sound-test/">Online Soundtest</a>
+        <a href="/de/audio-reverser/">Audio online rückwärts abspielen</a>
+        <a href="/de/mp3-splitter/">MP3 Splitter online: nach Dauer oder Zeitpunkten teilen</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="/de/">Sonic Cutter</a>
+    <nav aria-label="Sprache"><a href="/song-bpm-finder/" lang="zh-CN" hreflang="zh-CN">中文</a>
+      <a href="/en/song-bpm-finder/" lang="en" hreflang="en">English</a>
+      <a href="/ja/song-bpm-finder/" lang="ja" hreflang="ja">日本語</a>
+      <a href="/ko/song-bpm-finder/" lang="ko" hreflang="ko">한국어</a>
+      <a href="/fr/song-bpm-finder/" lang="fr" hreflang="fr">Français</a>
+      <a href="/de/song-bpm-finder/" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+      <a href="/es/song-bpm-finder/" lang="es" hreflang="es">Español</a></nav>
+  </footer>
+  <script id="toolCopy" type="application/json">{"privacy":"Lokal im Browser","noSignup":"Kostenlos ohne Konto","language":"Sprache","theme":"Design wechseln","how":"So funktioniert es","related":"Weitere Audio-Tools","nextStep":"Nächster Schritt:","choose":"Audiodatei wählen","drop":"MP3, WAV, M4A, OGG oder FLAC hier ablegen (max. 60 MB)","analyzing":"Lokale Dekodierung und Analyse...","decodeError":"Datei konnte nicht dekodiert werden. Bitte ungeschützte MP3- oder WAV-Datei nutzen.","tooLarge":"Datei ist größer als 60 MB.","conf_high":"Hohe Sicherheit","conf_medium":"Mittlere Sicherheit","conf_low":"Geringe Sicherheit — Alternativen prüfen","camelotLabel":"Camelot","tapsLabel":"Taps","tapKeepGoing":"Weiter im Takt tippen...","tapHint":"Schaltfläche klicken oder Leertaste im Takt drücken.","metroStart":"Klick abspielen","metroStop":"Klick stoppen","ready":"Bereit. Test mit niedriger Lautstärke starten.","stopped":"Ton gestoppt.","stoppedHidden":"Ton automatisch gestoppt (Tab im Hintergrund).","playingLeft":"Testton auf dem LINKEN Kanal.","playingRight":"Testton auf dem RECHTEN Kanal.","playingTone":"Sinuston aktiv","playingSync":"Audio-Video-Referenzimpuls aktiv.","center":"Mitte"}</script>
+  <script type="module" src="/assets/song-bpm-finder.mjs"></script>
+</body>
+</html>

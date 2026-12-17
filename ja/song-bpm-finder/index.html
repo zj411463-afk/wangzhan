@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja" data-page-language="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>曲の BPM 測定・タップテンポ（Song BPM Finder）｜ローカル解析 | Sonic Cutter</title>
+  <meta name="description" content="MP3/WAV の BPM をブラウザでローカル測定。ハーフ/ダブルタイム切替、クリック音確認、スペースキー対応のタップテンポ機能付き。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#7643e8">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="canonical" href="https://www.tomp3.xyz/ja/song-bpm-finder/">
+  <link rel="alternate" hreflang="zh-CN" href="https://www.tomp3.xyz/song-bpm-finder/">
+  <link rel="alternate" hreflang="en" href="https://www.tomp3.xyz/en/song-bpm-finder/">
+  <link rel="alternate" hreflang="ja" href="https://www.tomp3.xyz/ja/song-bpm-finder/">
+  <link rel="alternate" hreflang="ko" href="https://www.tomp3.xyz/ko/song-bpm-finder/">
+  <link rel="alternate" hreflang="fr" href="https://www.tomp3.xyz/fr/song-bpm-finder/">
+  <link rel="alternate" hreflang="de" href="https://www.tomp3.xyz/de/song-bpm-finder/">
+  <link rel="alternate" hreflang="es" href="https://www.tomp3.xyz/es/song-bpm-finder/">
+  <link rel="alternate" hreflang="x-default" href="https://www.tomp3.xyz/en/song-bpm-finder/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="曲の BPM 測定・タップテンポ">
+  <meta property="og:description" content="MP3/WAV の BPM をブラウザでローカル測定。ハーフ/ダブルタイム切替、クリック音確認、スペースキー対応のタップテンポ機能付き。">
+  <meta property="og:url" content="https://www.tomp3.xyz/ja/song-bpm-finder/">
+  <meta property="og:image" content="https://www.tomp3.xyz/assets/audio-selection.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="637">
+  <meta property="og:image:alt" content="曲の BPM 測定・タップテンポ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="曲の BPM 測定・タップテンポ">
+  <meta name="twitter:description" content="MP3/WAV の BPM をブラウザでローカル測定。ハーフ/ダブルタイム切替、クリック音確認、スペースキー対応のタップテンポ機能付き。">
+  <meta name="twitter:image" content="https://www.tomp3.xyz/assets/audio-selection.png">
+  <meta name="twitter:image:alt" content="曲の BPM 測定・タップテンポ">
+  <link rel="stylesheet" href="/assets/audio-tools.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.tomp3.xyz/ja/song-bpm-finder/","url":"https://www.tomp3.xyz/ja/song-bpm-finder/","name":"曲の BPM 測定・タップテンポ","description":"MP3/WAV の BPM をブラウザでローカル測定。ハーフ/ダブルタイム切替、クリック音確認、スペースキー対応のタップテンポ機能付き。","inLanguage":"ja","mainEntity":{"@id":"https://www.tomp3.xyz/ja/song-bpm-finder/#app"},"dateModified":"2026-12-17"},{"@type":"WebApplication","@id":"https://www.tomp3.xyz/ja/song-bpm-finder/#app","name":"曲の BPM 測定・タップテンポ","description":"MP3/WAV の BPM をブラウザでローカル測定。ハーフ/ダブルタイム切替、クリック音確認、スペースキー対応のタップテンポ機能付き。","url":"https://www.tomp3.xyz/ja/song-bpm-finder/","inLanguage":"ja","operatingSystem":"Web browser","applicationCategory":"MultimediaApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sonic Cutter","item":"https://www.tomp3.xyz/ja/"},{"@type":"ListItem","position":2,"name":"BPM測定","item":"https://www.tomp3.xyz/ja/song-bpm-finder/"}]},{"@type":"FAQPage","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"推定 BPM が半分または2倍になるのはなぜ？","acceptedAnswer":{"@type":"Answer","text":"ビート検出では倍速・半速の揺れが起きやすいため、½× / 2× ボタンで調整してください。"}},{"@type":"Question","name":"ファイルなしでも BPM を測れますか？","acceptedAnswer":{"@type":"Answer","text":"はい。下のタップテンポで曲に合わせてスペースキーを押すだけで測定できます。"}},{"@type":"Question","name":"音声ファイルはアップロードされますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ、すべてブラウザ内でローカル処理されます。"}}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#content">本文へ移動</a>
+  <header class="tool-header">
+    <a class="brand" href="/ja/"><img src="/favicon.svg" width="28" height="28" alt="">Sonic Cutter</a>
+    <nav aria-label="音声カットの利用シーンとガイド">
+      <a href="/ja/#workbenchMain">音声カット</a>
+      <a href="/ja/mp3-splitter/">MP3分割</a>
+      <a href="/ja/audio-reverser/">逆再生</a>
+      <a href="/ja/sound-test/">サウンドテスト</a>
+      <a href="/ja/song-key-finder/">キー判定</a>
+      <a href="/ja/song-bpm-finder/" aria-current="page">BPM測定</a>
+    </nav>
+    <div class="header-options">
+      <label><span class="sr-only">言語</span><select id="toolLanguage"><option value="/song-bpm-finder/">中文</option><option value="/en/song-bpm-finder/">English</option><option value="/ja/song-bpm-finder/" selected>日本語</option><option value="/ko/song-bpm-finder/">한국어</option><option value="/fr/song-bpm-finder/">Français</option><option value="/de/song-bpm-finder/">Deutsch</option><option value="/es/song-bpm-finder/">Español</option></select></label>
+      <button id="toolTheme" type="button" title="ライト/ダーク切替" aria-label="ライト/ダーク切替" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg></button>
+    </div>
+  </header>
+  <main id="content">
+    <section class="tool-intro">
+      <div>
+        <h1>曲の BPM 測定・タップテンポ</h1>
+        <p class="lead">ローカル音声をドロップして BPM を自動推定、またはスペースキーでリズムを刻んで手動測定（タップテンポ）できます。½×・2×切替と参考キー表示に対応。</p>
+        <ul class="trust">
+          <li>ブラウザ内でローカル処理</li>
+          <li>登録不要・無料</li>
+          <li>自動 BPM 解析・タップテンポ</li>
+        </ul>
+      </div>
+      <img src="/assets/sonic-lavender.jpg" width="600" height="360" alt="" class="tool-art" fetchpriority="low">
+    </section>
+    <section class="workbench" id="bpmWorkbench" aria-label="曲の BPM 測定・タップテンポ">
+  <p id="bpmStatus" class="status-bar" role="status" aria-live="polite">MP3 / WAV / M4A / OGG / FLAC をドロップ、またはクリック（最大 60 MB）</p>
+  <div id="bpmDropzone" class="dropzone" tabindex="0">
+    <img src="/favicon.svg" width="44" height="44" alt="">
+    <h2 id="bpmFileName">音声ファイルを選択</h2>
+    <p>MP3 / WAV / M4A / OGG / FLAC をドロップ、またはクリック（最大 60 MB）</p>
+    <button id="bpmChoose" class="btn primary" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg>音声ファイルを選択</button>
+    <input id="bpmFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" hidden>
+  </div>
+  <div id="bpmResults" hidden>
+    <div class="result-grid">
+      <div class="metric-card highlight">
+        <div class="metric-label">推定テンポ (BPM)</div>
+        <div id="bpmMainValue" class="metric-value">—</div>
+        <div id="bpmExactSub" class="metric-sub">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">ハーフ (½×) / ダブル (2×)</div>
+        <div class="metric-sub" style="margin-top:8px">½× <strong id="bpmHalfValue">—</strong> · 2× <strong id="bpmDoubleValue">—</strong></div>
+        <div id="bpmConfSub" class="metric-sub" style="margin-top:6px">—</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">参考キー</div>
+        <div id="bpmKeyValue" class="metric-value" style="font-size:24px">—</div>
+        <div class="metric-sub"><a href="/ja/song-key-finder/">キー判定</a></div>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-bottom:14px">
+      <button id="bpmUseHalf" class="btn" type="button">½× に切替</button>
+      <button id="bpmUseNormal" class="btn active" type="button">検出値 (1×)</button>
+      <button id="bpmUseDouble" class="btn" type="button">2× に切替</button>
+      <button id="bpmMetronome" class="btn teal" type="button" aria-pressed="false">クリック音を再生</button>
+    </div>
+    <audio id="bpmAudio" controls style="width:100%" aria-label="ローカル試聴"></audio>
+  </div>
+  <div class="tap-panel">
+    <div>
+      <h2 style="margin:0 0 6px;font-size:18px">手動タップテンポ</h2>
+      <div id="tapValue" class="metric-value" style="margin:4px 0">—</div>
+      <p id="tapMeta" style="margin:0 0 10px;color:var(--muted);font-size:14px">ボタンまたはスペースキーをビートに合わせて押してください。</p>
+      <button id="tapReset" class="btn" type="button">リセット</button>
+    </div>
+    <button id="tapPad" class="tap-pad" type="button">タップ / スペースキー</button>
+  </div>
+  <div class="next-actions">
+    <span>次のステップ：</span>
+    <a href="/ja/song-key-finder/">キー判定</a>
+    <a href="/ja/#workbenchMain">音声カット</a>
+    <a href="/ja/sound-test/">サウンドテスト</a>
+  </div>
+</section>
+    <section class="steps" id="how">
+      <h2>使い方</h2>
+      <ol><li>ローカル音声ファイルをドロップして自動測定するか、下のタップテンポで手動計測します。</li><li>倍速・半速に見える場合は ½× / 2× ボタンで切り替えます。</li><li>クリック音を再生して曲のビートと合っているか確認します。</li></ol>
+    </section>
+    <div class="lower-content">
+      <section id="section-1"><h2>½× / 2× 切替が便利な理由</h2><p>70 BPM と 140 BPM のように倍数の関係にあるテンポはジャンルによって感じ方が異なります。ワンクリックで切り替えられます。</p><p class="context-link"><a href="/ja/song-key-finder/">曲のキー判定（Song Key Finder）</a></p></section>
+      <section id="section-2"><h2>自動解析とタップテンポの使い分け</h2><p>打ち込みやテンポ一定の曲は自動解析、生演奏や外部再生中の曲はスペースキーのタップテンポが便利です。</p></section>
+    </div>
+    <section class="tool-faq">
+      <h2>FAQ</h2>
+      <details><summary>推定 BPM が半分または2倍になるのはなぜ？</summary><p>ビート検出では倍速・半速の揺れが起きやすいため、½× / 2× ボタンで調整してください。</p></details>
+      <details><summary>ファイルなしでも BPM を測れますか？</summary><p>はい。下のタップテンポで曲に合わせてスペースキーを押すだけで測定できます。</p></details>
+      <details><summary>音声ファイルはアップロードされますか？</summary><p>いいえ、すべてブラウザ内でローカル処理されます。</p></details>
+    </section>
+    <section class="related">
+      <h2>関連オーディオツール</h2>
+      <div class="related-links">
+        <a href="/ja/#workbenchMain">音声カット</a>
+        <a href="/ja/song-key-finder/">曲のキー判定（Song Key Finder）</a>
+        <a href="/ja/sound-test/">オンライン サウンドテスト</a>
+        <a href="/ja/audio-reverser/">音声をオンラインで逆再生</a>
+        <a href="/ja/mp3-splitter/">MP3分割ツール：長さ・時刻を指定してオンラインで分割</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="/ja/">Sonic Cutter</a>
+    <nav aria-label="言語"><a href="/song-bpm-finder/" lang="zh-CN" hreflang="zh-CN">中文</a>
+      <a href="/en/song-bpm-finder/" lang="en" hreflang="en">English</a>
+      <a href="/ja/song-bpm-finder/" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+      <a href="/ko/song-bpm-finder/" lang="ko" hreflang="ko">한국어</a>
+      <a href="/fr/song-bpm-finder/" lang="fr" hreflang="fr">Français</a>
+      <a href="/de/song-bpm-finder/" lang="de" hreflang="de">Deutsch</a>
+      <a href="/es/song-bpm-finder/" lang="es" hreflang="es">Español</a></nav>
+  </footer>
+  <script id="toolCopy" type="application/json">{"privacy":"ブラウザ内でローカル処理","noSignup":"登録不要・無料","language":"言語","theme":"ライト/ダーク切替","how":"使い方","related":"関連オーディオツール","nextStep":"次のステップ：","choose":"音声ファイルを選択","drop":"MP3 / WAV / M4A / OGG / FLAC をドロップ、またはクリック（最大 60 MB）","analyzing":"ブラウザ内でデコード・解析しています...","decodeError":"デコードできませんでした。未暗号化の MP3 または WAV をお試しください。","tooLarge":"ファイルが 60 MB を超えています。","conf_high":"信頼度：高","conf_medium":"信頼度：中","conf_low":"信頼度：低（候補も確認してください）","camelotLabel":"Camelot","tapsLabel":"回タップ","tapKeepGoing":"リズムに合わせてタップを続けてください...","tapHint":"ボタンまたはスペースキーをビートに合わせて押してください。","metroStart":"クリック音を再生","metroStop":"クリック音を停止","ready":"準備完了。低音量からテストを開始できます。","stopped":"再生を停止しました。","stoppedHidden":"タブが非表示になったため自動停止しました。","playingLeft":"左チャンネルのテスト音を再生中...","playingRight":"右チャンネルのテスト音を再生中...","playingTone":"サイン波を再生中","playingSync":"音と光の同期チェックを実行中です。","center":"中央"}</script>
+  <script type="module" src="/assets/song-bpm-finder.mjs"></script>
+</body>
+</html>
