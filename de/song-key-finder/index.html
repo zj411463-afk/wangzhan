@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="de" data-page-language="de">
+<html lang="de" data-page-language="de" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Song Key Finder Online — Tonart &amp; Camelot-Code lokal erkennen | Sonic Cutter</title>
   <meta name="description" content="Erkenne Tonart (Dur/Moll), Camelot-Code, Paralleltonart und 12-Ton-Chromagramm lokaler MP3- oder WAV-Dateien direkt im Browser ohne Upload.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#7643e8">
+  <meta name="theme-color" content="#0b0a16">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
@@ -55,15 +55,18 @@
   <main id="content">
     <section class="tool-intro">
       <div>
+        <span class="eyebrow-pill"><span class="glow-dot" aria-hidden="true"></span>Lokal im Browser</span>
         <h1>Song Key Finder Online</h1>
         <p class="lead">Lege eine lokale Audiodatei ab, um Tonart, Camelot-Notation, Sicherheit und Referenz-BPM direkt im Browser zu schätzen. Dateien bleiben auf deinem Gerät.</p>
         <ul class="trust">
-          <li>Lokal im Browser</li>
           <li>Kostenlos ohne Konto</li>
           <li>Camelot-Code · 12-Ton-Verteilung</li>
         </ul>
       </div>
-      <img src="/assets/sonic-lavender.jpg" width="600" height="360" alt="" class="tool-art" fetchpriority="low">
+      <div class="hero-eq-box" aria-hidden="true">
+    <canvas id="heroWaveCanvas" class="hero-wave-canvas" width="480" height="120"></canvas>
+    <div id="heroEqStrip" class="eq-strip"><span class="eq-bar" style="height:40%;animation-delay:0.00s"></span><span class="eq-bar" style="height:72%;animation-delay:0.06s"></span><span class="eq-bar" style="height:95%;animation-delay:0.11s"></span><span class="eq-bar" style="height:58%;animation-delay:0.17s"></span><span class="eq-bar" style="height:86%;animation-delay:0.22s"></span><span class="eq-bar" style="height:100%;animation-delay:0.28s"></span><span class="eq-bar" style="height:68%;animation-delay:0.33s"></span><span class="eq-bar" style="height:48%;animation-delay:0.39s"></span><span class="eq-bar" style="height:88%;animation-delay:0.44s"></span><span class="eq-bar" style="height:92%;animation-delay:0.49s"></span><span class="eq-bar" style="height:62%;animation-delay:0.55s"></span><span class="eq-bar" style="height:78%;animation-delay:0.01s"></span><span class="eq-bar" style="height:96%;animation-delay:0.06s"></span><span class="eq-bar" style="height:70%;animation-delay:0.11s"></span><span class="eq-bar" style="height:52%;animation-delay:0.17s"></span><span class="eq-bar" style="height:85%;animation-delay:0.22s"></span><span class="eq-bar" style="height:74%;animation-delay:0.28s"></span><span class="eq-bar" style="height:56%;animation-delay:0.34s"></span></div>
+  </div>
     </section>
     <section class="workbench" id="keyWorkbench" aria-label="Song Key Finder Online">
   <p id="keyStatus" class="status-bar" role="status" aria-live="polite">MP3, WAV, M4A, OGG oder FLAC hier ablegen (max. 60 MB)</p>
@@ -72,37 +75,61 @@
     <h2 id="keyFileName">Audiodatei wählen</h2>
     <p>MP3, WAV, M4A, OGG oder FLAC hier ablegen (max. 60 MB)</p>
     <button id="keyChoose" class="btn primary" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg>Audiodatei wählen</button>
-    <input id="keyFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" hidden>
+    <input id="keyFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" multiple hidden>
   </div>
   <div id="keyResults" hidden>
-    <div class="result-grid">
-      <div class="metric-card highlight">
-        <div class="metric-label">Geschätzte Tonart</div>
-        <div id="keyMainValue" class="metric-value">—</div>
-        <div id="keyCamelotValue" class="metric-sub">—</div>
+    <div class="studio-split">
+      <div class="batch-panel">
+        <div class="batch-head">
+          <h3>Stapel-Warteschlange (<span id="keyBatchCount" class="tabular">0</span>)</h3>
+          <div class="btn-row">
+            <button id="keyAddMore" class="btn" type="button" style="min-height:34px;padding:0 10px;font-size:12.5px">+ Dateien hinzufügen</button>
+            <button id="keyExportCsv" class="btn teal" type="button" style="min-height:34px;padding:0 10px;font-size:12.5px">CSV exportieren</button>
+          </div>
+        </div>
+        <div id="keyBatchList" class="batch-list"></div>
       </div>
-      <div class="metric-card">
-        <div class="metric-label">Paralleltonart</div>
-        <div id="keyRelativeValue" class="metric-value">—</div>
-        <div class="metric-sub">Weitere nahe Kandidaten: <span id="keyAlts">—</span></div>
+      <div>
+        <div class="result-grid">
+          <div class="metric-card highlight">
+            <div class="metric-label">Geschätzte Tonart</div>
+            <div id="keyMainValue" class="metric-value">—</div>
+            <div id="keyCamelotValue" class="metric-sub mono">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Paralleltonart</div>
+            <div id="keyRelativeValue" class="metric-value" style="font-size:20px">—</div>
+            <div class="metric-sub">Weitere nahe Kandidaten: <span id="keyAlts">—</span></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Sicherheit</div>
+            <div id="keyConfValue" class="metric-value tabular">—</div>
+            <div id="keyConfSub" class="metric-sub">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Referenz-BPM</div>
+            <div id="keyBpmValue" class="metric-value tabular">—</div>
+            <div class="metric-sub"><a href="/de/song-bpm-finder/">BPM</a></div>
+          </div>
+        </div>
+        <div class="viz-grid">
+          <div class="viz-box">
+            <h3>Camelot-Rad</h3>
+            <p class="viz-sub">Kompatible Tonarten: <strong id="keyCamelotCompat" class="mono">—</strong></p>
+            <div id="keyCamelotWheel"></div>
+          </div>
+          <div class="viz-box">
+            <h3>12-Ton-Energieverteilung (Chromagramm)</h3>
+            <div id="keyChromaBars" class="chroma-bars" aria-hidden="true"></div>
+            <div class="btn-row" style="margin-top:14px">
+              <button id="keyCopyResult" class="btn" type="button" style="min-height:36px;font-size:13px">Kopieren</button>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:14px">
+          <audio id="keyAudio" controls style="width:100%" aria-label="Lokale Vorschau"></audio>
+        </div>
       </div>
-      <div class="metric-card">
-        <div class="metric-label">Sicherheit</div>
-        <div id="keyConfValue" class="metric-value">—</div>
-        <div id="keyConfSub" class="metric-sub">—</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">Referenz-BPM</div>
-        <div id="keyBpmValue" class="metric-value">—</div>
-        <div class="metric-sub"><a href="/de/song-bpm-finder/">BPM</a></div>
-      </div>
-    </div>
-    <div class="chroma-wrap">
-      <h3>12-Ton-Energieverteilung (Chromagramm)</h3>
-      <div id="keyChromaBars" class="chroma-bars" aria-hidden="true"></div>
-    </div>
-    <div style="margin-top:16px">
-      <audio id="keyAudio" controls style="width:100%" aria-label="Lokale Vorschau"></audio>
     </div>
   </div>
   <div class="next-actions">
@@ -147,7 +174,7 @@
       <a href="/de/song-key-finder/" lang="de" hreflang="de" aria-current="page">Deutsch</a>
       <a href="/es/song-key-finder/" lang="es" hreflang="es">Español</a></nav>
   </footer>
-  <script id="toolCopy" type="application/json">{"privacy":"Lokal im Browser","noSignup":"Kostenlos ohne Konto","language":"Sprache","theme":"Design wechseln","how":"So funktioniert es","related":"Weitere Audio-Tools","nextStep":"Nächster Schritt:","choose":"Audiodatei wählen","drop":"MP3, WAV, M4A, OGG oder FLAC hier ablegen (max. 60 MB)","analyzing":"Lokale Dekodierung und Analyse...","decodeError":"Datei konnte nicht dekodiert werden. Bitte ungeschützte MP3- oder WAV-Datei nutzen.","tooLarge":"Datei ist größer als 60 MB.","conf_high":"Hohe Sicherheit","conf_medium":"Mittlere Sicherheit","conf_low":"Geringe Sicherheit — Alternativen prüfen","camelotLabel":"Camelot","tapsLabel":"Taps","tapKeepGoing":"Weiter im Takt tippen...","tapHint":"Schaltfläche klicken oder Leertaste im Takt drücken.","metroStart":"Klick abspielen","metroStop":"Klick stoppen","ready":"Bereit. Test mit niedriger Lautstärke starten.","stopped":"Ton gestoppt.","stoppedHidden":"Ton automatisch gestoppt (Tab im Hintergrund).","playingLeft":"Testton auf dem LINKEN Kanal.","playingRight":"Testton auf dem RECHTEN Kanal.","playingTone":"Sinuston aktiv","playingSync":"Audio-Video-Referenzimpuls aktiv.","center":"Mitte"}</script>
+  <script id="toolCopy" type="application/json">{"privacy":"Lokal im Browser","noSignup":"Kostenlos ohne Konto","language":"Sprache","theme":"Design wechseln","how":"So funktioniert es","related":"Weitere Audio-Tools","nextStep":"Nächster Schritt:","choose":"Audiodatei wählen","drop":"MP3, WAV, M4A, OGG oder FLAC hier ablegen (max. 60 MB)","analyzing":"Lokale Dekodierung und Analyse...","decodeError":"Datei konnte nicht dekodiert werden. Bitte ungeschützte MP3- oder WAV-Datei nutzen.","tooLarge":"Datei ist größer als 60 MB.","conf_high":"Hohe Sicherheit","conf_medium":"Mittlere Sicherheit","conf_low":"Geringe Sicherheit — Alternativen prüfen","camelotLabel":"Camelot","tapsLabel":"Taps","tapKeepGoing":"Weiter im Takt tippen...","tapHint":"Schaltfläche klicken oder Leertaste im Takt drücken.","metroStart":"Klick abspielen","metroStop":"Klick stoppen","ready":"Bereit. Test mit niedriger Lautstärke starten.","stopped":"Ton gestoppt.","stoppedHidden":"Ton automatisch gestoppt (Tab im Hintergrund).","playingLeft":"Testton auf dem LINKEN Kanal.","playingRight":"Testton auf dem RECHTEN Kanal.","playingTone":"Sinuston aktiv","playingSync":"Audio-Video-Referenzimpuls aktiv.","center":"Mitte","batchTitle":"Stapel-Warteschlange","addMore":"+ Dateien hinzufügen","exportCsv":"CSV exportieren","copyResult":"Kopieren","copied":"Ergebnis kopiert.","autoCheck":"▶ Schnell-Autotest","autoDone":"Schnelltest abgeschlossen.","camelotWheelTitle":"Camelot-Rad","compatLabel":"Kompatible Tonarten:","syncOffsetLabel":"Sync-Versatz","msPerBeatLabel":"Beat-Intervall"}</script>
   <script type="module" src="/assets/song-key-finder.mjs"></script>
 </body>
 </html>

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ja" data-page-language="ja">
+<html lang="ja" data-page-language="ja" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>曲の BPM 測定・タップテンポ（Song BPM Finder）｜ローカル解析 | Sonic Cutter</title>
   <meta name="description" content="MP3/WAV の BPM をブラウザでローカル測定。ハーフ/ダブルタイム切替、クリック音確認、スペースキー対応のタップテンポ機能付き。">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#7643e8">
+  <meta name="theme-color" content="#0b0a16">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
@@ -55,15 +55,18 @@
   <main id="content">
     <section class="tool-intro">
       <div>
+        <span class="eyebrow-pill"><span class="glow-dot" aria-hidden="true"></span>ブラウザ内でローカル処理</span>
         <h1>曲の BPM 測定・タップテンポ</h1>
         <p class="lead">ローカル音声をドロップして BPM を自動推定、またはスペースキーでリズムを刻んで手動測定（タップテンポ）できます。½×・2×切替と参考キー表示に対応。</p>
         <ul class="trust">
-          <li>ブラウザ内でローカル処理</li>
           <li>登録不要・無料</li>
           <li>自動 BPM 解析・タップテンポ</li>
         </ul>
       </div>
-      <img src="/assets/sonic-lavender.jpg" width="600" height="360" alt="" class="tool-art" fetchpriority="low">
+      <div class="hero-eq-box" aria-hidden="true">
+    <canvas id="heroWaveCanvas" class="hero-wave-canvas" width="480" height="120"></canvas>
+    <div id="heroEqStrip" class="eq-strip"><span class="eq-bar" style="height:40%;animation-delay:0.00s"></span><span class="eq-bar" style="height:72%;animation-delay:0.06s"></span><span class="eq-bar" style="height:95%;animation-delay:0.11s"></span><span class="eq-bar" style="height:58%;animation-delay:0.17s"></span><span class="eq-bar" style="height:86%;animation-delay:0.22s"></span><span class="eq-bar" style="height:100%;animation-delay:0.28s"></span><span class="eq-bar" style="height:68%;animation-delay:0.33s"></span><span class="eq-bar" style="height:48%;animation-delay:0.39s"></span><span class="eq-bar" style="height:88%;animation-delay:0.44s"></span><span class="eq-bar" style="height:92%;animation-delay:0.49s"></span><span class="eq-bar" style="height:62%;animation-delay:0.55s"></span><span class="eq-bar" style="height:78%;animation-delay:0.01s"></span><span class="eq-bar" style="height:96%;animation-delay:0.06s"></span><span class="eq-bar" style="height:70%;animation-delay:0.11s"></span><span class="eq-bar" style="height:52%;animation-delay:0.17s"></span><span class="eq-bar" style="height:85%;animation-delay:0.22s"></span><span class="eq-bar" style="height:74%;animation-delay:0.28s"></span><span class="eq-bar" style="height:56%;animation-delay:0.34s"></span></div>
+  </div>
     </section>
     <section class="workbench" id="bpmWorkbench" aria-label="曲の BPM 測定・タップテンポ">
   <p id="bpmStatus" class="status-bar" role="status" aria-live="polite">MP3 / WAV / M4A / OGG / FLAC をドロップ、またはクリック（最大 60 MB）</p>
@@ -72,39 +75,53 @@
     <h2 id="bpmFileName">音声ファイルを選択</h2>
     <p>MP3 / WAV / M4A / OGG / FLAC をドロップ、またはクリック（最大 60 MB）</p>
     <button id="bpmChoose" class="btn primary" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg>音声ファイルを選択</button>
-    <input id="bpmFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" hidden>
+    <input id="bpmFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" multiple hidden>
   </div>
   <div id="bpmResults" hidden>
-    <div class="result-grid">
-      <div class="metric-card highlight">
-        <div class="metric-label">推定テンポ (BPM)</div>
-        <div id="bpmMainValue" class="metric-value">—</div>
-        <div id="bpmExactSub" class="metric-sub">—</div>
+    <div class="studio-split">
+      <div class="batch-panel">
+        <div class="batch-head">
+          <h3>一括解析キュー (<span id="bpmBatchCount" class="tabular">0</span>)</h3>
+          <div class="btn-row">
+            <button id="bpmAddMore" class="btn" type="button" style="min-height:34px;padding:0 10px;font-size:12.5px">+ 曲を追加</button>
+            <button id="bpmExportCsv" class="btn teal" type="button" style="min-height:34px;padding:0 10px;font-size:12.5px">CSV 出力</button>
+          </div>
+        </div>
+        <div id="bpmBatchList" class="batch-list"></div>
       </div>
-      <div class="metric-card">
-        <div class="metric-label">ハーフ (½×) / ダブル (2×)</div>
-        <div class="metric-sub" style="margin-top:8px">½× <strong id="bpmHalfValue">—</strong> · 2× <strong id="bpmDoubleValue">—</strong></div>
-        <div id="bpmConfSub" class="metric-sub" style="margin-top:6px">—</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">参考キー</div>
-        <div id="bpmKeyValue" class="metric-value" style="font-size:24px">—</div>
-        <div class="metric-sub"><a href="/ja/song-key-finder/">キー判定</a></div>
+      <div>
+        <div class="result-grid">
+          <div class="metric-card highlight">
+            <div class="metric-label">推定テンポ (BPM)</div>
+            <div id="bpmMainValue" class="metric-value tabular">—</div>
+            <div id="bpmExactSub" class="metric-sub mono tabular">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">ビート間隔</div>
+            <div id="bpmMsValue" class="metric-value mono tabular">—</div>
+            <div id="bpmConfSub" class="metric-sub">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">ハーフ (½×) / ダブル (2×)</div>
+            <div class="metric-sub tabular" style="margin-top:8px">½× <strong id="bpmHalfValue">—</strong> · 2× <strong id="bpmDoubleValue">—</strong></div>
+            <div class="metric-sub" style="margin-top:8px">参考キー: <strong id="bpmKeyValue">—</strong></div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-bottom:14px">
+          <button id="bpmUseHalf" class="btn" type="button">½× に切替</button>
+          <button id="bpmUseNormal" class="btn active" type="button">検出値 (1×)</button>
+          <button id="bpmUseDouble" class="btn" type="button">2× に切替</button>
+          <button id="bpmMetronome" class="btn teal" type="button" aria-pressed="false">クリック音を再生</button>
+        </div>
+        <audio id="bpmAudio" controls style="width:100%" aria-label="ローカル試聴"></audio>
       </div>
     </div>
-    <div class="btn-row" style="margin-bottom:14px">
-      <button id="bpmUseHalf" class="btn" type="button">½× に切替</button>
-      <button id="bpmUseNormal" class="btn active" type="button">検出値 (1×)</button>
-      <button id="bpmUseDouble" class="btn" type="button">2× に切替</button>
-      <button id="bpmMetronome" class="btn teal" type="button" aria-pressed="false">クリック音を再生</button>
-    </div>
-    <audio id="bpmAudio" controls style="width:100%" aria-label="ローカル試聴"></audio>
   </div>
   <div class="tap-panel">
     <div>
       <h2 style="margin:0 0 6px;font-size:18px">手動タップテンポ</h2>
-      <div id="tapValue" class="metric-value" style="margin:4px 0">—</div>
-      <p id="tapMeta" style="margin:0 0 10px;color:var(--muted);font-size:14px">ボタンまたはスペースキーをビートに合わせて押してください。</p>
+      <div id="tapValue" class="metric-value tabular" style="margin:4px 0">—</div>
+      <p id="tapMeta" style="margin:0 0 12px;color:var(--muted);font-size:14px">ボタンまたはスペースキーをビートに合わせて押してください。</p>
       <button id="tapReset" class="btn" type="button">リセット</button>
     </div>
     <button id="tapPad" class="tap-pad" type="button">タップ / スペースキー</button>
@@ -151,7 +168,7 @@
       <a href="/de/song-bpm-finder/" lang="de" hreflang="de">Deutsch</a>
       <a href="/es/song-bpm-finder/" lang="es" hreflang="es">Español</a></nav>
   </footer>
-  <script id="toolCopy" type="application/json">{"privacy":"ブラウザ内でローカル処理","noSignup":"登録不要・無料","language":"言語","theme":"ライト/ダーク切替","how":"使い方","related":"関連オーディオツール","nextStep":"次のステップ：","choose":"音声ファイルを選択","drop":"MP3 / WAV / M4A / OGG / FLAC をドロップ、またはクリック（最大 60 MB）","analyzing":"ブラウザ内でデコード・解析しています...","decodeError":"デコードできませんでした。未暗号化の MP3 または WAV をお試しください。","tooLarge":"ファイルが 60 MB を超えています。","conf_high":"信頼度：高","conf_medium":"信頼度：中","conf_low":"信頼度：低（候補も確認してください）","camelotLabel":"Camelot","tapsLabel":"回タップ","tapKeepGoing":"リズムに合わせてタップを続けてください...","tapHint":"ボタンまたはスペースキーをビートに合わせて押してください。","metroStart":"クリック音を再生","metroStop":"クリック音を停止","ready":"準備完了。低音量からテストを開始できます。","stopped":"再生を停止しました。","stoppedHidden":"タブが非表示になったため自動停止しました。","playingLeft":"左チャンネルのテスト音を再生中...","playingRight":"右チャンネルのテスト音を再生中...","playingTone":"サイン波を再生中","playingSync":"音と光の同期チェックを実行中です。","center":"中央"}</script>
+  <script id="toolCopy" type="application/json">{"privacy":"ブラウザ内でローカル処理","noSignup":"登録不要・無料","language":"言語","theme":"ライト/ダーク切替","how":"使い方","related":"関連オーディオツール","nextStep":"次のステップ：","choose":"音声ファイルを選択","drop":"MP3 / WAV / M4A / OGG / FLAC をドロップ、またはクリック（最大 60 MB）","analyzing":"ブラウザ内でデコード・解析しています...","decodeError":"デコードできませんでした。未暗号化の MP3 または WAV をお試しください。","tooLarge":"ファイルが 60 MB を超えています。","conf_high":"信頼度：高","conf_medium":"信頼度：中","conf_low":"信頼度：低（候補も確認してください）","camelotLabel":"Camelot","tapsLabel":"回タップ","tapKeepGoing":"リズムに合わせてタップを続けてください...","tapHint":"ボタンまたはスペースキーをビートに合わせて押してください。","metroStart":"クリック音を再生","metroStop":"クリック音を停止","ready":"準備完了。低音量からテストを開始できます。","stopped":"再生を停止しました。","stoppedHidden":"タブが非表示になったため自動停止しました。","playingLeft":"左チャンネルのテスト音を再生中...","playingRight":"右チャンネルのテスト音を再生中...","playingTone":"サイン波を再生中","playingSync":"音と光の同期チェックを実行中です。","center":"中央","batchTitle":"一括解析キュー","addMore":"+ 曲を追加","exportCsv":"CSV 出力","copyResult":"結果をコピー","copied":"コピーしました。","autoCheck":"▶ 自動クイック診断","autoDone":"自動診断が完了しました。","camelotWheelTitle":"Camelot 調和ホイール","compatLabel":"相性の良いキー：","syncOffsetLabel":"同期オフセット","msPerBeatLabel":"ビート間隔"}</script>
   <script type="module" src="/assets/song-bpm-finder.mjs"></script>
 </body>
 </html>

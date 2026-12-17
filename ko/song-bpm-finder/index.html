@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ko" data-page-language="ko">
+<html lang="ko" data-page-language="ko" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>노래 BPM 측정기 &amp; 탭 템포 (Song BPM Finder)｜로컬 분석 | Sonic Cutter</title>
   <meta name="description" content="MP3/WAV 오디오의 BPM을 브라우저에서 로컬로 측정하고 ½×/2× 전환, 메트로놈 클릭 확인, 스페이스바 탭 템포를 무료로 사용하세요.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#7643e8">
+  <meta name="theme-color" content="#0b0a16">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
@@ -55,15 +55,18 @@
   <main id="content">
     <section class="tool-intro">
       <div>
+        <span class="eyebrow-pill"><span class="glow-dot" aria-hidden="true"></span>브라우저 로컬 처리</span>
         <h1>노래 BPM 측정기 &amp; 탭 템포</h1>
         <p class="lead">로컬 오디오 파일을 끌어다 놓아 BPM을 자동 추정하거나, 스페이스바로 박자를 맞춰 수동 측정(Tap Tempo)할 수 있습니다. 반속/배속 전환과 참고 키를 함께 제공합니다.</p>
         <ul class="trust">
-          <li>브라우저 로컬 처리</li>
           <li>가입 없이 무료</li>
           <li>자동 BPM · 스페이스바 탭 템포</li>
         </ul>
       </div>
-      <img src="/assets/sonic-lavender.jpg" width="600" height="360" alt="" class="tool-art" fetchpriority="low">
+      <div class="hero-eq-box" aria-hidden="true">
+    <canvas id="heroWaveCanvas" class="hero-wave-canvas" width="480" height="120"></canvas>
+    <div id="heroEqStrip" class="eq-strip"><span class="eq-bar" style="height:40%;animation-delay:0.00s"></span><span class="eq-bar" style="height:72%;animation-delay:0.06s"></span><span class="eq-bar" style="height:95%;animation-delay:0.11s"></span><span class="eq-bar" style="height:58%;animation-delay:0.17s"></span><span class="eq-bar" style="height:86%;animation-delay:0.22s"></span><span class="eq-bar" style="height:100%;animation-delay:0.28s"></span><span class="eq-bar" style="height:68%;animation-delay:0.33s"></span><span class="eq-bar" style="height:48%;animation-delay:0.39s"></span><span class="eq-bar" style="height:88%;animation-delay:0.44s"></span><span class="eq-bar" style="height:92%;animation-delay:0.49s"></span><span class="eq-bar" style="height:62%;animation-delay:0.55s"></span><span class="eq-bar" style="height:78%;animation-delay:0.01s"></span><span class="eq-bar" style="height:96%;animation-delay:0.06s"></span><span class="eq-bar" style="height:70%;animation-delay:0.11s"></span><span class="eq-bar" style="height:52%;animation-delay:0.17s"></span><span class="eq-bar" style="height:85%;animation-delay:0.22s"></span><span class="eq-bar" style="height:74%;animation-delay:0.28s"></span><span class="eq-bar" style="height:56%;animation-delay:0.34s"></span></div>
+  </div>
     </section>
     <section class="workbench" id="bpmWorkbench" aria-label="노래 BPM 측정기 &amp; 탭 템포">
   <p id="bpmStatus" class="status-bar" role="status" aria-live="polite">MP3 / WAV / M4A / OGG / FLAC 파일을 끌어다 놓거나 클릭하세요 (최대 60 MB)</p>
@@ -72,39 +75,53 @@
     <h2 id="bpmFileName">로컬 오디오 파일 선택</h2>
     <p>MP3 / WAV / M4A / OGG / FLAC 파일을 끌어다 놓거나 클릭하세요 (최대 60 MB)</p>
     <button id="bpmChoose" class="btn primary" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg>로컬 오디오 파일 선택</button>
-    <input id="bpmFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" hidden>
+    <input id="bpmFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" multiple hidden>
   </div>
   <div id="bpmResults" hidden>
-    <div class="result-grid">
-      <div class="metric-card highlight">
-        <div class="metric-label">추정 템포 (BPM)</div>
-        <div id="bpmMainValue" class="metric-value">—</div>
-        <div id="bpmExactSub" class="metric-sub">—</div>
+    <div class="studio-split">
+      <div class="batch-panel">
+        <div class="batch-head">
+          <h3>일괄 분석 대기열 (<span id="bpmBatchCount" class="tabular">0</span>)</h3>
+          <div class="btn-row">
+            <button id="bpmAddMore" class="btn" type="button" style="min-height:34px;padding:0 10px;font-size:12.5px">+ 트랙 추가</button>
+            <button id="bpmExportCsv" class="btn teal" type="button" style="min-height:34px;padding:0 10px;font-size:12.5px">CSV 내보내기</button>
+          </div>
+        </div>
+        <div id="bpmBatchList" class="batch-list"></div>
       </div>
-      <div class="metric-card">
-        <div class="metric-label">반속 (½×) / 배속 (2×)</div>
-        <div class="metric-sub" style="margin-top:8px">½× <strong id="bpmHalfValue">—</strong> · 2× <strong id="bpmDoubleValue">—</strong></div>
-        <div id="bpmConfSub" class="metric-sub" style="margin-top:6px">—</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">참고 키</div>
-        <div id="bpmKeyValue" class="metric-value" style="font-size:24px">—</div>
-        <div class="metric-sub"><a href="/ko/song-key-finder/">키 찾기</a></div>
+      <div>
+        <div class="result-grid">
+          <div class="metric-card highlight">
+            <div class="metric-label">추정 템포 (BPM)</div>
+            <div id="bpmMainValue" class="metric-value tabular">—</div>
+            <div id="bpmExactSub" class="metric-sub mono tabular">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">박자 간격</div>
+            <div id="bpmMsValue" class="metric-value mono tabular">—</div>
+            <div id="bpmConfSub" class="metric-sub">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">반속 (½×) / 배속 (2×)</div>
+            <div class="metric-sub tabular" style="margin-top:8px">½× <strong id="bpmHalfValue">—</strong> · 2× <strong id="bpmDoubleValue">—</strong></div>
+            <div class="metric-sub" style="margin-top:8px">참고 키: <strong id="bpmKeyValue">—</strong></div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-bottom:14px">
+          <button id="bpmUseHalf" class="btn" type="button">½× 전환</button>
+          <button id="bpmUseNormal" class="btn active" type="button">기본값 (1×)</button>
+          <button id="bpmUseDouble" class="btn" type="button">2× 전환</button>
+          <button id="bpmMetronome" class="btn teal" type="button" aria-pressed="false">박자 클릭 재생</button>
+        </div>
+        <audio id="bpmAudio" controls style="width:100%" aria-label="로컬 미리듣기"></audio>
       </div>
     </div>
-    <div class="btn-row" style="margin-bottom:14px">
-      <button id="bpmUseHalf" class="btn" type="button">½× 전환</button>
-      <button id="bpmUseNormal" class="btn active" type="button">기본값 (1×)</button>
-      <button id="bpmUseDouble" class="btn" type="button">2× 전환</button>
-      <button id="bpmMetronome" class="btn teal" type="button" aria-pressed="false">박자 클릭 재생</button>
-    </div>
-    <audio id="bpmAudio" controls style="width:100%" aria-label="로컬 미리듣기"></audio>
   </div>
   <div class="tap-panel">
     <div>
       <h2 style="margin:0 0 6px;font-size:18px">수동 탭 템포 (Tap Tempo)</h2>
-      <div id="tapValue" class="metric-value" style="margin:4px 0">—</div>
-      <p id="tapMeta" style="margin:0 0 10px;color:var(--muted);font-size:14px">버튼을 클릭하거나 스페이스바를 리듬에 맞춰 누르세요.</p>
+      <div id="tapValue" class="metric-value tabular" style="margin:4px 0">—</div>
+      <p id="tapMeta" style="margin:0 0 12px;color:var(--muted);font-size:14px">버튼을 클릭하거나 스페이스바를 리듬에 맞춰 누르세요.</p>
       <button id="tapReset" class="btn" type="button">초기화</button>
     </div>
     <button id="tapPad" class="tap-pad" type="button">탭 / 스페이스바</button>
@@ -151,7 +168,7 @@
       <a href="/de/song-bpm-finder/" lang="de" hreflang="de">Deutsch</a>
       <a href="/es/song-bpm-finder/" lang="es" hreflang="es">Español</a></nav>
   </footer>
-  <script id="toolCopy" type="application/json">{"privacy":"브라우저 로컬 처리","noSignup":"가입 없이 무료","language":"언어","theme":"라이트/다크 전환","how":"사용 방법","related":"관련 오디오 도구","nextStep":"다음 작업:","choose":"로컬 오디오 파일 선택","drop":"MP3 / WAV / M4A / OGG / FLAC 파일을 끌어다 놓거나 클릭하세요 (최대 60 MB)","analyzing":"브라우저에서 로컬 디코딩 및 분석 중...","decodeError":"파일을 디코딩할 수 없습니다. 암호화되지 않은 MP3 또는 WAV를 시도하세요.","tooLarge":"파일 크기가 60 MB를 초과합니다.","conf_high":"신뢰도 높음","conf_medium":"신뢰도 보통","conf_low":"신뢰도 낮음 — 대안 확인 권장","camelotLabel":"Camelot","tapsLabel":"회 탭","tapKeepGoing":"박자에 맞춰 계속 탭하세요...","tapHint":"버튼을 클릭하거나 스페이스바를 리듬에 맞춰 누르세요.","metroStart":"박자 클릭 재생","metroStop":"박자 클릭 정지","ready":"준비됨. 낮은 볼륨에서 테스트를 시작하세요.","stopped":"재생이 중지되었습니다.","stoppedHidden":"탭이 백그라운드로 이동해 자동으로 중지되었습니다.","playingLeft":"왼쪽(L) 채널 테스트음 재생 중...","playingRight":"오른쪽(R) 채널 테스트음 재생 중...","playingTone":"사인파 재생 중","playingSync":"오디오-비주얼 동기화 펄스 실행 중입니다.","center":"중앙"}</script>
+  <script id="toolCopy" type="application/json">{"privacy":"브라우저 로컬 처리","noSignup":"가입 없이 무료","language":"언어","theme":"라이트/다크 전환","how":"사용 방법","related":"관련 오디오 도구","nextStep":"다음 작업:","choose":"로컬 오디오 파일 선택","drop":"MP3 / WAV / M4A / OGG / FLAC 파일을 끌어다 놓거나 클릭하세요 (최대 60 MB)","analyzing":"브라우저에서 로컬 디코딩 및 분석 중...","decodeError":"파일을 디코딩할 수 없습니다. 암호화되지 않은 MP3 또는 WAV를 시도하세요.","tooLarge":"파일 크기가 60 MB를 초과합니다.","conf_high":"신뢰도 높음","conf_medium":"신뢰도 보통","conf_low":"신뢰도 낮음 — 대안 확인 권장","camelotLabel":"Camelot","tapsLabel":"회 탭","tapKeepGoing":"박자에 맞춰 계속 탭하세요...","tapHint":"버튼을 클릭하거나 스페이스바를 리듬에 맞춰 누르세요.","metroStart":"박자 클릭 재생","metroStop":"박자 클릭 정지","ready":"준비됨. 낮은 볼륨에서 테스트를 시작하세요.","stopped":"재생이 중지되었습니다.","stoppedHidden":"탭이 백그라운드로 이동해 자동으로 중지되었습니다.","playingLeft":"왼쪽(L) 채널 테스트음 재생 중...","playingRight":"오른쪽(R) 채널 테스트음 재생 중...","playingTone":"사인파 재생 중","playingSync":"오디오-비주얼 동기화 펄스 실행 중입니다.","center":"중앙","batchTitle":"일괄 분석 대기열","addMore":"+ 트랙 추가","exportCsv":"CSV 내보내기","copyResult":"결과 복사","copied":"클립보드에 복사되었습니다.","autoCheck":"▶ 빠른 자동 점검","autoDone":"자동 점검이 완료되었습니다.","camelotWheelTitle":"Camelot 믹싱 휠","compatLabel":"호환 키:","syncOffsetLabel":"싱크 오프셋","msPerBeatLabel":"박자 간격"}</script>
   <script type="module" src="/assets/song-bpm-finder.mjs"></script>
 </body>
 </html>

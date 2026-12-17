@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import worker from "../../_worker.js";
-import { detectKeyFromPCM, detectBpmFromPCM, calculateTapTempo } from "../../assets/audio-analysis-core.mjs";
+import {
+  detectKeyFromPCM, detectBpmFromPCM, calculateTapTempo,
+  getCamelotCompatible, renderCamelotWheelSvg, buildAnalysisCsv
+} from "../../assets/audio-analysis-core.mjs";
 
 function synthesizeChord(freqs, durationSec = 4, sampleRate = 22050) {
   const len = Math.floor(durationSec * sampleRate);
@@ -32,7 +35,6 @@ function synthesizeBeat(bpm, durationSec = 8, sampleRate = 22050) {
 }
 
 test("detectKeyFromPCM accurately identifies synthesized C Major and A Minor chords", () => {
-  // C Major: C4 (261.63), E4 (329.63), G4 (392.00), C5 (523.25)
   const cMajor = synthesizeChord([261.63, 329.63, 392.0, 523.25]);
   const resC = detectKeyFromPCM(cMajor, 22050);
   assert.equal(resC.key, "C Major");
@@ -40,7 +42,6 @@ test("detectKeyFromPCM accurately identifies synthesized C Major and A Minor cho
   assert.equal(resC.relativeKey, "A Minor");
   assert.equal(resC.chroma.length, 12);
 
-  // A Minor: A3 (220.00), C4 (261.63), E4 (329.63), A4 (440.00)
   const aMinor = synthesizeChord([220.0, 261.63, 329.63, 440.0]);
   const resA = detectKeyFromPCM(aMinor, 22050);
   assert.equal(resA.key, "A Minor");
@@ -61,9 +62,24 @@ test("calculateTapTempo computes steady BPM and resets on long gaps", () => {
   assert.equal(res.roundedBpm, 120);
   assert.equal(res.halfTime, 60);
   assert.equal(res.doubleTime, 240);
+  assert.equal(calculateTapTempo([1000]).bpm, null);
+});
 
-  const single = calculateTapTempo([1000]);
-  assert.equal(single.bpm, null);
+test("Camelot wheel compatibility, SVG rendering, and batch CSV export work correctly", () => {
+  assert.deepEqual(getCamelotCompatible("8A"), ["8A", "7A", "9A", "8B"]);
+  assert.deepEqual(getCamelotCompatible("1B"), ["1B", "12B", "2B", "1A"]);
+  assert.deepEqual(getCamelotCompatible("12A"), ["12A", "11A", "1A", "12B"]);
+
+  const svg = renderCamelotWheelSvg("8A", "A Minor");
+  assert.ok(svg.startsWith("<svg") && svg.endsWith("</svg>"));
+  assert.ok(svg.includes("8A") && svg.includes("12B") && svg.includes("A Minor"));
+
+  const csv = buildAnalysisCsv([
+    { name: 'track, "demo".mp3', key: "A Minor", camelot: "8A", compatible: ["8A", "7A"], relativeKey: "C Major", bpm: 124, halfTime: 62, doubleTime: 248, confidencePercent: 92 }
+  ]);
+  const lines = csv.split("\n");
+  assert.equal(lines.length, 2);
+  assert.ok(lines[1].startsWith('"track, ""demo"".mp3",A Minor,8A'));
 });
 
 test("new audio tool telemetry events are allowlisted in _worker.js", async () => {
@@ -81,9 +97,26 @@ test("new audio tool telemetry events are allowlisted in _worker.js", async () =
   assert.equal(recorded.length, 4);
 });
 
-test("sound test enforces low default volume and tab-hide auto stop", () => {
-  const enSound = readFileSync("en/sound-test/index.html", "utf8");
-  assert.match(enSound, /id="masterVolume"[^>]*value="25"/);
-  const js = readFileSync("assets/sound-test.mjs", "utf8");
-  assert.match(js, /visibilitychange/);
+test("all 21 dark-neon studio pages have unique IDs, upgraded controls, and safety guards", () => {
+  const prefixes = ["", "en/", "ja/", "ko/", "fr/", "de/", "es/"];
+  for (const p of prefixes) {
+    const keyHtml = readFileSync(`${p}song-key-finder/index.html`, "utf8");
+    const bpmHtml = readFileSync(`${p}song-bpm-finder/index.html`, "utf8");
+    const sndHtml = readFileSync(`${p}sound-test/index.html`, "utf8");
+
+    for (const [label, html] of [["key", keyHtml], ["bpm", bpmHtml], ["sound", sndHtml]]) {
+      assert.ok(html.includes('data-theme="dark"'), `${p}${label} must default to dark neon studio theme`);
+      assert.ok(html.includes('id="heroWaveCanvas"') && html.includes('id="heroEqStrip"'), `${p}${label} missing dynamic hero visualizer`);
+      const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+      assert.equal(new Set(ids).size, ids.length, `Duplicate DOM ID in ${p}${label}`);
+    }
+
+    assert.match(keyHtml, /id="keyFile"[^>]*multiple/);
+    assert.ok(keyHtml.includes('id="keyExportCsv"') && keyHtml.includes('id="keyCamelotWheel"') && keyHtml.includes('id="keyCopyResult"'));
+    assert.match(bpmHtml, /id="bpmFile"[^>]*multiple/);
+    assert.ok(bpmHtml.includes('id="bpmExportCsv"') && bpmHtml.includes('id="bpmMsValue"') && bpmHtml.includes('id="tapPad"'));
+    assert.match(sndHtml, /id="masterVolume"[^>]*value="25"/);
+    assert.ok(sndHtml.includes('id="autoCheckSound"') && sndHtml.includes('id="oscCanvas"') && sndHtml.includes('id="syncCanvas"') && sndHtml.includes('id="syncOffsetSlider"'));
+  }
+  assert.match(readFileSync("assets/sound-test.mjs", "utf8"), /visibilitychange/);
 });

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="de" data-page-language="de">
+<html lang="de" data-page-language="de" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Online Soundtest — Links/Rechts, Frequenzen &amp; Audio-Sync prüfen | Sonic Cutter</title>
   <meta name="description" content="Kostenloser Lautsprecher- und Kopfhörertest im Browser: Links/Rechts-Kanäle, Balance, Frequenzgang und Audio-Video-Sync bei niedriger Startlautstärke.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#7643e8">
+  <meta name="theme-color" content="#0b0a16">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
@@ -55,59 +55,85 @@
   <main id="content">
     <section class="tool-intro">
       <div>
+        <span class="eyebrow-pill"><span class="glow-dot" aria-hidden="true"></span>Lokal im Browser</span>
         <h1>Online Soundtest</h1>
         <p class="lead">Prüfe Links/Rechts-Kanäle, Bass- und Höhenwiedergabe sowie spürbare Bluetooth-Verzögerungen direkt im Browser. Startet sicher bei 25 % Lautstärke und stoppt beim Tab-Wechsel automatisch.</p>
         <ul class="trust">
-          <li>Lokal im Browser</li>
           <li>Kostenlos ohne Konto</li>
           <li>Niedrige Startlautstärke · Auto-Stopp</li>
         </ul>
       </div>
-      <img src="/assets/sonic-lavender.jpg" width="600" height="360" alt="" class="tool-art" fetchpriority="low">
+      <div class="hero-eq-box" aria-hidden="true">
+    <canvas id="heroWaveCanvas" class="hero-wave-canvas" width="480" height="120"></canvas>
+    <div id="heroEqStrip" class="eq-strip"><span class="eq-bar" style="height:40%;animation-delay:0.00s"></span><span class="eq-bar" style="height:72%;animation-delay:0.06s"></span><span class="eq-bar" style="height:95%;animation-delay:0.11s"></span><span class="eq-bar" style="height:58%;animation-delay:0.17s"></span><span class="eq-bar" style="height:86%;animation-delay:0.22s"></span><span class="eq-bar" style="height:100%;animation-delay:0.28s"></span><span class="eq-bar" style="height:68%;animation-delay:0.33s"></span><span class="eq-bar" style="height:48%;animation-delay:0.39s"></span><span class="eq-bar" style="height:88%;animation-delay:0.44s"></span><span class="eq-bar" style="height:92%;animation-delay:0.49s"></span><span class="eq-bar" style="height:62%;animation-delay:0.55s"></span><span class="eq-bar" style="height:78%;animation-delay:0.01s"></span><span class="eq-bar" style="height:96%;animation-delay:0.06s"></span><span class="eq-bar" style="height:70%;animation-delay:0.11s"></span><span class="eq-bar" style="height:52%;animation-delay:0.17s"></span><span class="eq-bar" style="height:85%;animation-delay:0.22s"></span><span class="eq-bar" style="height:74%;animation-delay:0.28s"></span><span class="eq-bar" style="height:56%;animation-delay:0.34s"></span></div>
+  </div>
     </section>
     <section class="workbench" id="soundWorkbench" aria-label="Online Soundtest">
   <div class="volume-bar">
     <div class="volume-control">
       <label for="masterVolume"><strong>Sichere Gesamtlautstärke</strong></label>
       <input id="masterVolume" type="range" min="5" max="100" step="1" value="25">
-      <output id="masterVolumeOut" for="masterVolume">25%</output>
+      <output id="masterVolumeOut" class="mono tabular" for="masterVolume">25%</output>
     </div>
-    <button id="stopAllSound" class="btn danger" type="button">Alle Töne stoppen</button>
+    <div class="btn-row">
+      <button id="autoCheckSound" class="btn primary" type="button" aria-pressed="false">▶ Schnell-Autotest</button>
+      <button id="stopAllSound" class="btn danger" type="button">Alle Töne stoppen</button>
+    </div>
   </div>
   <p id="soundStatus" class="status-bar" role="status" aria-live="polite">Bereit. Test mit niedriger Lautstärke starten.</p>
   <div class="sound-grid">
     <div class="sound-panel">
       <h2>1. Links / Rechts Stereotest</h2>
       <p>Sende einen sanften Ton getrennt an links oder rechts, um Richtung und Balance zu prüfen.</p>
+      <div class="channel-stage">
+        <button id="testLeft" class="channel-card left" type="button" aria-pressed="false">
+          <span class="ripple-ring r1" aria-hidden="true"></span>
+          <span class="ripple-ring r2" aria-hidden="true"></span>
+          <div class="channel-letter mono">L</div>
+          <div class="channel-name">Links testen (L)</div>
+          <div class="channel-state mono">392 Hz</div>
+        </button>
+        <button id="testRight" class="channel-card right" type="button" aria-pressed="false">
+          <span class="ripple-ring r1" aria-hidden="true"></span>
+          <span class="ripple-ring r2" aria-hidden="true"></span>
+          <div class="channel-letter mono">R</div>
+          <div class="channel-name">Rechts testen (R)</div>
+          <div class="channel-state mono">523 Hz</div>
+        </button>
+      </div>
       <div class="btn-row">
-        <button id="testLeft" class="btn primary" type="button" aria-pressed="false">Links testen (L)</button>
-        <button id="testRight" class="btn primary" type="button" aria-pressed="false">Rechts testen (R)</button>
         <button id="testStereo" class="btn" type="button" aria-pressed="false">L / R abwechseln</button>
       </div>
       <div class="control-group">
-        <label for="balanceSlider"><span>Stereo-Balance</span><output id="balanceOut">Mitte</output></label>
+        <label for="balanceSlider"><span>Stereo-Balance</span><output id="balanceOut" class="mono tabular">Mitte</output></label>
         <input id="balanceSlider" type="range" min="-1" max="1" step="0.05" value="0">
       </div>
     </div>
     <div class="sound-panel">
-      <h2>2. Frequenz- &amp; Toncheck</h2>
+      <h2><span>2. Frequenz- &amp; Toncheck</span><output id="freqOut" class="mono tabular">440 Hz</output></h2>
       <p>Prüfe Bässe, Mitten und Höhen auf Verzerrungen. Hohe Frequenzen werden zum Gehörschutz gedämpft.</p>
+      <canvas id="oscCanvas" class="osc-canvas" width="520" height="160" aria-hidden="true"></canvas>
       <div class="control-group">
-        <label for="freqSlider"><span>Frequenz</span><output id="freqOut">440 Hz</output></label>
+        <label for="freqSlider"><span>Frequenz</span></label>
         <input id="freqSlider" type="range" min="40" max="14000" step="10" value="440">
       </div>
       <div class="btn-row">
         <button id="testTone" class="btn primary" type="button" aria-pressed="false">Ton starten / stoppen</button>
-        <button class="btn" type="button" data-freq="60">60 Hz</button>
-        <button class="btn" type="button" data-freq="250">250 Hz</button>
-        <button class="btn" type="button" data-freq="1000">1 kHz</button>
-        <button class="btn" type="button" data-freq="8000">8 kHz</button>
+        <button class="btn mono" type="button" data-freq="60">60 Hz</button>
+        <button class="btn mono" type="button" data-freq="250">250 Hz</button>
+        <button class="btn mono" type="button" data-freq="1000">1 kHz</button>
+        <button class="btn mono" type="button" data-freq="4000">4 kHz</button>
+        <button class="btn mono" type="button" data-freq="8000">8 kHz</button>
       </div>
     </div>
     <div class="sound-panel">
-      <h2>3. Audio-Video-Sync-Referenz</h2>
+      <h2><span>3. Audio-Video-Sync-Referenz</span><output id="syncOffsetOut" class="mono tabular">0 ms</output></h2>
       <p>Erzeugt jede Sekunde einen kurzen Klick mit visuellem Impuls, um deutliche Bluetooth-Verzögerungen zu erkennen.</p>
-      <div id="syncIndicator" class="sync-indicator" aria-live="off">Blinken und Klick vergleichen</div>
+      <canvas id="syncCanvas" class="sync-canvas" width="520" height="110" aria-hidden="true"></canvas>
+      <div class="control-group">
+        <label for="syncOffsetSlider"><span>Sync-Versatz</span><span class="mono">-300ms .. +300ms</span></label>
+        <input id="syncOffsetSlider" type="range" min="-300" max="300" step="10" value="0">
+      </div>
       <div class="btn-row">
         <button id="testSync" class="btn teal" type="button" aria-pressed="false">Sync-Impuls starten / stoppen</button>
       </div>
@@ -155,7 +181,7 @@
       <a href="/de/sound-test/" lang="de" hreflang="de" aria-current="page">Deutsch</a>
       <a href="/es/sound-test/" lang="es" hreflang="es">Español</a></nav>
   </footer>
-  <script id="toolCopy" type="application/json">{"privacy":"Lokal im Browser","noSignup":"Kostenlos ohne Konto","language":"Sprache","theme":"Design wechseln","how":"So funktioniert es","related":"Weitere Audio-Tools","nextStep":"Nächster Schritt:","choose":"Audiodatei wählen","drop":"MP3, WAV, M4A, OGG oder FLAC hier ablegen (max. 60 MB)","analyzing":"Lokale Dekodierung und Analyse...","decodeError":"Datei konnte nicht dekodiert werden. Bitte ungeschützte MP3- oder WAV-Datei nutzen.","tooLarge":"Datei ist größer als 60 MB.","conf_high":"Hohe Sicherheit","conf_medium":"Mittlere Sicherheit","conf_low":"Geringe Sicherheit — Alternativen prüfen","camelotLabel":"Camelot","tapsLabel":"Taps","tapKeepGoing":"Weiter im Takt tippen...","tapHint":"Schaltfläche klicken oder Leertaste im Takt drücken.","metroStart":"Klick abspielen","metroStop":"Klick stoppen","ready":"Bereit. Test mit niedriger Lautstärke starten.","stopped":"Ton gestoppt.","stoppedHidden":"Ton automatisch gestoppt (Tab im Hintergrund).","playingLeft":"Testton auf dem LINKEN Kanal.","playingRight":"Testton auf dem RECHTEN Kanal.","playingTone":"Sinuston aktiv","playingSync":"Audio-Video-Referenzimpuls aktiv.","center":"Mitte"}</script>
+  <script id="toolCopy" type="application/json">{"privacy":"Lokal im Browser","noSignup":"Kostenlos ohne Konto","language":"Sprache","theme":"Design wechseln","how":"So funktioniert es","related":"Weitere Audio-Tools","nextStep":"Nächster Schritt:","choose":"Audiodatei wählen","drop":"MP3, WAV, M4A, OGG oder FLAC hier ablegen (max. 60 MB)","analyzing":"Lokale Dekodierung und Analyse...","decodeError":"Datei konnte nicht dekodiert werden. Bitte ungeschützte MP3- oder WAV-Datei nutzen.","tooLarge":"Datei ist größer als 60 MB.","conf_high":"Hohe Sicherheit","conf_medium":"Mittlere Sicherheit","conf_low":"Geringe Sicherheit — Alternativen prüfen","camelotLabel":"Camelot","tapsLabel":"Taps","tapKeepGoing":"Weiter im Takt tippen...","tapHint":"Schaltfläche klicken oder Leertaste im Takt drücken.","metroStart":"Klick abspielen","metroStop":"Klick stoppen","ready":"Bereit. Test mit niedriger Lautstärke starten.","stopped":"Ton gestoppt.","stoppedHidden":"Ton automatisch gestoppt (Tab im Hintergrund).","playingLeft":"Testton auf dem LINKEN Kanal.","playingRight":"Testton auf dem RECHTEN Kanal.","playingTone":"Sinuston aktiv","playingSync":"Audio-Video-Referenzimpuls aktiv.","center":"Mitte","batchTitle":"Stapel-Warteschlange","addMore":"+ Dateien hinzufügen","exportCsv":"CSV exportieren","copyResult":"Kopieren","copied":"Ergebnis kopiert.","autoCheck":"▶ Schnell-Autotest","autoDone":"Schnelltest abgeschlossen.","camelotWheelTitle":"Camelot-Rad","compatLabel":"Kompatible Tonarten:","syncOffsetLabel":"Sync-Versatz","msPerBeatLabel":"Beat-Intervall"}</script>
   <script type="module" src="/assets/sound-test.mjs"></script>
 </body>
 </html>

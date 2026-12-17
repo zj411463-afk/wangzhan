@@ -24,7 +24,10 @@ const commonUi = {
     tapHint: "点击按钮或按键盘空格键跟着节奏敲击", metroStart: "播放节拍参考音", metroStop: "停止节拍音",
     ready: "已就绪，点击任意测试项开始。", stopped: "已停止播放。", stoppedHidden: "页面切到后台，已自动停止声音输出。",
     playingLeft: "正在播放左声道测试音...", playingRight: "正在播放右声道测试音...",
-    playingTone: "正在播放纯音", playingSync: "音画同步参考脉冲运行中，观察色块闪烁与滴声是否对齐。", center: "居中"
+    playingTone: "正在播放纯音", playingSync: "音画同步参考脉冲运行中，观察色块闪烁与滴声是否对齐。", center: "居中",
+    batchTitle: "批量分析队列", addMore: "+ 添加更多音频", exportCsv: "导出 CSV", copyResult: "复制结果", copied: "已复制到剪贴板。",
+    autoCheck: "▶ 一键自动体检", autoDone: "自动体检已完成。", camelotWheelTitle: "Camelot 混音兼容罗盘", compatLabel: "兼容混音调性：",
+    syncOffsetLabel: "音画偏移校准", msPerBeatLabel: "节拍间隔"
   },
   en: {
     privacy: "Runs in your browser", noSignup: "No sign-up", language: "Language", theme: "Toggle light or dark theme",
@@ -37,7 +40,10 @@ const commonUi = {
     tapHint: "Click the pad or press Spacebar in time with the music.", metroStart: "Play beat click", metroStop: "Stop beat click",
     ready: "Ready. Choose a test below to start at low volume.", stopped: "Audio stopped.", stoppedHidden: "Audio stopped automatically because the tab was hidden.",
     playingLeft: "Playing test tone on the LEFT channel.", playingRight: "Playing test tone on the RIGHT channel.",
-    playingTone: "Playing sine tone", playingSync: "Audio-visual pulse running. Watch the bar and listen for alignment.", center: "Center"
+    playingTone: "Playing sine tone", playingSync: "Audio-visual pulse running. Watch the bar and listen for alignment.", center: "Center",
+    batchTitle: "Batch queue", addMore: "+ Add tracks", exportCsv: "Export CSV", copyResult: "Copy result", copied: "Result copied to clipboard.",
+    autoCheck: "▶ Quick Auto Check", autoDone: "Quick check finished.", camelotWheelTitle: "Camelot Harmonic Wheel", compatLabel: "Compatible keys:",
+    syncOffsetLabel: "Sync offset", msPerBeatLabel: "Beat interval"
   },
   ja: {
     privacy: "ブラウザ内でローカル処理", noSignup: "登録不要・無料", language: "言語", theme: "ライト/ダーク切替",
@@ -50,7 +56,10 @@ const commonUi = {
     tapHint: "ボタンまたはスペースキーをビートに合わせて押してください。", metroStart: "クリック音を再生", metroStop: "クリック音を停止",
     ready: "準備完了。低音量からテストを開始できます。", stopped: "再生を停止しました。", stoppedHidden: "タブが非表示になったため自動停止しました。",
     playingLeft: "左チャンネルのテスト音を再生中...", playingRight: "右チャンネルのテスト音を再生中...",
-    playingTone: "サイン波を再生中", playingSync: "音と光の同期チェックを実行中です。", center: "中央"
+    playingTone: "サイン波を再生中", playingSync: "音と光の同期チェックを実行中です。", center: "中央",
+    batchTitle: "一括解析キュー", addMore: "+ 曲を追加", exportCsv: "CSV 出力", copyResult: "結果をコピー", copied: "コピーしました。",
+    autoCheck: "▶ 自動クイック診断", autoDone: "自動診断が完了しました。", camelotWheelTitle: "Camelot 調和ホイール", compatLabel: "相性の良いキー：",
+    syncOffsetLabel: "同期オフセット", msPerBeatLabel: "ビート間隔"
   },
   ko: {
     privacy: "브라우저 로컬 처리", noSignup: "가입 없이 무료", language: "언어", theme: "라이트/다크 전환",
@@ -63,7 +72,10 @@ const commonUi = {
     tapHint: "버튼을 클릭하거나 스페이스바를 리듬에 맞춰 누르세요.", metroStart: "박자 클릭 재생", metroStop: "박자 클릭 정지",
     ready: "준비됨. 낮은 볼륨에서 테스트를 시작하세요.", stopped: "재생이 중지되었습니다.", stoppedHidden: "탭이 백그라운드로 이동해 자동으로 중지되었습니다.",
     playingLeft: "왼쪽(L) 채널 테스트음 재생 중...", playingRight: "오른쪽(R) 채널 테스트음 재생 중...",
-    playingTone: "사인파 재생 중", playingSync: "오디오-비주얼 동기화 펄스 실행 중입니다.", center: "중앙"
+    playingTone: "사인파 재생 중", playingSync: "오디오-비주얼 동기화 펄스 실행 중입니다.", center: "중앙",
+    batchTitle: "일괄 분석 대기열", addMore: "+ 트랙 추가", exportCsv: "CSV 내보내기", copyResult: "결과 복사", copied: "클립보드에 복사되었습니다.",
+    autoCheck: "▶ 빠른 자동 점검", autoDone: "자동 점검이 완료되었습니다.", camelotWheelTitle: "Camelot 믹싱 휠", compatLabel: "호환 키:",
+    syncOffsetLabel: "싱크 오프셋", msPerBeatLabel: "박자 간격"
   },
   fr: {
     privacy: "Traitement local", noSignup: "Gratuit sans compte", language: "Langue", theme: "Changer le thème",
@@ -76,7 +88,10 @@ const commonUi = {
     tapHint: "Cliquez sur le bouton ou appuyez sur Espace en rythme.", metroStart: "Écouter le métronome", metroStop: "Arrêter le métronome",
     ready: "Prêt. Démarrez un test à faible volume.", stopped: "Son arrêté.", stoppedHidden: "Son arrêté automatiquement (onglet masqué).",
     playingLeft: "Lecture sur le canal GAUCHE.", playingRight: "Lecture sur le canal DROIT.",
-    playingTone: "Lecture de la fréquence", playingSync: "Impulsion audio-visuelle active.", center: "Centre"
+    playingTone: "Lecture de la fréquence", playingSync: "Impulsion audio-visuelle active.", center: "Centre",
+    batchTitle: "File d'analyse", addMore: "+ Ajouter", exportCsv: "Exporter CSV", copyResult: "Copier", copied: "Résultat copié.",
+    autoCheck: "▶ Test auto rapide", autoDone: "Test automatique terminé.", camelotWheelTitle: "Roue Camelot", compatLabel: "Tonalités compatibles :",
+    syncOffsetLabel: "Décalage synchro", msPerBeatLabel: "Intervalle"
   },
   de: {
     privacy: "Lokal im Browser", noSignup: "Kostenlos ohne Konto", language: "Sprache", theme: "Design wechseln",
@@ -89,7 +104,10 @@ const commonUi = {
     tapHint: "Schaltfläche klicken oder Leertaste im Takt drücken.", metroStart: "Klick abspielen", metroStop: "Klick stoppen",
     ready: "Bereit. Test mit niedriger Lautstärke starten.", stopped: "Ton gestoppt.", stoppedHidden: "Ton automatisch gestoppt (Tab im Hintergrund).",
     playingLeft: "Testton auf dem LINKEN Kanal.", playingRight: "Testton auf dem RECHTEN Kanal.",
-    playingTone: "Sinuston aktiv", playingSync: "Audio-Video-Referenzimpuls aktiv.", center: "Mitte"
+    playingTone: "Sinuston aktiv", playingSync: "Audio-Video-Referenzimpuls aktiv.", center: "Mitte",
+    batchTitle: "Stapel-Warteschlange", addMore: "+ Dateien hinzufügen", exportCsv: "CSV exportieren", copyResult: "Kopieren", copied: "Ergebnis kopiert.",
+    autoCheck: "▶ Schnell-Autotest", autoDone: "Schnelltest abgeschlossen.", camelotWheelTitle: "Camelot-Rad", compatLabel: "Kompatible Tonarten:",
+    syncOffsetLabel: "Sync-Versatz", msPerBeatLabel: "Beat-Intervall"
   },
   es: {
     privacy: "Procesamiento local", noSignup: "Gratis sin registro", language: "Idioma", theme: "Cambiar tema",
@@ -102,7 +120,10 @@ const commonUi = {
     tapHint: "Haz clic en el botón o pulsa Espacio al ritmo de la música.", metroStart: "Reproducir pulso", metroStop: "Detener pulso",
     ready: "Listo. Empieza cualquier prueba a volumen bajo.", stopped: "Audio detenido.", stoppedHidden: "Audio detenido automáticamente al ocultar la pestaña.",
     playingLeft: "Reproduciendo canal IZQUIERDO.", playingRight: "Reproduciendo canal DERECHO.",
-    playingTone: "Reproduciendo tono puro", playingSync: "Pulso audiovisual de referencia activo.", center: "Centro"
+    playingTone: "Reproduciendo tono puro", playingSync: "Pulso audiovisual de referencia activo.", center: "Centro",
+    batchTitle: "Cola de análisis", addMore: "+ Añadir pistas", exportCsv: "Exportar CSV", copyResult: "Copiar", copied: "Resultado copiado.",
+    autoCheck: "▶ Prueba rápida auto", autoDone: "Prueba automática finalizada.", camelotWheelTitle: "Rueda Camelot", compatLabel: "Tonalidades compatibles:",
+    syncOffsetLabel: "Desfase de sincronía", msPerBeatLabel: "Intervalo"
   }
 };
 

@@ -337,3 +337,74 @@ export function calculateTapTempo(timestamps, resetGapMs = 2500) {
     doubleTime: Math.round((rawBpm * 2) * 10) / 10
   };
 }
+
+/**
+ * Return the 4 harmonic-mixing compatible Camelot codes (same, -1, +1, relative A/B).
+ */
+export function getCamelotCompatible(camelotCode) {
+  const m = /^(\d{1,2})([AB])$/.exec(String(camelotCode || ""));
+  if (!m) return [];
+  const num = Number(m[1]);
+  const letter = m[2];
+  if (num < 1 || num > 12) return [];
+  const prev = num === 1 ? 12 : num - 1;
+  const next = num === 12 ? 1 : num + 1;
+  const other = letter === "A" ? "B" : "A";
+  return [`${num}${letter}`, `${prev}${letter}`, `${next}${letter}`, `${num}${other}`];
+}
+
+/**
+ * Render an interactive-ready 12-sector circular SVG Camelot mixing wheel.
+ */
+export function renderCamelotWheelSvg(camelotCode, keyLabel = "") {
+  const compat = new Set(getCamelotCompatible(camelotCode));
+  const cx = 110, cy = 110, rOuter = 98, rMid = 68, rInner = 40;
+
+  function sectorPath(r1, r2, startDeg, endDeg) {
+    const rad = (d) => ((d - 90) * Math.PI) / 180;
+    const x1 = cx + r2 * Math.cos(rad(startDeg)), y1 = cy + r2 * Math.sin(rad(startDeg));
+    const x2 = cx + r2 * Math.cos(rad(endDeg)),   y2 = cy + r2 * Math.sin(rad(endDeg));
+    const x3 = cx + r1 * Math.cos(rad(endDeg)),   y3 = cy + r1 * Math.sin(rad(endDeg));
+    const x4 = cx + r1 * Math.cos(rad(startDeg)), y4 = cy + r1 * Math.sin(rad(startDeg));
+    return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r2} ${r2} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} L ${x3.toFixed(1)} ${y3.toFixed(1)} A ${r1} ${r1} 0 0 0 ${x4.toFixed(1)} ${y4.toFixed(1)} Z`;
+  }
+
+  let parts = "";
+  for (let i = 1; i <= 12; i++) {
+    const start = (i - 1) * 30 - 15;
+    const end = i * 30 - 15;
+    const radMid = (((start + end) / 2) - 90) * Math.PI / 180;
+    for (const [ring, r1, r2, rTxt] of [["B", rMid, rOuter, 83], ["A", rInner, rMid, 54]]) {
+      const code = `${i}${ring}`;
+      const isMain = code === camelotCode;
+      const isCompat = compat.has(code);
+      const fill = isMain ? "var(--accent-strong)" : isCompat ? "var(--teal-strong)" : "transparent";
+      const txtFill = (isMain || isCompat) ? "#ffffff" : "var(--muted)";
+      const tx = cx + rTxt * Math.cos(radMid);
+      const ty = cy + rTxt * Math.sin(radMid) + 3.5;
+      parts += `<path d="${sectorPath(r1, r2, start + 1, end - 1)}" fill="${fill}" stroke="var(--line-strong)" stroke-width="1.2"></path>`;
+      parts += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="${isMain ? "800" : "600"}" fill="${txtFill}" class="mono">${code}</text>`;
+    }
+  }
+  const safeKey = String(keyLabel).replace(/[&<>"]/g, "");
+  return `<svg viewBox="0 0 220 220" class="camelot-svg" role="img" aria-label="Camelot Wheel ${camelotCode || ""}">${parts}<circle cx="${cx}" cy="${cy}" r="36" fill="none" stroke="var(--line-strong)" stroke-width="1"></circle><text x="${cx}" y="${cy - 3}" text-anchor="middle" font-size="18" font-weight="900" fill="var(--accent)" class="mono">${camelotCode || "—"}</text><text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)">${safeKey}</text></svg>`;
+}
+
+/**
+ * Build RFC-4180 CSV string for batch analysis export.
+ */
+export function buildAnalysisCsv(rows) {
+  const escCsv = (val) => {
+    const s = String(val ?? "");
+    return /[",\r\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+  };
+  const header = ["File", "Key", "Camelot", "CompatibleKeys", "RelativeKey", "BPM", "HalfTime", "DoubleTime", "Confidence%"];
+  const lines = [header.join(",")];
+  for (const r of rows) {
+    lines.push([
+      r.name, r.key || "", r.camelot || "", (r.compatible || []).join(" / "),
+      r.relativeKey || "", r.bpm ?? "", r.halfTime ?? "", r.doubleTime ?? "", r.confidencePercent ?? ""
+    ].map(escCsv).join(","));
+  }
+  return lines.join("\n");
+}

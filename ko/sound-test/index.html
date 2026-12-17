@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ko" data-page-language="ko">
+<html lang="ko" data-page-language="ko" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>온라인 사운드 테스트｜좌우 스테레오·주파수·오디오 싱크 확인 | Sonic Cutter</title>
   <meta name="description" content="이어폰과 스피커의 좌우 채널, 스테레오 밸런스, 주파수 응답, 오디오 싱크를 브라우저에서 안전하게 확인하세요. 기본 25% 저볼륨 시작.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#7643e8">
+  <meta name="theme-color" content="#0b0a16">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
@@ -55,59 +55,85 @@
   <main id="content">
     <section class="tool-intro">
       <div>
+        <span class="eyebrow-pill"><span class="glow-dot" aria-hidden="true"></span>브라우저 로컬 처리</span>
         <h1>온라인 사운드 테스트</h1>
         <p class="lead">헤드폰이나 스피커의 좌우 방향, 저음/고음 출력, 블루투스 싱크 밀림을 브라우저에서 바로 점검할 수 있습니다. 기본 25% 낮은 볼륨으로 시작하며 탭을 벗어나면 자동 정지됩니다.</p>
         <ul class="trust">
-          <li>브라우저 로컬 처리</li>
           <li>가입 없이 무료</li>
           <li>저볼륨 시작 · 탭 전환 시 자동 정지</li>
         </ul>
       </div>
-      <img src="/assets/sonic-lavender.jpg" width="600" height="360" alt="" class="tool-art" fetchpriority="low">
+      <div class="hero-eq-box" aria-hidden="true">
+    <canvas id="heroWaveCanvas" class="hero-wave-canvas" width="480" height="120"></canvas>
+    <div id="heroEqStrip" class="eq-strip"><span class="eq-bar" style="height:40%;animation-delay:0.00s"></span><span class="eq-bar" style="height:72%;animation-delay:0.06s"></span><span class="eq-bar" style="height:95%;animation-delay:0.11s"></span><span class="eq-bar" style="height:58%;animation-delay:0.17s"></span><span class="eq-bar" style="height:86%;animation-delay:0.22s"></span><span class="eq-bar" style="height:100%;animation-delay:0.28s"></span><span class="eq-bar" style="height:68%;animation-delay:0.33s"></span><span class="eq-bar" style="height:48%;animation-delay:0.39s"></span><span class="eq-bar" style="height:88%;animation-delay:0.44s"></span><span class="eq-bar" style="height:92%;animation-delay:0.49s"></span><span class="eq-bar" style="height:62%;animation-delay:0.55s"></span><span class="eq-bar" style="height:78%;animation-delay:0.01s"></span><span class="eq-bar" style="height:96%;animation-delay:0.06s"></span><span class="eq-bar" style="height:70%;animation-delay:0.11s"></span><span class="eq-bar" style="height:52%;animation-delay:0.17s"></span><span class="eq-bar" style="height:85%;animation-delay:0.22s"></span><span class="eq-bar" style="height:74%;animation-delay:0.28s"></span><span class="eq-bar" style="height:56%;animation-delay:0.34s"></span></div>
+  </div>
     </section>
     <section class="workbench" id="soundWorkbench" aria-label="온라인 사운드 테스트">
   <div class="volume-bar">
     <div class="volume-control">
       <label for="masterVolume"><strong>안전 마스터 볼륨</strong></label>
       <input id="masterVolume" type="range" min="5" max="100" step="1" value="25">
-      <output id="masterVolumeOut" for="masterVolume">25%</output>
+      <output id="masterVolumeOut" class="mono tabular" for="masterVolume">25%</output>
     </div>
-    <button id="stopAllSound" class="btn danger" type="button">모든 소리 정지</button>
+    <div class="btn-row">
+      <button id="autoCheckSound" class="btn primary" type="button" aria-pressed="false">▶ 빠른 자동 점검</button>
+      <button id="stopAllSound" class="btn danger" type="button">모든 소리 정지</button>
+    </div>
   </div>
   <p id="soundStatus" class="status-bar" role="status" aria-live="polite">준비됨. 낮은 볼륨에서 테스트를 시작하세요.</p>
   <div class="sound-grid">
     <div class="sound-panel">
       <h2>1. 좌/우 스테레오 채널 테스트</h2>
       <p>왼쪽(L)과 오른쪽(R)에 각각 부드러운 톤을 재생해 단선이나 좌우 반전을 확인합니다.</p>
+      <div class="channel-stage">
+        <button id="testLeft" class="channel-card left" type="button" aria-pressed="false">
+          <span class="ripple-ring r1" aria-hidden="true"></span>
+          <span class="ripple-ring r2" aria-hidden="true"></span>
+          <div class="channel-letter mono">L</div>
+          <div class="channel-name">왼쪽 테스트 (L)</div>
+          <div class="channel-state mono">392 Hz</div>
+        </button>
+        <button id="testRight" class="channel-card right" type="button" aria-pressed="false">
+          <span class="ripple-ring r1" aria-hidden="true"></span>
+          <span class="ripple-ring r2" aria-hidden="true"></span>
+          <div class="channel-letter mono">R</div>
+          <div class="channel-name">오른쪽 테스트 (R)</div>
+          <div class="channel-state mono">523 Hz</div>
+        </button>
+      </div>
       <div class="btn-row">
-        <button id="testLeft" class="btn primary" type="button" aria-pressed="false">왼쪽 테스트 (L)</button>
-        <button id="testRight" class="btn primary" type="button" aria-pressed="false">오른쪽 테스트 (R)</button>
         <button id="testStereo" class="btn" type="button" aria-pressed="false">좌/우 번갈아 재생</button>
       </div>
       <div class="control-group">
-        <label for="balanceSlider"><span>스테레오 밸런스</span><output id="balanceOut">중앙</output></label>
+        <label for="balanceSlider"><span>스테레오 밸런스</span><output id="balanceOut" class="mono tabular">중앙</output></label>
         <input id="balanceSlider" type="range" min="-1" max="1" step="0.05" value="0">
       </div>
     </div>
     <div class="sound-panel">
-      <h2>2. 주파수 응답 테스트</h2>
+      <h2><span>2. 주파수 응답 테스트</span><output id="freqOut" class="mono tabular">440 Hz</output></h2>
       <p>저음, 중음, 고음 대역의 잡음이나 울림을 점검합니다. 고주파는 청력 보호를 위해 완만하게 감쇠됩니다.</p>
+      <canvas id="oscCanvas" class="osc-canvas" width="520" height="160" aria-hidden="true"></canvas>
       <div class="control-group">
-        <label for="freqSlider"><span>주파수</span><output id="freqOut">440 Hz</output></label>
+        <label for="freqSlider"><span>주파수</span></label>
         <input id="freqSlider" type="range" min="40" max="14000" step="10" value="440">
       </div>
       <div class="btn-row">
         <button id="testTone" class="btn primary" type="button" aria-pressed="false">톤 재생 / 정지</button>
-        <button class="btn" type="button" data-freq="60">60 Hz</button>
-        <button class="btn" type="button" data-freq="250">250 Hz</button>
-        <button class="btn" type="button" data-freq="1000">1 kHz</button>
-        <button class="btn" type="button" data-freq="8000">8 kHz</button>
+        <button class="btn mono" type="button" data-freq="60">60 Hz</button>
+        <button class="btn mono" type="button" data-freq="250">250 Hz</button>
+        <button class="btn mono" type="button" data-freq="1000">1 kHz</button>
+        <button class="btn mono" type="button" data-freq="4000">4 kHz</button>
+        <button class="btn mono" type="button" data-freq="8000">8 kHz</button>
       </div>
     </div>
     <div class="sound-panel">
-      <h2>3. 오디오-비주얼 싱크 참고</h2>
+      <h2><span>3. 오디오-비주얼 싱크 참고</span><output id="syncOffsetOut" class="mono tabular">0 ms</output></h2>
       <p>매초 화면 깜빡임과 짧은 클릭음을 함께 내보내 뚜렷한 블루투스 지연을 확인합니다.</p>
-      <div id="syncIndicator" class="sync-indicator" aria-live="off">깜빡임과 소리가 맞는지 확인</div>
+      <canvas id="syncCanvas" class="sync-canvas" width="520" height="110" aria-hidden="true"></canvas>
+      <div class="control-group">
+        <label for="syncOffsetSlider"><span>싱크 오프셋</span><span class="mono">-300ms .. +300ms</span></label>
+        <input id="syncOffsetSlider" type="range" min="-300" max="300" step="10" value="0">
+      </div>
       <div class="btn-row">
         <button id="testSync" class="btn teal" type="button" aria-pressed="false">싱크 펄스 시작 / 정지</button>
       </div>
@@ -155,7 +181,7 @@
       <a href="/de/sound-test/" lang="de" hreflang="de">Deutsch</a>
       <a href="/es/sound-test/" lang="es" hreflang="es">Español</a></nav>
   </footer>
-  <script id="toolCopy" type="application/json">{"privacy":"브라우저 로컬 처리","noSignup":"가입 없이 무료","language":"언어","theme":"라이트/다크 전환","how":"사용 방법","related":"관련 오디오 도구","nextStep":"다음 작업:","choose":"로컬 오디오 파일 선택","drop":"MP3 / WAV / M4A / OGG / FLAC 파일을 끌어다 놓거나 클릭하세요 (최대 60 MB)","analyzing":"브라우저에서 로컬 디코딩 및 분석 중...","decodeError":"파일을 디코딩할 수 없습니다. 암호화되지 않은 MP3 또는 WAV를 시도하세요.","tooLarge":"파일 크기가 60 MB를 초과합니다.","conf_high":"신뢰도 높음","conf_medium":"신뢰도 보통","conf_low":"신뢰도 낮음 — 대안 확인 권장","camelotLabel":"Camelot","tapsLabel":"회 탭","tapKeepGoing":"박자에 맞춰 계속 탭하세요...","tapHint":"버튼을 클릭하거나 스페이스바를 리듬에 맞춰 누르세요.","metroStart":"박자 클릭 재생","metroStop":"박자 클릭 정지","ready":"준비됨. 낮은 볼륨에서 테스트를 시작하세요.","stopped":"재생이 중지되었습니다.","stoppedHidden":"탭이 백그라운드로 이동해 자동으로 중지되었습니다.","playingLeft":"왼쪽(L) 채널 테스트음 재생 중...","playingRight":"오른쪽(R) 채널 테스트음 재생 중...","playingTone":"사인파 재생 중","playingSync":"오디오-비주얼 동기화 펄스 실행 중입니다.","center":"중앙"}</script>
+  <script id="toolCopy" type="application/json">{"privacy":"브라우저 로컬 처리","noSignup":"가입 없이 무료","language":"언어","theme":"라이트/다크 전환","how":"사용 방법","related":"관련 오디오 도구","nextStep":"다음 작업:","choose":"로컬 오디오 파일 선택","drop":"MP3 / WAV / M4A / OGG / FLAC 파일을 끌어다 놓거나 클릭하세요 (최대 60 MB)","analyzing":"브라우저에서 로컬 디코딩 및 분석 중...","decodeError":"파일을 디코딩할 수 없습니다. 암호화되지 않은 MP3 또는 WAV를 시도하세요.","tooLarge":"파일 크기가 60 MB를 초과합니다.","conf_high":"신뢰도 높음","conf_medium":"신뢰도 보통","conf_low":"신뢰도 낮음 — 대안 확인 권장","camelotLabel":"Camelot","tapsLabel":"회 탭","tapKeepGoing":"박자에 맞춰 계속 탭하세요...","tapHint":"버튼을 클릭하거나 스페이스바를 리듬에 맞춰 누르세요.","metroStart":"박자 클릭 재생","metroStop":"박자 클릭 정지","ready":"준비됨. 낮은 볼륨에서 테스트를 시작하세요.","stopped":"재생이 중지되었습니다.","stoppedHidden":"탭이 백그라운드로 이동해 자동으로 중지되었습니다.","playingLeft":"왼쪽(L) 채널 테스트음 재생 중...","playingRight":"오른쪽(R) 채널 테스트음 재생 중...","playingTone":"사인파 재생 중","playingSync":"오디오-비주얼 동기화 펄스 실행 중입니다.","center":"중앙","batchTitle":"일괄 분석 대기열","addMore":"+ 트랙 추가","exportCsv":"CSV 내보내기","copyResult":"결과 복사","copied":"클립보드에 복사되었습니다.","autoCheck":"▶ 빠른 자동 점검","autoDone":"자동 점검이 완료되었습니다.","camelotWheelTitle":"Camelot 믹싱 휠","compatLabel":"호환 키:","syncOffsetLabel":"싱크 오프셋","msPerBeatLabel":"박자 간격"}</script>
   <script type="module" src="/assets/sound-test.mjs"></script>
 </body>
 </html>

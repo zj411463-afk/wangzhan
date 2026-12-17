@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="fr" data-page-language="fr">
+<html lang="fr" data-page-language="fr" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Test de son en ligne — Gauche/Droite, fréquences et synchro audio | Sonic Cutter</title>
   <meta name="description" content="Testez vos écouteurs et haut-parleurs dans le navigateur : canaux gauche/droite, balance stéréo, fréquences et repère de synchro audio à faible volume.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#7643e8">
+  <meta name="theme-color" content="#0b0a16">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
@@ -55,59 +55,85 @@
   <main id="content">
     <section class="tool-intro">
       <div>
+        <span class="eyebrow-pill"><span class="glow-dot" aria-hidden="true"></span>Traitement local</span>
         <h1>Test de son en ligne</h1>
         <p class="lead">Vérifiez rapidement les canaux gauche et droite, la réponse en fréquences et le décalage Bluetooth dans votre navigateur. Démarre à 25 % de volume et s&#39;arrête dès que l&#39;onglet est masqué.</p>
         <ul class="trust">
-          <li>Traitement local</li>
           <li>Gratuit sans compte</li>
           <li>Volume bas par défaut · Arrêt auto</li>
         </ul>
       </div>
-      <img src="/assets/sonic-lavender.jpg" width="600" height="360" alt="" class="tool-art" fetchpriority="low">
+      <div class="hero-eq-box" aria-hidden="true">
+    <canvas id="heroWaveCanvas" class="hero-wave-canvas" width="480" height="120"></canvas>
+    <div id="heroEqStrip" class="eq-strip"><span class="eq-bar" style="height:40%;animation-delay:0.00s"></span><span class="eq-bar" style="height:72%;animation-delay:0.06s"></span><span class="eq-bar" style="height:95%;animation-delay:0.11s"></span><span class="eq-bar" style="height:58%;animation-delay:0.17s"></span><span class="eq-bar" style="height:86%;animation-delay:0.22s"></span><span class="eq-bar" style="height:100%;animation-delay:0.28s"></span><span class="eq-bar" style="height:68%;animation-delay:0.33s"></span><span class="eq-bar" style="height:48%;animation-delay:0.39s"></span><span class="eq-bar" style="height:88%;animation-delay:0.44s"></span><span class="eq-bar" style="height:92%;animation-delay:0.49s"></span><span class="eq-bar" style="height:62%;animation-delay:0.55s"></span><span class="eq-bar" style="height:78%;animation-delay:0.01s"></span><span class="eq-bar" style="height:96%;animation-delay:0.06s"></span><span class="eq-bar" style="height:70%;animation-delay:0.11s"></span><span class="eq-bar" style="height:52%;animation-delay:0.17s"></span><span class="eq-bar" style="height:85%;animation-delay:0.22s"></span><span class="eq-bar" style="height:74%;animation-delay:0.28s"></span><span class="eq-bar" style="height:56%;animation-delay:0.34s"></span></div>
+  </div>
     </section>
     <section class="workbench" id="soundWorkbench" aria-label="Test de son en ligne">
   <div class="volume-bar">
     <div class="volume-control">
       <label for="masterVolume"><strong>Volume principal sécurisé</strong></label>
       <input id="masterVolume" type="range" min="5" max="100" step="1" value="25">
-      <output id="masterVolumeOut" for="masterVolume">25%</output>
+      <output id="masterVolumeOut" class="mono tabular" for="masterVolume">25%</output>
     </div>
-    <button id="stopAllSound" class="btn danger" type="button">Tout arrêter</button>
+    <div class="btn-row">
+      <button id="autoCheckSound" class="btn primary" type="button" aria-pressed="false">▶ Test auto rapide</button>
+      <button id="stopAllSound" class="btn danger" type="button">Tout arrêter</button>
+    </div>
   </div>
   <p id="soundStatus" class="status-bar" role="status" aria-live="polite">Prêt. Démarrez un test à faible volume.</p>
   <div class="sound-grid">
     <div class="sound-panel">
       <h2>1. Test stéréo Gauche / Droite</h2>
       <p>Envoyez un signal doux à gauche puis à droite pour vérifier l&#39;orientation et la balance.</p>
+      <div class="channel-stage">
+        <button id="testLeft" class="channel-card left" type="button" aria-pressed="false">
+          <span class="ripple-ring r1" aria-hidden="true"></span>
+          <span class="ripple-ring r2" aria-hidden="true"></span>
+          <div class="channel-letter mono">L</div>
+          <div class="channel-name">Tester Gauche (L)</div>
+          <div class="channel-state mono">392 Hz</div>
+        </button>
+        <button id="testRight" class="channel-card right" type="button" aria-pressed="false">
+          <span class="ripple-ring r1" aria-hidden="true"></span>
+          <span class="ripple-ring r2" aria-hidden="true"></span>
+          <div class="channel-letter mono">R</div>
+          <div class="channel-name">Tester Droite (R)</div>
+          <div class="channel-state mono">523 Hz</div>
+        </button>
+      </div>
       <div class="btn-row">
-        <button id="testLeft" class="btn primary" type="button" aria-pressed="false">Tester Gauche (L)</button>
-        <button id="testRight" class="btn primary" type="button" aria-pressed="false">Tester Droite (R)</button>
         <button id="testStereo" class="btn" type="button" aria-pressed="false">Alterner G / D</button>
       </div>
       <div class="control-group">
-        <label for="balanceSlider"><span>Balance stéréo</span><output id="balanceOut">Centre</output></label>
+        <label for="balanceSlider"><span>Balance stéréo</span><output id="balanceOut" class="mono tabular">Centre</output></label>
         <input id="balanceSlider" type="range" min="-1" max="1" step="0.05" value="0">
       </div>
     </div>
     <div class="sound-panel">
-      <h2>2. Réponse en fréquences</h2>
+      <h2><span>2. Réponse en fréquences</span><output id="freqOut" class="mono tabular">440 Hz</output></h2>
       <p>Explorez graves, médiums et aigus pour repérer les grésillements. Les hautes fréquences sont atténuées.</p>
+      <canvas id="oscCanvas" class="osc-canvas" width="520" height="160" aria-hidden="true"></canvas>
       <div class="control-group">
-        <label for="freqSlider"><span>Fréquence</span><output id="freqOut">440 Hz</output></label>
+        <label for="freqSlider"><span>Fréquence</span></label>
         <input id="freqSlider" type="range" min="40" max="14000" step="10" value="440">
       </div>
       <div class="btn-row">
         <button id="testTone" class="btn primary" type="button" aria-pressed="false">Lire / Arrêter le ton</button>
-        <button class="btn" type="button" data-freq="60">60 Hz</button>
-        <button class="btn" type="button" data-freq="250">250 Hz</button>
-        <button class="btn" type="button" data-freq="1000">1 kHz</button>
-        <button class="btn" type="button" data-freq="8000">8 kHz</button>
+        <button class="btn mono" type="button" data-freq="60">60 Hz</button>
+        <button class="btn mono" type="button" data-freq="250">250 Hz</button>
+        <button class="btn mono" type="button" data-freq="1000">1 kHz</button>
+        <button class="btn mono" type="button" data-freq="4000">4 kHz</button>
+        <button class="btn mono" type="button" data-freq="8000">8 kHz</button>
       </div>
     </div>
     <div class="sound-panel">
-      <h2>3. Repère de synchro audio-vidéo</h2>
+      <h2><span>3. Repère de synchro audio-vidéo</span><output id="syncOffsetOut" class="mono tabular">0 ms</output></h2>
       <p>Émet un clic chaque seconde avec un flash visuel pour repérer un décalage Bluetooth manifeste.</p>
-      <div id="syncIndicator" class="sync-indicator" aria-live="off">Observez le flash et écoutez le clic</div>
+      <canvas id="syncCanvas" class="sync-canvas" width="520" height="110" aria-hidden="true"></canvas>
+      <div class="control-group">
+        <label for="syncOffsetSlider"><span>Décalage synchro</span><span class="mono">-300ms .. +300ms</span></label>
+        <input id="syncOffsetSlider" type="range" min="-300" max="300" step="10" value="0">
+      </div>
       <div class="btn-row">
         <button id="testSync" class="btn teal" type="button" aria-pressed="false">Démarrer / Arrêter le repère</button>
       </div>
@@ -155,7 +181,7 @@
       <a href="/de/sound-test/" lang="de" hreflang="de">Deutsch</a>
       <a href="/es/sound-test/" lang="es" hreflang="es">Español</a></nav>
   </footer>
-  <script id="toolCopy" type="application/json">{"privacy":"Traitement local","noSignup":"Gratuit sans compte","language":"Langue","theme":"Changer le thème","how":"Comment utiliser","related":"Autres outils audio","nextStep":"Étape suivante :","choose":"Choisir un fichier audio","drop":"Déposez un fichier MP3, WAV, M4A, OGG ou FLAC ici (60 Mo max)","analyzing":"Décodage et analyse en local...","decodeError":"Impossible de décoder ce fichier. Essayez un MP3 ou WAV non protégé.","tooLarge":"Le fichier dépasse 60 Mo.","conf_high":"Confiance élevée","conf_medium":"Confiance moyenne","conf_low":"Confiance faible — vérifiez les alternatives","camelotLabel":"Camelot","tapsLabel":"taps","tapKeepGoing":"Continuez à taper en rythme...","tapHint":"Cliquez sur le bouton ou appuyez sur Espace en rythme.","metroStart":"Écouter le métronome","metroStop":"Arrêter le métronome","ready":"Prêt. Démarrez un test à faible volume.","stopped":"Son arrêté.","stoppedHidden":"Son arrêté automatiquement (onglet masqué).","playingLeft":"Lecture sur le canal GAUCHE.","playingRight":"Lecture sur le canal DROIT.","playingTone":"Lecture de la fréquence","playingSync":"Impulsion audio-visuelle active.","center":"Centre"}</script>
+  <script id="toolCopy" type="application/json">{"privacy":"Traitement local","noSignup":"Gratuit sans compte","language":"Langue","theme":"Changer le thème","how":"Comment utiliser","related":"Autres outils audio","nextStep":"Étape suivante :","choose":"Choisir un fichier audio","drop":"Déposez un fichier MP3, WAV, M4A, OGG ou FLAC ici (60 Mo max)","analyzing":"Décodage et analyse en local...","decodeError":"Impossible de décoder ce fichier. Essayez un MP3 ou WAV non protégé.","tooLarge":"Le fichier dépasse 60 Mo.","conf_high":"Confiance élevée","conf_medium":"Confiance moyenne","conf_low":"Confiance faible — vérifiez les alternatives","camelotLabel":"Camelot","tapsLabel":"taps","tapKeepGoing":"Continuez à taper en rythme...","tapHint":"Cliquez sur le bouton ou appuyez sur Espace en rythme.","metroStart":"Écouter le métronome","metroStop":"Arrêter le métronome","ready":"Prêt. Démarrez un test à faible volume.","stopped":"Son arrêté.","stoppedHidden":"Son arrêté automatiquement (onglet masqué).","playingLeft":"Lecture sur le canal GAUCHE.","playingRight":"Lecture sur le canal DROIT.","playingTone":"Lecture de la fréquence","playingSync":"Impulsion audio-visuelle active.","center":"Centre","batchTitle":"File d'analyse","addMore":"+ Ajouter","exportCsv":"Exporter CSV","copyResult":"Copier","copied":"Résultat copié.","autoCheck":"▶ Test auto rapide","autoDone":"Test automatique terminé.","camelotWheelTitle":"Roue Camelot","compatLabel":"Tonalités compatibles :","syncOffsetLabel":"Décalage synchro","msPerBeatLabel":"Intervalle"}</script>
   <script type="module" src="/assets/sound-test.mjs"></script>
 </body>
 </html>

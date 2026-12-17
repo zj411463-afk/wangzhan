@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ja" data-page-language="ja">
+<html lang="ja" data-page-language="ja" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>オンライン サウンドテスト｜左右ステレオ・周波数・音ズレ確認 | Sonic Cutter</title>
   <meta name="description" content="ヘッドホンやスピーカーの左右チャンネル、周波数応答、音ズレの目安をブラウザで安全に確認。初期音量25%・タブ非表示で自動停止。">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#7643e8">
+  <meta name="theme-color" content="#0b0a16">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
@@ -55,59 +55,85 @@
   <main id="content">
     <section class="tool-intro">
       <div>
+        <span class="eyebrow-pill"><span class="glow-dot" aria-hidden="true"></span>ブラウザ内でローカル処理</span>
         <h1>オンライン サウンドテスト</h1>
         <p class="lead">イヤホンやスピーカーの左右バランス、低音〜高音の鳴り方、Bluetooth の明らかな音ズレをブラウザだけで確認できます。安全な低音量（25%）から開始し、タブを離れると自動停止します。</p>
         <ul class="trust">
-          <li>ブラウザ内でローカル処理</li>
           <li>登録不要・無料</li>
           <li>低音量スタート・タブ切替で自動停止</li>
         </ul>
       </div>
-      <img src="/assets/sonic-lavender.jpg" width="600" height="360" alt="" class="tool-art" fetchpriority="low">
+      <div class="hero-eq-box" aria-hidden="true">
+    <canvas id="heroWaveCanvas" class="hero-wave-canvas" width="480" height="120"></canvas>
+    <div id="heroEqStrip" class="eq-strip"><span class="eq-bar" style="height:40%;animation-delay:0.00s"></span><span class="eq-bar" style="height:72%;animation-delay:0.06s"></span><span class="eq-bar" style="height:95%;animation-delay:0.11s"></span><span class="eq-bar" style="height:58%;animation-delay:0.17s"></span><span class="eq-bar" style="height:86%;animation-delay:0.22s"></span><span class="eq-bar" style="height:100%;animation-delay:0.28s"></span><span class="eq-bar" style="height:68%;animation-delay:0.33s"></span><span class="eq-bar" style="height:48%;animation-delay:0.39s"></span><span class="eq-bar" style="height:88%;animation-delay:0.44s"></span><span class="eq-bar" style="height:92%;animation-delay:0.49s"></span><span class="eq-bar" style="height:62%;animation-delay:0.55s"></span><span class="eq-bar" style="height:78%;animation-delay:0.01s"></span><span class="eq-bar" style="height:96%;animation-delay:0.06s"></span><span class="eq-bar" style="height:70%;animation-delay:0.11s"></span><span class="eq-bar" style="height:52%;animation-delay:0.17s"></span><span class="eq-bar" style="height:85%;animation-delay:0.22s"></span><span class="eq-bar" style="height:74%;animation-delay:0.28s"></span><span class="eq-bar" style="height:56%;animation-delay:0.34s"></span></div>
+  </div>
     </section>
     <section class="workbench" id="soundWorkbench" aria-label="オンライン サウンドテスト">
   <div class="volume-bar">
     <div class="volume-control">
       <label for="masterVolume"><strong>安全マスター音量</strong></label>
       <input id="masterVolume" type="range" min="5" max="100" step="1" value="25">
-      <output id="masterVolumeOut" for="masterVolume">25%</output>
+      <output id="masterVolumeOut" class="mono tabular" for="masterVolume">25%</output>
     </div>
-    <button id="stopAllSound" class="btn danger" type="button">すべての音を停止</button>
+    <div class="btn-row">
+      <button id="autoCheckSound" class="btn primary" type="button" aria-pressed="false">▶ 自動クイック診断</button>
+      <button id="stopAllSound" class="btn danger" type="button">すべての音を停止</button>
+    </div>
   </div>
   <p id="soundStatus" class="status-bar" role="status" aria-live="polite">準備完了。低音量からテストを開始できます。</p>
   <div class="sound-grid">
     <div class="sound-panel">
       <h2>1. 左右ステレオチャンネル確認</h2>
       <p>左（L）と右（R）を個別に鳴らし、装着向きや片耳の断線を確認します。</p>
+      <div class="channel-stage">
+        <button id="testLeft" class="channel-card left" type="button" aria-pressed="false">
+          <span class="ripple-ring r1" aria-hidden="true"></span>
+          <span class="ripple-ring r2" aria-hidden="true"></span>
+          <div class="channel-letter mono">L</div>
+          <div class="channel-name">左をテスト (L)</div>
+          <div class="channel-state mono">392 Hz</div>
+        </button>
+        <button id="testRight" class="channel-card right" type="button" aria-pressed="false">
+          <span class="ripple-ring r1" aria-hidden="true"></span>
+          <span class="ripple-ring r2" aria-hidden="true"></span>
+          <div class="channel-letter mono">R</div>
+          <div class="channel-name">右をテスト (R)</div>
+          <div class="channel-state mono">523 Hz</div>
+        </button>
+      </div>
       <div class="btn-row">
-        <button id="testLeft" class="btn primary" type="button" aria-pressed="false">左をテスト (L)</button>
-        <button id="testRight" class="btn primary" type="button" aria-pressed="false">右をテスト (R)</button>
         <button id="testStereo" class="btn" type="button" aria-pressed="false">左右を交互に再生</button>
       </div>
       <div class="control-group">
-        <label for="balanceSlider"><span>左右バランス</span><output id="balanceOut">中央</output></label>
+        <label for="balanceSlider"><span>左右バランス</span><output id="balanceOut" class="mono tabular">中央</output></label>
         <input id="balanceSlider" type="range" min="-1" max="1" step="0.05" value="0">
       </div>
     </div>
     <div class="sound-panel">
-      <h2>2. 周波数・音域テスト</h2>
+      <h2><span>2. 周波数・音域テスト</span><output id="freqOut" class="mono tabular">440 Hz</output></h2>
       <p>低音・中音・高音のサイン波で音割れやこもりを確認します。高音は自動で抑えています。</p>
+      <canvas id="oscCanvas" class="osc-canvas" width="520" height="160" aria-hidden="true"></canvas>
       <div class="control-group">
-        <label for="freqSlider"><span>周波数</span><output id="freqOut">440 Hz</output></label>
+        <label for="freqSlider"><span>周波数</span></label>
         <input id="freqSlider" type="range" min="40" max="14000" step="10" value="440">
       </div>
       <div class="btn-row">
         <button id="testTone" class="btn primary" type="button" aria-pressed="false">トーン再生 / 停止</button>
-        <button class="btn" type="button" data-freq="60">60 Hz</button>
-        <button class="btn" type="button" data-freq="250">250 Hz</button>
-        <button class="btn" type="button" data-freq="1000">1 kHz</button>
-        <button class="btn" type="button" data-freq="8000">8 kHz</button>
+        <button class="btn mono" type="button" data-freq="60">60 Hz</button>
+        <button class="btn mono" type="button" data-freq="250">250 Hz</button>
+        <button class="btn mono" type="button" data-freq="1000">1 kHz</button>
+        <button class="btn mono" type="button" data-freq="4000">4 kHz</button>
+        <button class="btn mono" type="button" data-freq="8000">8 kHz</button>
       </div>
     </div>
     <div class="sound-panel">
-      <h2>3. 音と映像の同期チェック</h2>
+      <h2><span>3. 音と映像の同期チェック</span><output id="syncOffsetOut" class="mono tabular">0 ms</output></h2>
       <p>1秒ごとに光と短いクリック音を出し、Bluetooth などの大きな遅延を目安確認します。</p>
-      <div id="syncIndicator" class="sync-indicator" aria-live="off">点滅と音のタイミングを確認</div>
+      <canvas id="syncCanvas" class="sync-canvas" width="520" height="110" aria-hidden="true"></canvas>
+      <div class="control-group">
+        <label for="syncOffsetSlider"><span>同期オフセット</span><span class="mono">-300ms .. +300ms</span></label>
+        <input id="syncOffsetSlider" type="range" min="-300" max="300" step="10" value="0">
+      </div>
       <div class="btn-row">
         <button id="testSync" class="btn teal" type="button" aria-pressed="false">同期パルス開始 / 停止</button>
       </div>
@@ -155,7 +181,7 @@
       <a href="/de/sound-test/" lang="de" hreflang="de">Deutsch</a>
       <a href="/es/sound-test/" lang="es" hreflang="es">Español</a></nav>
   </footer>
-  <script id="toolCopy" type="application/json">{"privacy":"ブラウザ内でローカル処理","noSignup":"登録不要・無料","language":"言語","theme":"ライト/ダーク切替","how":"使い方","related":"関連オーディオツール","nextStep":"次のステップ：","choose":"音声ファイルを選択","drop":"MP3 / WAV / M4A / OGG / FLAC をドロップ、またはクリック（最大 60 MB）","analyzing":"ブラウザ内でデコード・解析しています...","decodeError":"デコードできませんでした。未暗号化の MP3 または WAV をお試しください。","tooLarge":"ファイルが 60 MB を超えています。","conf_high":"信頼度：高","conf_medium":"信頼度：中","conf_low":"信頼度：低（候補も確認してください）","camelotLabel":"Camelot","tapsLabel":"回タップ","tapKeepGoing":"リズムに合わせてタップを続けてください...","tapHint":"ボタンまたはスペースキーをビートに合わせて押してください。","metroStart":"クリック音を再生","metroStop":"クリック音を停止","ready":"準備完了。低音量からテストを開始できます。","stopped":"再生を停止しました。","stoppedHidden":"タブが非表示になったため自動停止しました。","playingLeft":"左チャンネルのテスト音を再生中...","playingRight":"右チャンネルのテスト音を再生中...","playingTone":"サイン波を再生中","playingSync":"音と光の同期チェックを実行中です。","center":"中央"}</script>
+  <script id="toolCopy" type="application/json">{"privacy":"ブラウザ内でローカル処理","noSignup":"登録不要・無料","language":"言語","theme":"ライト/ダーク切替","how":"使い方","related":"関連オーディオツール","nextStep":"次のステップ：","choose":"音声ファイルを選択","drop":"MP3 / WAV / M4A / OGG / FLAC をドロップ、またはクリック（最大 60 MB）","analyzing":"ブラウザ内でデコード・解析しています...","decodeError":"デコードできませんでした。未暗号化の MP3 または WAV をお試しください。","tooLarge":"ファイルが 60 MB を超えています。","conf_high":"信頼度：高","conf_medium":"信頼度：中","conf_low":"信頼度：低（候補も確認してください）","camelotLabel":"Camelot","tapsLabel":"回タップ","tapKeepGoing":"リズムに合わせてタップを続けてください...","tapHint":"ボタンまたはスペースキーをビートに合わせて押してください。","metroStart":"クリック音を再生","metroStop":"クリック音を停止","ready":"準備完了。低音量からテストを開始できます。","stopped":"再生を停止しました。","stoppedHidden":"タブが非表示になったため自動停止しました。","playingLeft":"左チャンネルのテスト音を再生中...","playingRight":"右チャンネルのテスト音を再生中...","playingTone":"サイン波を再生中","playingSync":"音と光の同期チェックを実行中です。","center":"中央","batchTitle":"一括解析キュー","addMore":"+ 曲を追加","exportCsv":"CSV 出力","copyResult":"結果をコピー","copied":"コピーしました。","autoCheck":"▶ 自動クイック診断","autoDone":"自動診断が完了しました。","camelotWheelTitle":"Camelot 調和ホイール","compatLabel":"相性の良いキー：","syncOffsetLabel":"同期オフセット","msPerBeatLabel":"ビート間隔"}</script>
   <script type="module" src="/assets/sound-test.mjs"></script>
 </body>
 </html>

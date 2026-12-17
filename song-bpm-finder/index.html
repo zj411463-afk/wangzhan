@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-CN" data-page-language="zh">
+<html lang="zh-CN" data-page-language="zh" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>在线歌曲 BPM 测速工具（Song BPM Finder）｜自动检测与手动 Tap 测速 | Sonic Cutter</title>
   <meta name="description" content="免费在线检测 MP3/WAV 歌曲 BPM 速度，支持一键半速/倍速切换、节拍器点击核对与键盘空格键 Tap Tempo 手动测速，纯本地不上传。">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#7643e8">
+  <meta name="theme-color" content="#0b0a16">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
@@ -55,15 +55,18 @@
   <main id="content">
     <section class="tool-intro">
       <div>
+        <span class="eyebrow-pill"><span class="glow-dot" aria-hidden="true"></span>浏览器本地运行</span>
         <h1>在线歌曲 BPM 测速（Song BPM Finder）</h1>
         <p class="lead">拖入本地音频自动估算歌曲 BPM 速度，或直接用空格键/点击按钮跟着音乐打拍子（Tap Tempo）。支持半速（½×）与倍速（2×）切换，并附带参考调性估算。</p>
         <ul class="trust">
-          <li>浏览器本地运行</li>
           <li>免登录免费</li>
           <li>自动测速 · 空格键 Tap Tempo</li>
         </ul>
       </div>
-      <img src="/assets/sonic-lavender.jpg" width="600" height="360" alt="" class="tool-art" fetchpriority="low">
+      <div class="hero-eq-box" aria-hidden="true">
+    <canvas id="heroWaveCanvas" class="hero-wave-canvas" width="480" height="120"></canvas>
+    <div id="heroEqStrip" class="eq-strip"><span class="eq-bar" style="height:40%;animation-delay:0.00s"></span><span class="eq-bar" style="height:72%;animation-delay:0.06s"></span><span class="eq-bar" style="height:95%;animation-delay:0.11s"></span><span class="eq-bar" style="height:58%;animation-delay:0.17s"></span><span class="eq-bar" style="height:86%;animation-delay:0.22s"></span><span class="eq-bar" style="height:100%;animation-delay:0.28s"></span><span class="eq-bar" style="height:68%;animation-delay:0.33s"></span><span class="eq-bar" style="height:48%;animation-delay:0.39s"></span><span class="eq-bar" style="height:88%;animation-delay:0.44s"></span><span class="eq-bar" style="height:92%;animation-delay:0.49s"></span><span class="eq-bar" style="height:62%;animation-delay:0.55s"></span><span class="eq-bar" style="height:78%;animation-delay:0.01s"></span><span class="eq-bar" style="height:96%;animation-delay:0.06s"></span><span class="eq-bar" style="height:70%;animation-delay:0.11s"></span><span class="eq-bar" style="height:52%;animation-delay:0.17s"></span><span class="eq-bar" style="height:85%;animation-delay:0.22s"></span><span class="eq-bar" style="height:74%;animation-delay:0.28s"></span><span class="eq-bar" style="height:56%;animation-delay:0.34s"></span></div>
+  </div>
     </section>
     <section class="workbench" id="bpmWorkbench" aria-label="在线歌曲 BPM 测速（Song BPM Finder）">
   <p id="bpmStatus" class="status-bar" role="status" aria-live="polite">拖放 MP3 / WAV / M4A / OGG / FLAC 到此处，或点击选择（建议 60 MB 以内）</p>
@@ -72,39 +75,53 @@
     <h2 id="bpmFileName">选择本地音频文件</h2>
     <p>拖放 MP3 / WAV / M4A / OGG / FLAC 到此处，或点击选择（建议 60 MB 以内）</p>
     <button id="bpmChoose" class="btn primary" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg>选择本地音频文件</button>
-    <input id="bpmFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" hidden>
+    <input id="bpmFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" multiple hidden>
   </div>
   <div id="bpmResults" hidden>
-    <div class="result-grid">
-      <div class="metric-card highlight">
-        <div class="metric-label">估算速度（BPM）</div>
-        <div id="bpmMainValue" class="metric-value">—</div>
-        <div id="bpmExactSub" class="metric-sub">—</div>
+    <div class="studio-split">
+      <div class="batch-panel">
+        <div class="batch-head">
+          <h3>批量分析队列 (<span id="bpmBatchCount" class="tabular">0</span>)</h3>
+          <div class="btn-row">
+            <button id="bpmAddMore" class="btn" type="button" style="min-height:34px;padding:0 10px;font-size:12.5px">+ 添加更多音频</button>
+            <button id="bpmExportCsv" class="btn teal" type="button" style="min-height:34px;padding:0 10px;font-size:12.5px">导出 CSV</button>
+          </div>
+        </div>
+        <div id="bpmBatchList" class="batch-list"></div>
       </div>
-      <div class="metric-card">
-        <div class="metric-label">半速 (½×) / 倍速 (2×)</div>
-        <div class="metric-sub" style="margin-top:8px">½× <strong id="bpmHalfValue">—</strong> · 2× <strong id="bpmDoubleValue">—</strong></div>
-        <div id="bpmConfSub" class="metric-sub" style="margin-top:6px">—</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">同步估算调性</div>
-        <div id="bpmKeyValue" class="metric-value" style="font-size:24px">—</div>
-        <div class="metric-sub"><a href="/song-key-finder/">歌曲测调</a></div>
+      <div>
+        <div class="result-grid">
+          <div class="metric-card highlight">
+            <div class="metric-label">估算速度（BPM）</div>
+            <div id="bpmMainValue" class="metric-value tabular">—</div>
+            <div id="bpmExactSub" class="metric-sub mono tabular">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">节拍间隔</div>
+            <div id="bpmMsValue" class="metric-value mono tabular">—</div>
+            <div id="bpmConfSub" class="metric-sub">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">半速 (½×) / 倍速 (2×)</div>
+            <div class="metric-sub tabular" style="margin-top:8px">½× <strong id="bpmHalfValue">—</strong> · 2× <strong id="bpmDoubleValue">—</strong></div>
+            <div class="metric-sub" style="margin-top:8px">同步估算调性: <strong id="bpmKeyValue">—</strong></div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-bottom:14px">
+          <button id="bpmUseHalf" class="btn" type="button">切换半速 (½×)</button>
+          <button id="bpmUseNormal" class="btn active" type="button">原始估算 (1×)</button>
+          <button id="bpmUseDouble" class="btn" type="button">切换倍速 (2×)</button>
+          <button id="bpmMetronome" class="btn teal" type="button" aria-pressed="false">播放节拍参考音</button>
+        </div>
+        <audio id="bpmAudio" controls style="width:100%" aria-label="本地试听原曲"></audio>
       </div>
     </div>
-    <div class="btn-row" style="margin-bottom:14px">
-      <button id="bpmUseHalf" class="btn" type="button">切换半速 (½×)</button>
-      <button id="bpmUseNormal" class="btn active" type="button">原始估算 (1×)</button>
-      <button id="bpmUseDouble" class="btn" type="button">切换倍速 (2×)</button>
-      <button id="bpmMetronome" class="btn teal" type="button" aria-pressed="false">播放节拍参考音</button>
-    </div>
-    <audio id="bpmAudio" controls style="width:100%" aria-label="本地试听原曲"></audio>
   </div>
   <div class="tap-panel">
     <div>
       <h2 style="margin:0 0 6px;font-size:18px">手动打拍测速（Tap Tempo）</h2>
-      <div id="tapValue" class="metric-value" style="margin:4px 0">—</div>
-      <p id="tapMeta" style="margin:0 0 10px;color:var(--muted);font-size:14px">点击按钮或按键盘空格键跟着节奏敲击</p>
+      <div id="tapValue" class="metric-value tabular" style="margin:4px 0">—</div>
+      <p id="tapMeta" style="margin:0 0 12px;color:var(--muted);font-size:14px">点击按钮或按键盘空格键跟着节奏敲击</p>
       <button id="tapReset" class="btn" type="button">重置</button>
     </div>
     <button id="tapPad" class="tap-pad" type="button">按节奏点击 / 空格键</button>
@@ -151,7 +168,7 @@
       <a href="/de/song-bpm-finder/" lang="de" hreflang="de">Deutsch</a>
       <a href="/es/song-bpm-finder/" lang="es" hreflang="es">Español</a></nav>
   </footer>
-  <script id="toolCopy" type="application/json">{"privacy":"浏览器本地运行","noSignup":"免登录免费","language":"语言","theme":"切换明暗主题","how":"使用方法","related":"相关音频工具","nextStep":"下一步常用工具：","choose":"选择本地音频文件","drop":"拖放 MP3 / WAV / M4A / OGG / FLAC 到此处，或点击选择（建议 60 MB 以内）","analyzing":"正在浏览器本地解码并分析...","decodeError":"无法解码该音频文件，请尝试标准未加密的 MP3 或 WAV。","tooLarge":"文件超过 60 MB，请选择较小的音频文件。","conf_high":"置信度较高","conf_medium":"置信度中等","conf_low":"置信度较低（建议对照备选结果）","camelotLabel":"Camelot 混音码","tapsLabel":"次敲击","tapKeepGoing":"请按节奏继续敲击...","tapHint":"点击按钮或按键盘空格键跟着节奏敲击","metroStart":"播放节拍参考音","metroStop":"停止节拍音","ready":"已就绪，点击任意测试项开始。","stopped":"已停止播放。","stoppedHidden":"页面切到后台，已自动停止声音输出。","playingLeft":"正在播放左声道测试音...","playingRight":"正在播放右声道测试音...","playingTone":"正在播放纯音","playingSync":"音画同步参考脉冲运行中，观察色块闪烁与滴声是否对齐。","center":"居中"}</script>
+  <script id="toolCopy" type="application/json">{"privacy":"浏览器本地运行","noSignup":"免登录免费","language":"语言","theme":"切换明暗主题","how":"使用方法","related":"相关音频工具","nextStep":"下一步常用工具：","choose":"选择本地音频文件","drop":"拖放 MP3 / WAV / M4A / OGG / FLAC 到此处，或点击选择（建议 60 MB 以内）","analyzing":"正在浏览器本地解码并分析...","decodeError":"无法解码该音频文件，请尝试标准未加密的 MP3 或 WAV。","tooLarge":"文件超过 60 MB，请选择较小的音频文件。","conf_high":"置信度较高","conf_medium":"置信度中等","conf_low":"置信度较低（建议对照备选结果）","camelotLabel":"Camelot 混音码","tapsLabel":"次敲击","tapKeepGoing":"请按节奏继续敲击...","tapHint":"点击按钮或按键盘空格键跟着节奏敲击","metroStart":"播放节拍参考音","metroStop":"停止节拍音","ready":"已就绪，点击任意测试项开始。","stopped":"已停止播放。","stoppedHidden":"页面切到后台，已自动停止声音输出。","playingLeft":"正在播放左声道测试音...","playingRight":"正在播放右声道测试音...","playingTone":"正在播放纯音","playingSync":"音画同步参考脉冲运行中，观察色块闪烁与滴声是否对齐。","center":"居中","batchTitle":"批量分析队列","addMore":"+ 添加更多音频","exportCsv":"导出 CSV","copyResult":"复制结果","copied":"已复制到剪贴板。","autoCheck":"▶ 一键自动体检","autoDone":"自动体检已完成。","camelotWheelTitle":"Camelot 混音兼容罗盘","compatLabel":"兼容混音调性：","syncOffsetLabel":"音画偏移校准","msPerBeatLabel":"节拍间隔"}</script>
   <script type="module" src="/assets/song-bpm-finder.mjs"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// Browser-local Sound Test (Web Audio API)
+// Browser-local Sound Test (Web Audio API) — Pro Dark Neon Studio Edition
 // Safety rules: low default volume (25%), user-initiated only, auto-stop on tab hidden, soft gain ramps.
 
 const copy = JSON.parse(document.getElementById("toolCopy")?.textContent || "{}");
@@ -19,15 +19,15 @@ const themeBtn = document.getElementById("toolTheme");
 const langSelect = document.getElementById("toolLanguage");
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  if (themeBtn) themeBtn.setAttribute("aria-pressed", String(theme === "dark"));
+  if (themeBtn) themeBtn.setAttribute("aria-pressed", String(theme === "light"));
   try { localStorage.setItem("sonic-theme", theme); } catch {}
 }
 try {
   const saved = localStorage.getItem("sonic-theme");
-  if (saved === "dark" || saved === "light") applyTheme(saved);
+  if (saved === "light" || saved === "dark") applyTheme(saved);
 } catch {}
 themeBtn?.addEventListener("click", () => {
-  applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
 });
 langSelect?.addEventListener("change", () => {
   if (langSelect.value) location.href = langSelect.value;
@@ -38,10 +38,12 @@ let masterGain = null;
 let activeNodes = [];
 let activeTimers = [];
 let currentMode = null;
+let syncOffsetMs = 0;
 
 const statusEl = document.getElementById("soundStatus");
 const volumeInput = document.getElementById("masterVolume");
 const volumeOut = document.getElementById("masterVolumeOut");
+const autoCheckBtn = document.getElementById("autoCheckSound");
 const stopAllBtn = document.getElementById("stopAllSound");
 
 const leftBtn = document.getElementById("testLeft");
@@ -54,9 +56,12 @@ const freqInput = document.getElementById("freqSlider");
 const freqOut = document.getElementById("freqOut");
 const toneBtn = document.getElementById("testTone");
 const presetBtns = document.querySelectorAll("[data-freq]");
+const oscCanvas = document.getElementById("oscCanvas");
 
 const syncBtn = document.getElementById("testSync");
-const syncBox = document.getElementById("syncIndicator");
+const syncCanvas = document.getElementById("syncCanvas");
+const syncOffsetInput = document.getElementById("syncOffsetSlider");
+const syncOffsetOut = document.getElementById("syncOffsetOut");
 
 function ensureAudio() {
   if (!audioCtx) {
@@ -70,7 +75,6 @@ function ensureAudio() {
 
 function getSafeGain() {
   const pct = Number(volumeInput?.value ?? 25);
-  // Cap maximum output gain at 0.55 to prevent harsh clipping
   return Math.max(0.01, Math.min(0.55, (pct / 100) * 0.55));
 }
 
@@ -82,11 +86,10 @@ function setStatus(text, state = "") {
 }
 
 function clearActiveButtons() {
-  [leftBtn, rightBtn, stereoBtn, toneBtn, syncBtn].forEach((b) => {
+  [leftBtn, rightBtn, stereoBtn, toneBtn, syncBtn, autoCheckBtn].forEach((b) => {
     b?.classList.remove("active");
     b?.setAttribute("aria-pressed", "false");
   });
-  syncBox?.classList.remove("pulse");
 }
 
 function stopAll(reason) {
@@ -111,9 +114,10 @@ function playPannedBurst(panValue, freq = 440, duration = 0.7) {
 
   osc.type = "sine";
   osc.frequency.setValueAtTime(freq, now);
+  const comfortScale = freq > 4000 ? 0.45 : freq > 2000 ? 0.7 : 1;
   env.gain.setValueAtTime(0.0001, now);
-  env.gain.linearRampToValueAtTime(1, now + 0.03);
-  env.gain.setValueAtTime(1, now + duration - 0.05);
+  env.gain.linearRampToValueAtTime(comfortScale, now + 0.03);
+  env.gain.setValueAtTime(comfortScale, now + Math.max(0.05, duration - 0.05));
   env.gain.linearRampToValueAtTime(0.0001, now + duration);
 
   osc.connect(env);
@@ -135,10 +139,10 @@ leftBtn?.addEventListener("click", () => {
   currentMode = "left";
   leftBtn.classList.add("active");
   leftBtn.setAttribute("aria-pressed", "true");
-  playPannedBurst(-1, 392, 0.85);
+  playPannedBurst(-1, 392, 0.9);
   setStatus(copy.playingLeft || "Playing test tone on the LEFT channel.", "ok");
   sendEvent("soundtest_started");
-  activeTimers.push(setTimeout(() => { if (currentMode === "left") stopAll(copy.ready || "Stopped."); }, 900));
+  activeTimers.push(setTimeout(() => { if (currentMode === "left") stopAll(copy.ready || "Stopped."); }, 950));
 });
 
 rightBtn?.addEventListener("click", () => {
@@ -146,10 +150,10 @@ rightBtn?.addEventListener("click", () => {
   currentMode = "right";
   rightBtn.classList.add("active");
   rightBtn.setAttribute("aria-pressed", "true");
-  playPannedBurst(1, 523.25, 0.85);
+  playPannedBurst(1, 523.25, 0.9);
   setStatus(copy.playingRight || "Playing test tone on the RIGHT channel.", "ok");
   sendEvent("soundtest_started");
-  activeTimers.push(setTimeout(() => { if (currentMode === "right") stopAll(copy.ready || "Stopped."); }, 900));
+  activeTimers.push(setTimeout(() => { if (currentMode === "right") stopAll(copy.ready || "Stopped."); }, 950));
 });
 
 stereoBtn?.addEventListener("click", () => {
@@ -163,12 +167,47 @@ stereoBtn?.addEventListener("click", () => {
   const runStep = () => {
     const pan = step % 2 === 0 ? -1 : 1;
     const freq = step % 2 === 0 ? 392 : 523.25;
+    leftBtn?.classList.toggle("active", pan < 0);
+    rightBtn?.classList.toggle("active", pan > 0);
     playPannedBurst(pan, freq, 0.55);
     setStatus(pan < 0 ? (copy.playingLeft || "Left channel") : (copy.playingRight || "Right channel"), "ok");
     step++;
   };
   runStep();
   activeTimers.push(setInterval(runStep, 850));
+});
+
+// 1-Click Quick Auto Check (Left -> Right -> Bass -> Mid -> Treble)
+autoCheckBtn?.addEventListener("click", () => {
+  if (currentMode === "auto") { stopAll(copy.stopped || "Audio stopped."); return; }
+  stopAll();
+  currentMode = "auto";
+  autoCheckBtn.classList.add("active");
+  autoCheckBtn.setAttribute("aria-pressed", "true");
+  sendEvent("soundtest_started");
+
+  const sequence = [
+    { delay: 0,    pan: -1, freq: 392,  dur: 0.9, label: copy.playingLeft || "1/5: Left channel (392 Hz)", side: "left" },
+    { delay: 1100, pan: 1,  freq: 523,  dur: 0.9, label: copy.playingRight || "2/5: Right channel (523 Hz)", side: "right" },
+    { delay: 2200, pan: 0,  freq: 100,  dur: 1.0, label: `${copy.playingTone || "Tone"}: 100 Hz (Bass)`, side: "both" },
+    { delay: 3400, pan: 0,  freq: 1000, dur: 1.0, label: `${copy.playingTone || "Tone"}: 1000 Hz (Vocal)`, side: "both" },
+    { delay: 4600, pan: 0,  freq: 6000, dur: 0.9, label: `${copy.playingTone || "Tone"}: 6000 Hz (Treble)`, side: "both" }
+  ];
+
+  for (const s of sequence) {
+    activeTimers.push(setTimeout(() => {
+      if (currentMode !== "auto") return;
+      leftBtn?.classList.toggle("active", s.side === "left" || s.side === "both");
+      rightBtn?.classList.toggle("active", s.side === "right" || s.side === "both");
+      if (freqInput) freqInput.value = String(s.freq);
+      if (freqOut) freqOut.textContent = `${s.freq} Hz`;
+      playPannedBurst(s.pan, s.freq, s.dur);
+      setStatus(s.label, "ok");
+    }, s.delay));
+  }
+  activeTimers.push(setTimeout(() => {
+    if (currentMode === "auto") stopAll(copy.autoDone || "Quick check finished.");
+  }, 5700));
 });
 
 let toneOsc = null;
@@ -190,7 +229,6 @@ function startContinuousTone() {
 
   osc.type = "sine";
   osc.frequency.setValueAtTime(freq, now);
-  // Attenuate high frequencies slightly for ear comfort
   const comfortScale = freq > 4000 ? 0.45 : freq > 2000 ? 0.7 : 1;
   env.gain.setValueAtTime(0.0001, now);
   env.gain.linearRampToValueAtTime(comfortScale, now + 0.05);
@@ -212,13 +250,8 @@ function startContinuousTone() {
 }
 
 toneBtn?.addEventListener("click", () => {
-  if (currentMode === "tone") {
-    toneOsc = null;
-    tonePanner = null;
-    stopAll(copy.stopped || "Audio stopped.");
-  } else {
-    startContinuousTone();
-  }
+  if (currentMode === "tone") { toneOsc = null; tonePanner = null; stopAll(copy.stopped || "Audio stopped."); }
+  else startContinuousTone();
 });
 
 freqInput?.addEventListener("input", () => {
@@ -251,7 +284,12 @@ volumeInput?.addEventListener("input", () => {
   if (masterGain && audioCtx) masterGain.gain.setTargetAtTime(getSafeGain(), audioCtx.currentTime, 0.02);
 });
 
-// Audio-Visual Sync Reference Check
+syncOffsetInput?.addEventListener("input", () => {
+  syncOffsetMs = Number(syncOffsetInput.value);
+  if (syncOffsetOut) syncOffsetOut.textContent = `${syncOffsetMs > 0 ? "+" : ""}${syncOffsetMs} ms`;
+});
+
+let lastSyncPulseAt = 0;
 syncBtn?.addEventListener("click", () => {
   if (currentMode === "sync") { stopAll(copy.stopped || "Audio stopped."); return; }
   stopAll();
@@ -259,12 +297,14 @@ syncBtn?.addEventListener("click", () => {
   syncBtn.classList.add("active");
   syncBtn.setAttribute("aria-pressed", "true");
   sendEvent("soundtest_started");
-  setStatus(copy.playingSync || "Audio-visual pulse running. Watch the bar and listen for alignment.", "ok");
+  setStatus(copy.playingSync || "Audio-visual pulse running. Align the visual flash with the click.", "ok");
 
   const pulse = () => {
-    playPannedBurst(0, 660, 0.07);
-    syncBox?.classList.add("pulse");
-    activeTimers.push(setTimeout(() => syncBox?.classList.remove("pulse"), 90));
+    lastSyncPulseAt = performance.now();
+    const audioDelay = Math.max(0, syncOffsetMs);
+    activeTimers.push(setTimeout(() => {
+      if (currentMode === "sync") playPannedBurst(0, 660, 0.065);
+    }, audioDelay));
   };
   pulse();
   activeTimers.push(setInterval(pulse, 1000));
@@ -276,13 +316,76 @@ stopAllBtn?.addEventListener("click", () => {
   stopAll(copy.stopped || "Audio stopped.");
 });
 
-// Auto-stop when tab is hidden for safety
 document.addEventListener("visibilitychange", () => {
   if (document.hidden && currentMode) {
     toneOsc = null;
     tonePanner = null;
     stopAll(copy.stoppedHidden || "Audio stopped automatically because the tab was hidden.");
   }
+});
+
+// Live Oscilloscope + Sync Sweep Canvas Animation
+let animPhase = 0;
+function renderVisualizers() {
+  if (document.hidden) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduced) animPhase += 0.045;
+
+  if (oscCanvas) {
+    const w = oscCanvas.width = Math.max(260, oscCanvas.clientWidth * 2);
+    const h = oscCanvas.height = Math.max(80, oscCanvas.clientHeight * 2);
+    const ctx = oscCanvas.getContext("2d");
+    ctx.clearRect(0, 0, w, h);
+    const freq = Number(freqInput?.value || 440);
+    const norm = (Math.log10(Math.max(40, freq)) - Math.log10(40)) / (Math.log10(14000) - Math.log10(40));
+    const cycles = 2 + norm * 24;
+    const ampScale = currentMode === "tone" || currentMode === "auto" ? 0.36 : 0.22;
+    ctx.beginPath();
+    for (let x = 0; x <= w; x += 3) {
+      const y = h * 0.5 + Math.sin((x / w) * Math.PI * 2 * cycles + animPhase * 2.2) * (h * ampScale);
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    const grad = ctx.createLinearGradient(0, 0, w, 0);
+    grad.addColorStop(0, "#8b5cf6");
+    grad.addColorStop(0.5, "#14b8a6");
+    grad.addColorStop(1, "#c084fc");
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+  }
+
+  if (syncCanvas) {
+    const w = syncCanvas.width = Math.max(260, syncCanvas.clientWidth * 2);
+    const h = syncCanvas.height = Math.max(60, syncCanvas.clientHeight * 2);
+    const ctx = syncCanvas.getContext("2d");
+    ctx.clearRect(0, 0, w, h);
+    const centerX = w * 0.5;
+    ctx.strokeStyle = "rgba(166, 159, 209, 0.35)";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(centerX, 0); ctx.lineTo(centerX, h); ctx.stroke();
+
+    const now = performance.now();
+    const visualDelay = Math.max(0, -syncOffsetMs);
+    const elapsed = currentMode === "sync" ? ((now - lastSyncPulseAt - visualDelay + 1000) % 1000) : 500;
+    const flash = currentMode === "sync" && elapsed < 110;
+    const progress = elapsed / 1000;
+    const dotX = w * 0.1 + progress * (w * 0.8);
+
+    if (flash) {
+      ctx.fillStyle = "rgba(20, 184, 166, 0.28)";
+      ctx.fillRect(0, 0, w, h);
+    }
+    ctx.beginPath();
+    ctx.arc(currentMode === "sync" ? dotX : centerX, h * 0.5, flash ? 16 : 10, 0, Math.PI * 2);
+    ctx.fillStyle = flash ? "#14b8a6" : "#8b5cf6";
+    ctx.fill();
+  }
+
+  requestAnimationFrame(renderVisualizers);
+}
+requestAnimationFrame(renderVisualizers);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) requestAnimationFrame(renderVisualizers);
 });
 
 sendEvent("soundtest_page_open");

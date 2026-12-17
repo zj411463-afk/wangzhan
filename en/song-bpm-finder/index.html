@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-page-language="en">
+<html lang="en" data-page-language="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Song BPM Finder &amp; Tap Tempo Online — Local Audio Tempo Detector | Sonic Cutter</title>
   <meta name="description" content="Find the BPM (beats per minute) of local MP3 or WAV files in your browser, switch half/double time, play a beat click, or tap tempo with your spacebar.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#7643e8">
+  <meta name="theme-color" content="#0b0a16">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
@@ -55,15 +55,18 @@
   <main id="content">
     <section class="tool-intro">
       <div>
+        <span class="eyebrow-pill"><span class="glow-dot" aria-hidden="true"></span>Runs in your browser</span>
         <h1>Song BPM Finder &amp; Tap Tempo</h1>
         <p class="lead">Drop a local audio file to estimate its tempo (BPM) automatically, or tap along with any playing song using the Tap Tempo pad or Spacebar. Includes half-time / double-time toggles and a reference key estimate.</p>
         <ul class="trust">
-          <li>Runs in your browser</li>
           <li>No sign-up</li>
           <li>Auto BPM · Spacebar Tap Tempo</li>
         </ul>
       </div>
-      <img src="/assets/sonic-lavender.jpg" width="600" height="360" alt="" class="tool-art" fetchpriority="low">
+      <div class="hero-eq-box" aria-hidden="true">
+    <canvas id="heroWaveCanvas" class="hero-wave-canvas" width="480" height="120"></canvas>
+    <div id="heroEqStrip" class="eq-strip"><span class="eq-bar" style="height:40%;animation-delay:0.00s"></span><span class="eq-bar" style="height:72%;animation-delay:0.06s"></span><span class="eq-bar" style="height:95%;animation-delay:0.11s"></span><span class="eq-bar" style="height:58%;animation-delay:0.17s"></span><span class="eq-bar" style="height:86%;animation-delay:0.22s"></span><span class="eq-bar" style="height:100%;animation-delay:0.28s"></span><span class="eq-bar" style="height:68%;animation-delay:0.33s"></span><span class="eq-bar" style="height:48%;animation-delay:0.39s"></span><span class="eq-bar" style="height:88%;animation-delay:0.44s"></span><span class="eq-bar" style="height:92%;animation-delay:0.49s"></span><span class="eq-bar" style="height:62%;animation-delay:0.55s"></span><span class="eq-bar" style="height:78%;animation-delay:0.01s"></span><span class="eq-bar" style="height:96%;animation-delay:0.06s"></span><span class="eq-bar" style="height:70%;animation-delay:0.11s"></span><span class="eq-bar" style="height:52%;animation-delay:0.17s"></span><span class="eq-bar" style="height:85%;animation-delay:0.22s"></span><span class="eq-bar" style="height:74%;animation-delay:0.28s"></span><span class="eq-bar" style="height:56%;animation-delay:0.34s"></span></div>
+  </div>
     </section>
     <section class="workbench" id="bpmWorkbench" aria-label="Song BPM Finder &amp; Tap Tempo">
   <p id="bpmStatus" class="status-bar" role="status" aria-live="polite">Drop an MP3, WAV, M4A, OGG, or FLAC file here, or click to select (up to 60 MB)</p>
@@ -72,39 +75,53 @@
     <h2 id="bpmFileName">Choose local audio file</h2>
     <p>Drop an MP3, WAV, M4A, OGG, or FLAC file here, or click to select (up to 60 MB)</p>
     <button id="bpmChoose" class="btn primary" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg>Choose local audio file</button>
-    <input id="bpmFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" hidden>
+    <input id="bpmFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" multiple hidden>
   </div>
   <div id="bpmResults" hidden>
-    <div class="result-grid">
-      <div class="metric-card highlight">
-        <div class="metric-label">Estimated Tempo</div>
-        <div id="bpmMainValue" class="metric-value">—</div>
-        <div id="bpmExactSub" class="metric-sub">—</div>
+    <div class="studio-split">
+      <div class="batch-panel">
+        <div class="batch-head">
+          <h3>Batch queue (<span id="bpmBatchCount" class="tabular">0</span>)</h3>
+          <div class="btn-row">
+            <button id="bpmAddMore" class="btn" type="button" style="min-height:34px;padding:0 10px;font-size:12.5px">+ Add tracks</button>
+            <button id="bpmExportCsv" class="btn teal" type="button" style="min-height:34px;padding:0 10px;font-size:12.5px">Export CSV</button>
+          </div>
+        </div>
+        <div id="bpmBatchList" class="batch-list"></div>
       </div>
-      <div class="metric-card">
-        <div class="metric-label">Half-time (½×) / Double-time (2×)</div>
-        <div class="metric-sub" style="margin-top:8px">½× <strong id="bpmHalfValue">—</strong> · 2× <strong id="bpmDoubleValue">—</strong></div>
-        <div id="bpmConfSub" class="metric-sub" style="margin-top:6px">—</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">Reference Key</div>
-        <div id="bpmKeyValue" class="metric-value" style="font-size:24px">—</div>
-        <div class="metric-sub"><a href="/en/song-key-finder/">Key Finder</a></div>
+      <div>
+        <div class="result-grid">
+          <div class="metric-card highlight">
+            <div class="metric-label">Estimated Tempo</div>
+            <div id="bpmMainValue" class="metric-value tabular">—</div>
+            <div id="bpmExactSub" class="metric-sub mono tabular">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Beat interval</div>
+            <div id="bpmMsValue" class="metric-value mono tabular">—</div>
+            <div id="bpmConfSub" class="metric-sub">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Half-time (½×) / Double-time (2×)</div>
+            <div class="metric-sub tabular" style="margin-top:8px">½× <strong id="bpmHalfValue">—</strong> · 2× <strong id="bpmDoubleValue">—</strong></div>
+            <div class="metric-sub" style="margin-top:8px">Reference Key: <strong id="bpmKeyValue">—</strong></div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-bottom:14px">
+          <button id="bpmUseHalf" class="btn" type="button">Use ½×</button>
+          <button id="bpmUseNormal" class="btn active" type="button">Detected (1×)</button>
+          <button id="bpmUseDouble" class="btn" type="button">Use 2×</button>
+          <button id="bpmMetronome" class="btn teal" type="button" aria-pressed="false">Play beat click</button>
+        </div>
+        <audio id="bpmAudio" controls style="width:100%" aria-label="Local audio preview"></audio>
       </div>
     </div>
-    <div class="btn-row" style="margin-bottom:14px">
-      <button id="bpmUseHalf" class="btn" type="button">Use ½×</button>
-      <button id="bpmUseNormal" class="btn active" type="button">Detected (1×)</button>
-      <button id="bpmUseDouble" class="btn" type="button">Use 2×</button>
-      <button id="bpmMetronome" class="btn teal" type="button" aria-pressed="false">Play beat click</button>
-    </div>
-    <audio id="bpmAudio" controls style="width:100%" aria-label="Local audio preview"></audio>
   </div>
   <div class="tap-panel">
     <div>
       <h2 style="margin:0 0 6px;font-size:18px">Manual Tap Tempo</h2>
-      <div id="tapValue" class="metric-value" style="margin:4px 0">—</div>
-      <p id="tapMeta" style="margin:0 0 10px;color:var(--muted);font-size:14px">Click the pad or press Spacebar in time with the music.</p>
+      <div id="tapValue" class="metric-value tabular" style="margin:4px 0">—</div>
+      <p id="tapMeta" style="margin:0 0 12px;color:var(--muted);font-size:14px">Click the pad or press Spacebar in time with the music.</p>
       <button id="tapReset" class="btn" type="button">Reset</button>
     </div>
     <button id="tapPad" class="tap-pad" type="button">Tap / Press Space</button>
@@ -151,7 +168,7 @@
       <a href="/de/song-bpm-finder/" lang="de" hreflang="de">Deutsch</a>
       <a href="/es/song-bpm-finder/" lang="es" hreflang="es">Español</a></nav>
   </footer>
-  <script id="toolCopy" type="application/json">{"privacy":"Runs in your browser","noSignup":"No sign-up","language":"Language","theme":"Toggle light or dark theme","how":"How to use","related":"Related audio tools","nextStep":"Next step:","choose":"Choose local audio file","drop":"Drop an MP3, WAV, M4A, OGG, or FLAC file here, or click to select (up to 60 MB)","analyzing":"Decoding and analyzing locally in your browser...","decodeError":"Could not decode this file. Try a standard unencrypted MP3 or WAV.","tooLarge":"File is over 60 MB. Please choose a smaller audio file.","conf_high":"High confidence","conf_medium":"Moderate confidence","conf_low":"Low confidence — check alternatives","camelotLabel":"Camelot","tapsLabel":"taps","tapKeepGoing":"Keep tapping steadily on the beat...","tapHint":"Click the pad or press Spacebar in time with the music.","metroStart":"Play beat click","metroStop":"Stop beat click","ready":"Ready. Choose a test below to start at low volume.","stopped":"Audio stopped.","stoppedHidden":"Audio stopped automatically because the tab was hidden.","playingLeft":"Playing test tone on the LEFT channel.","playingRight":"Playing test tone on the RIGHT channel.","playingTone":"Playing sine tone","playingSync":"Audio-visual pulse running. Watch the bar and listen for alignment.","center":"Center"}</script>
+  <script id="toolCopy" type="application/json">{"privacy":"Runs in your browser","noSignup":"No sign-up","language":"Language","theme":"Toggle light or dark theme","how":"How to use","related":"Related audio tools","nextStep":"Next step:","choose":"Choose local audio file","drop":"Drop an MP3, WAV, M4A, OGG, or FLAC file here, or click to select (up to 60 MB)","analyzing":"Decoding and analyzing locally in your browser...","decodeError":"Could not decode this file. Try a standard unencrypted MP3 or WAV.","tooLarge":"File is over 60 MB. Please choose a smaller audio file.","conf_high":"High confidence","conf_medium":"Moderate confidence","conf_low":"Low confidence — check alternatives","camelotLabel":"Camelot","tapsLabel":"taps","tapKeepGoing":"Keep tapping steadily on the beat...","tapHint":"Click the pad or press Spacebar in time with the music.","metroStart":"Play beat click","metroStop":"Stop beat click","ready":"Ready. Choose a test below to start at low volume.","stopped":"Audio stopped.","stoppedHidden":"Audio stopped automatically because the tab was hidden.","playingLeft":"Playing test tone on the LEFT channel.","playingRight":"Playing test tone on the RIGHT channel.","playingTone":"Playing sine tone","playingSync":"Audio-visual pulse running. Watch the bar and listen for alignment.","center":"Center","batchTitle":"Batch queue","addMore":"+ Add tracks","exportCsv":"Export CSV","copyResult":"Copy result","copied":"Result copied to clipboard.","autoCheck":"▶ Quick Auto Check","autoDone":"Quick check finished.","camelotWheelTitle":"Camelot Harmonic Wheel","compatLabel":"Compatible keys:","syncOffsetLabel":"Sync offset","msPerBeatLabel":"Beat interval"}</script>
   <script type="module" src="/assets/song-bpm-finder.mjs"></script>
 </body>
 </html>

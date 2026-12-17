@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-CN" data-page-language="zh">
+<html lang="zh-CN" data-page-language="zh" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>在线声音测试｜左右声道、耳机扬声器与音画同步检测 | Sonic Cutter</title>
   <meta name="description" content="免费在线测试耳机和扬声器的左右声道、立体声平衡、20Hz–16kHz 频率响应与音画同步参考。默认低音量起步，切后台自动静音。">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#7643e8">
+  <meta name="theme-color" content="#0b0a16">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
@@ -55,59 +55,85 @@
   <main id="content">
     <section class="tool-intro">
       <div>
+        <span class="eyebrow-pill"><span class="glow-dot" aria-hidden="true"></span>浏览器本地运行</span>
         <h1>在线声音测试（Sound Test）</h1>
         <p class="lead">快速检查耳机、音箱或蓝牙设备的左右声道是否正确、有无偏音，以及不同频段与音画同步表现。默认以 25% 低音量安全起步，点击后才会发声。</p>
         <ul class="trust">
-          <li>浏览器本地运行</li>
           <li>免登录免费</li>
           <li>默认低音量 · 切页自动停止</li>
         </ul>
       </div>
-      <img src="/assets/sonic-lavender.jpg" width="600" height="360" alt="" class="tool-art" fetchpriority="low">
+      <div class="hero-eq-box" aria-hidden="true">
+    <canvas id="heroWaveCanvas" class="hero-wave-canvas" width="480" height="120"></canvas>
+    <div id="heroEqStrip" class="eq-strip"><span class="eq-bar" style="height:40%;animation-delay:0.00s"></span><span class="eq-bar" style="height:72%;animation-delay:0.06s"></span><span class="eq-bar" style="height:95%;animation-delay:0.11s"></span><span class="eq-bar" style="height:58%;animation-delay:0.17s"></span><span class="eq-bar" style="height:86%;animation-delay:0.22s"></span><span class="eq-bar" style="height:100%;animation-delay:0.28s"></span><span class="eq-bar" style="height:68%;animation-delay:0.33s"></span><span class="eq-bar" style="height:48%;animation-delay:0.39s"></span><span class="eq-bar" style="height:88%;animation-delay:0.44s"></span><span class="eq-bar" style="height:92%;animation-delay:0.49s"></span><span class="eq-bar" style="height:62%;animation-delay:0.55s"></span><span class="eq-bar" style="height:78%;animation-delay:0.01s"></span><span class="eq-bar" style="height:96%;animation-delay:0.06s"></span><span class="eq-bar" style="height:70%;animation-delay:0.11s"></span><span class="eq-bar" style="height:52%;animation-delay:0.17s"></span><span class="eq-bar" style="height:85%;animation-delay:0.22s"></span><span class="eq-bar" style="height:74%;animation-delay:0.28s"></span><span class="eq-bar" style="height:56%;animation-delay:0.34s"></span></div>
+  </div>
     </section>
     <section class="workbench" id="soundWorkbench" aria-label="在线声音测试（Sound Test）">
   <div class="volume-bar">
     <div class="volume-control">
       <label for="masterVolume"><strong>安全主音量</strong></label>
       <input id="masterVolume" type="range" min="5" max="100" step="1" value="25">
-      <output id="masterVolumeOut" for="masterVolume">25%</output>
+      <output id="masterVolumeOut" class="mono tabular" for="masterVolume">25%</output>
     </div>
-    <button id="stopAllSound" class="btn danger" type="button">立即停止所有声音</button>
+    <div class="btn-row">
+      <button id="autoCheckSound" class="btn primary" type="button" aria-pressed="false">▶ 一键自动体检</button>
+      <button id="stopAllSound" class="btn danger" type="button">立即停止所有声音</button>
+    </div>
   </div>
   <p id="soundStatus" class="status-bar" role="status" aria-live="polite">已就绪，点击任意测试项开始。</p>
   <div class="sound-grid">
     <div class="sound-panel">
       <h2>1. 左右声道与立体声测试</h2>
       <p>分别向左侧和右侧发送柔和纯音，确认耳机没有戴反或单边无声。</p>
+      <div class="channel-stage">
+        <button id="testLeft" class="channel-card left" type="button" aria-pressed="false">
+          <span class="ripple-ring r1" aria-hidden="true"></span>
+          <span class="ripple-ring r2" aria-hidden="true"></span>
+          <div class="channel-letter mono">L</div>
+          <div class="channel-name">测试左声道 (L)</div>
+          <div class="channel-state mono">392 Hz</div>
+        </button>
+        <button id="testRight" class="channel-card right" type="button" aria-pressed="false">
+          <span class="ripple-ring r1" aria-hidden="true"></span>
+          <span class="ripple-ring r2" aria-hidden="true"></span>
+          <div class="channel-letter mono">R</div>
+          <div class="channel-name">测试右声道 (R)</div>
+          <div class="channel-state mono">523 Hz</div>
+        </button>
+      </div>
       <div class="btn-row">
-        <button id="testLeft" class="btn primary" type="button" aria-pressed="false">测试左声道 (L)</button>
-        <button id="testRight" class="btn primary" type="button" aria-pressed="false">测试右声道 (R)</button>
         <button id="testStereo" class="btn" type="button" aria-pressed="false">左右交替循环</button>
       </div>
       <div class="control-group">
-        <label for="balanceSlider"><span>立体声平衡</span><output id="balanceOut">居中</output></label>
+        <label for="balanceSlider"><span>立体声平衡</span><output id="balanceOut" class="mono tabular">居中</output></label>
         <input id="balanceSlider" type="range" min="-1" max="1" step="0.05" value="0">
       </div>
     </div>
     <div class="sound-panel">
-      <h2>2. 频率与低音/高频响应</h2>
+      <h2><span>2. 频率与低音/高频响应</span><output id="freqOut" class="mono tabular">440 Hz</output></h2>
       <p>测试扬声器在低频、人声中频和高频下的清晰度与杂音。高频已自动限幅保护听力。</p>
+      <canvas id="oscCanvas" class="osc-canvas" width="520" height="160" aria-hidden="true"></canvas>
       <div class="control-group">
-        <label for="freqSlider"><span>目标频率</span><output id="freqOut">440 Hz</output></label>
+        <label for="freqSlider"><span>目标频率</span></label>
         <input id="freqSlider" type="range" min="40" max="14000" step="10" value="440">
       </div>
       <div class="btn-row">
         <button id="testTone" class="btn primary" type="button" aria-pressed="false">播放 / 停止纯音</button>
-        <button class="btn" type="button" data-freq="60">60 Hz</button>
-        <button class="btn" type="button" data-freq="250">250 Hz</button>
-        <button class="btn" type="button" data-freq="1000">1 kHz</button>
-        <button class="btn" type="button" data-freq="8000">8 kHz</button>
+        <button class="btn mono" type="button" data-freq="60">60 Hz</button>
+        <button class="btn mono" type="button" data-freq="250">250 Hz</button>
+        <button class="btn mono" type="button" data-freq="1000">1 kHz</button>
+        <button class="btn mono" type="button" data-freq="4000">4 kHz</button>
+        <button class="btn mono" type="button" data-freq="8000">8 kHz</button>
       </div>
     </div>
     <div class="sound-panel">
-      <h2>3. 音画同步延迟参考</h2>
+      <h2><span>3. 音画同步延迟参考</span><output id="syncOffsetOut" class="mono tabular">0 ms</output></h2>
       <p>每秒发出一次短促滴声并同步闪烁色块，用于直观观察蓝牙耳机或外接音箱是否存在明显延迟。</p>
-      <div id="syncIndicator" class="sync-indicator" aria-live="off">观察此处闪烁与滴声是否同步</div>
+      <canvas id="syncCanvas" class="sync-canvas" width="520" height="110" aria-hidden="true"></canvas>
+      <div class="control-group">
+        <label for="syncOffsetSlider"><span>音画偏移校准</span><span class="mono">-300ms .. +300ms</span></label>
+        <input id="syncOffsetSlider" type="range" min="-300" max="300" step="10" value="0">
+      </div>
       <div class="btn-row">
         <button id="testSync" class="btn teal" type="button" aria-pressed="false">开始 / 停止同步脉冲</button>
       </div>
@@ -155,7 +181,7 @@
       <a href="/de/sound-test/" lang="de" hreflang="de">Deutsch</a>
       <a href="/es/sound-test/" lang="es" hreflang="es">Español</a></nav>
   </footer>
-  <script id="toolCopy" type="application/json">{"privacy":"浏览器本地运行","noSignup":"免登录免费","language":"语言","theme":"切换明暗主题","how":"使用方法","related":"相关音频工具","nextStep":"下一步常用工具：","choose":"选择本地音频文件","drop":"拖放 MP3 / WAV / M4A / OGG / FLAC 到此处，或点击选择（建议 60 MB 以内）","analyzing":"正在浏览器本地解码并分析...","decodeError":"无法解码该音频文件，请尝试标准未加密的 MP3 或 WAV。","tooLarge":"文件超过 60 MB，请选择较小的音频文件。","conf_high":"置信度较高","conf_medium":"置信度中等","conf_low":"置信度较低（建议对照备选结果）","camelotLabel":"Camelot 混音码","tapsLabel":"次敲击","tapKeepGoing":"请按节奏继续敲击...","tapHint":"点击按钮或按键盘空格键跟着节奏敲击","metroStart":"播放节拍参考音","metroStop":"停止节拍音","ready":"已就绪，点击任意测试项开始。","stopped":"已停止播放。","stoppedHidden":"页面切到后台，已自动停止声音输出。","playingLeft":"正在播放左声道测试音...","playingRight":"正在播放右声道测试音...","playingTone":"正在播放纯音","playingSync":"音画同步参考脉冲运行中，观察色块闪烁与滴声是否对齐。","center":"居中"}</script>
+  <script id="toolCopy" type="application/json">{"privacy":"浏览器本地运行","noSignup":"免登录免费","language":"语言","theme":"切换明暗主题","how":"使用方法","related":"相关音频工具","nextStep":"下一步常用工具：","choose":"选择本地音频文件","drop":"拖放 MP3 / WAV / M4A / OGG / FLAC 到此处，或点击选择（建议 60 MB 以内）","analyzing":"正在浏览器本地解码并分析...","decodeError":"无法解码该音频文件，请尝试标准未加密的 MP3 或 WAV。","tooLarge":"文件超过 60 MB，请选择较小的音频文件。","conf_high":"置信度较高","conf_medium":"置信度中等","conf_low":"置信度较低（建议对照备选结果）","camelotLabel":"Camelot 混音码","tapsLabel":"次敲击","tapKeepGoing":"请按节奏继续敲击...","tapHint":"点击按钮或按键盘空格键跟着节奏敲击","metroStart":"播放节拍参考音","metroStop":"停止节拍音","ready":"已就绪，点击任意测试项开始。","stopped":"已停止播放。","stoppedHidden":"页面切到后台，已自动停止声音输出。","playingLeft":"正在播放左声道测试音...","playingRight":"正在播放右声道测试音...","playingTone":"正在播放纯音","playingSync":"音画同步参考脉冲运行中，观察色块闪烁与滴声是否对齐。","center":"居中","batchTitle":"批量分析队列","addMore":"+ 添加更多音频","exportCsv":"导出 CSV","copyResult":"复制结果","copied":"已复制到剪贴板。","autoCheck":"▶ 一键自动体检","autoDone":"自动体检已完成。","camelotWheelTitle":"Camelot 混音兼容罗盘","compatLabel":"兼容混音调性：","syncOffsetLabel":"音画偏移校准","msPerBeatLabel":"节拍间隔"}</script>
   <script type="module" src="/assets/sound-test.mjs"></script>
 </body>
 </html>

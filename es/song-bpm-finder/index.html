@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="es" data-page-language="es">
+<html lang="es" data-page-language="es" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Detector de BPM online y Tap Tempo — Análisis de audio local | Sonic Cutter</title>
   <meta name="description" content="Calcula los BPM de archivos MP3 o WAV localmente en tu navegador, alterna ½×/2× o marca el ritmo con la barra espaciadora sin subir archivos.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#7643e8">
+  <meta name="theme-color" content="#0b0a16">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
@@ -55,15 +55,18 @@
   <main id="content">
     <section class="tool-intro">
       <div>
+        <span class="eyebrow-pill"><span class="glow-dot" aria-hidden="true"></span>Procesamiento local</span>
         <h1>Detector de BPM y Tap Tempo</h1>
         <p class="lead">Arrastra un archivo de audio local para estimar su tempo (BPM) automáticamente, o marca el ritmo con Tap Tempo y la barra espaciadora. Incluye ½×/2× y tonalidad de referencia.</p>
         <ul class="trust">
-          <li>Procesamiento local</li>
           <li>Gratis sin registro</li>
           <li>BPM automático · Tap Tempo</li>
         </ul>
       </div>
-      <img src="/assets/sonic-lavender.jpg" width="600" height="360" alt="" class="tool-art" fetchpriority="low">
+      <div class="hero-eq-box" aria-hidden="true">
+    <canvas id="heroWaveCanvas" class="hero-wave-canvas" width="480" height="120"></canvas>
+    <div id="heroEqStrip" class="eq-strip"><span class="eq-bar" style="height:40%;animation-delay:0.00s"></span><span class="eq-bar" style="height:72%;animation-delay:0.06s"></span><span class="eq-bar" style="height:95%;animation-delay:0.11s"></span><span class="eq-bar" style="height:58%;animation-delay:0.17s"></span><span class="eq-bar" style="height:86%;animation-delay:0.22s"></span><span class="eq-bar" style="height:100%;animation-delay:0.28s"></span><span class="eq-bar" style="height:68%;animation-delay:0.33s"></span><span class="eq-bar" style="height:48%;animation-delay:0.39s"></span><span class="eq-bar" style="height:88%;animation-delay:0.44s"></span><span class="eq-bar" style="height:92%;animation-delay:0.49s"></span><span class="eq-bar" style="height:62%;animation-delay:0.55s"></span><span class="eq-bar" style="height:78%;animation-delay:0.01s"></span><span class="eq-bar" style="height:96%;animation-delay:0.06s"></span><span class="eq-bar" style="height:70%;animation-delay:0.11s"></span><span class="eq-bar" style="height:52%;animation-delay:0.17s"></span><span class="eq-bar" style="height:85%;animation-delay:0.22s"></span><span class="eq-bar" style="height:74%;animation-delay:0.28s"></span><span class="eq-bar" style="height:56%;animation-delay:0.34s"></span></div>
+  </div>
     </section>
     <section class="workbench" id="bpmWorkbench" aria-label="Detector de BPM y Tap Tempo">
   <p id="bpmStatus" class="status-bar" role="status" aria-live="polite">Arrastra un MP3, WAV, M4A, OGG o FLAC aquí (máx. 60 MB)</p>
@@ -72,39 +75,53 @@
     <h2 id="bpmFileName">Elegir archivo de audio</h2>
     <p>Arrastra un MP3, WAV, M4A, OGG o FLAC aquí (máx. 60 MB)</p>
     <button id="bpmChoose" class="btn primary" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg>Elegir archivo de audio</button>
-    <input id="bpmFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" hidden>
+    <input id="bpmFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" multiple hidden>
   </div>
   <div id="bpmResults" hidden>
-    <div class="result-grid">
-      <div class="metric-card highlight">
-        <div class="metric-label">Tempo estimado</div>
-        <div id="bpmMainValue" class="metric-value">—</div>
-        <div id="bpmExactSub" class="metric-sub">—</div>
+    <div class="studio-split">
+      <div class="batch-panel">
+        <div class="batch-head">
+          <h3>Cola de análisis (<span id="bpmBatchCount" class="tabular">0</span>)</h3>
+          <div class="btn-row">
+            <button id="bpmAddMore" class="btn" type="button" style="min-height:34px;padding:0 10px;font-size:12.5px">+ Añadir pistas</button>
+            <button id="bpmExportCsv" class="btn teal" type="button" style="min-height:34px;padding:0 10px;font-size:12.5px">Exportar CSV</button>
+          </div>
+        </div>
+        <div id="bpmBatchList" class="batch-list"></div>
       </div>
-      <div class="metric-card">
-        <div class="metric-label">Mitad (½×) / Doble (2×)</div>
-        <div class="metric-sub" style="margin-top:8px">½× <strong id="bpmHalfValue">—</strong> · 2× <strong id="bpmDoubleValue">—</strong></div>
-        <div id="bpmConfSub" class="metric-sub" style="margin-top:6px">—</div>
-      </div>
-      <div class="metric-card">
-        <div class="metric-label">Tonalidad de referencia</div>
-        <div id="bpmKeyValue" class="metric-value" style="font-size:24px">—</div>
-        <div class="metric-sub"><a href="/es/song-key-finder/">Tonalidad</a></div>
+      <div>
+        <div class="result-grid">
+          <div class="metric-card highlight">
+            <div class="metric-label">Tempo estimado</div>
+            <div id="bpmMainValue" class="metric-value tabular">—</div>
+            <div id="bpmExactSub" class="metric-sub mono tabular">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Intervalo</div>
+            <div id="bpmMsValue" class="metric-value mono tabular">—</div>
+            <div id="bpmConfSub" class="metric-sub">—</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Mitad (½×) / Doble (2×)</div>
+            <div class="metric-sub tabular" style="margin-top:8px">½× <strong id="bpmHalfValue">—</strong> · 2× <strong id="bpmDoubleValue">—</strong></div>
+            <div class="metric-sub" style="margin-top:8px">Tonalidad de referencia: <strong id="bpmKeyValue">—</strong></div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-bottom:14px">
+          <button id="bpmUseHalf" class="btn" type="button">Usar ½×</button>
+          <button id="bpmUseNormal" class="btn active" type="button">Detectado (1×)</button>
+          <button id="bpmUseDouble" class="btn" type="button">Usar 2×</button>
+          <button id="bpmMetronome" class="btn teal" type="button" aria-pressed="false">Reproducir pulso</button>
+        </div>
+        <audio id="bpmAudio" controls style="width:100%" aria-label="Escucha local"></audio>
       </div>
     </div>
-    <div class="btn-row" style="margin-bottom:14px">
-      <button id="bpmUseHalf" class="btn" type="button">Usar ½×</button>
-      <button id="bpmUseNormal" class="btn active" type="button">Detectado (1×)</button>
-      <button id="bpmUseDouble" class="btn" type="button">Usar 2×</button>
-      <button id="bpmMetronome" class="btn teal" type="button" aria-pressed="false">Reproducir pulso</button>
-    </div>
-    <audio id="bpmAudio" controls style="width:100%" aria-label="Escucha local"></audio>
   </div>
   <div class="tap-panel">
     <div>
       <h2 style="margin:0 0 6px;font-size:18px">Tap Tempo manual</h2>
-      <div id="tapValue" class="metric-value" style="margin:4px 0">—</div>
-      <p id="tapMeta" style="margin:0 0 10px;color:var(--muted);font-size:14px">Haz clic en el botón o pulsa Espacio al ritmo de la música.</p>
+      <div id="tapValue" class="metric-value tabular" style="margin:4px 0">—</div>
+      <p id="tapMeta" style="margin:0 0 12px;color:var(--muted);font-size:14px">Haz clic en el botón o pulsa Espacio al ritmo de la música.</p>
       <button id="tapReset" class="btn" type="button">Reiniciar</button>
     </div>
     <button id="tapPad" class="tap-pad" type="button">Tocar / Espacio</button>
@@ -151,7 +168,7 @@
       <a href="/de/song-bpm-finder/" lang="de" hreflang="de">Deutsch</a>
       <a href="/es/song-bpm-finder/" lang="es" hreflang="es" aria-current="page">Español</a></nav>
   </footer>
-  <script id="toolCopy" type="application/json">{"privacy":"Procesamiento local","noSignup":"Gratis sin registro","language":"Idioma","theme":"Cambiar tema","how":"Cómo usarlo","related":"Otras herramientas de audio","nextStep":"Siguiente paso:","choose":"Elegir archivo de audio","drop":"Arrastra un MP3, WAV, M4A, OGG o FLAC aquí (máx. 60 MB)","analyzing":"Decodificando y analizando en local...","decodeError":"No se pudo decodificar el archivo. Prueba un MP3 o WAV sin protección.","tooLarge":"El archivo supera los 60 MB.","conf_high":"Confianza alta","conf_medium":"Confianza media","conf_low":"Confianza baja — revisa alternativas","camelotLabel":"Camelot","tapsLabel":"toques","tapKeepGoing":"Sigue marcando el ritmo...","tapHint":"Haz clic en el botón o pulsa Espacio al ritmo de la música.","metroStart":"Reproducir pulso","metroStop":"Detener pulso","ready":"Listo. Empieza cualquier prueba a volumen bajo.","stopped":"Audio detenido.","stoppedHidden":"Audio detenido automáticamente al ocultar la pestaña.","playingLeft":"Reproduciendo canal IZQUIERDO.","playingRight":"Reproduciendo canal DERECHO.","playingTone":"Reproduciendo tono puro","playingSync":"Pulso audiovisual de referencia activo.","center":"Centro"}</script>
+  <script id="toolCopy" type="application/json">{"privacy":"Procesamiento local","noSignup":"Gratis sin registro","language":"Idioma","theme":"Cambiar tema","how":"Cómo usarlo","related":"Otras herramientas de audio","nextStep":"Siguiente paso:","choose":"Elegir archivo de audio","drop":"Arrastra un MP3, WAV, M4A, OGG o FLAC aquí (máx. 60 MB)","analyzing":"Decodificando y analizando en local...","decodeError":"No se pudo decodificar el archivo. Prueba un MP3 o WAV sin protección.","tooLarge":"El archivo supera los 60 MB.","conf_high":"Confianza alta","conf_medium":"Confianza media","conf_low":"Confianza baja — revisa alternativas","camelotLabel":"Camelot","tapsLabel":"toques","tapKeepGoing":"Sigue marcando el ritmo...","tapHint":"Haz clic en el botón o pulsa Espacio al ritmo de la música.","metroStart":"Reproducir pulso","metroStop":"Detener pulso","ready":"Listo. Empieza cualquier prueba a volumen bajo.","stopped":"Audio detenido.","stoppedHidden":"Audio detenido automáticamente al ocultar la pestaña.","playingLeft":"Reproduciendo canal IZQUIERDO.","playingRight":"Reproduciendo canal DERECHO.","playingTone":"Reproduciendo tono puro","playingSync":"Pulso audiovisual de referencia activo.","center":"Centro","batchTitle":"Cola de análisis","addMore":"+ Añadir pistas","exportCsv":"Exportar CSV","copyResult":"Copiar","copied":"Resultado copiado.","autoCheck":"▶ Prueba rápida auto","autoDone":"Prueba automática finalizada.","camelotWheelTitle":"Rueda Camelot","compatLabel":"Tonalidades compatibles:","syncOffsetLabel":"Desfase de sincronía","msPerBeatLabel":"Intervalo"}</script>
   <script type="module" src="/assets/song-bpm-finder.mjs"></script>
 </body>
 </html>
